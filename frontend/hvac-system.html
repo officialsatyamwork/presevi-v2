@@ -1,0 +1,1454 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <link rel="icon" type="image/png" href="logo.png">
+    <link rel="shortcut icon" type="image/png" href="logo.png">
+    <link rel="apple-touch-icon" href="logo.png">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Presevi Industries - Electronic Controllers</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.3.0/fonts/remixicon.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/flag-icon-css@4.1.7/css/flag-icons.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+      <script src="translate.js?v=langfix1"></script>
+  <script type="text/javascript" src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
+    <style>
+            #google_translate_element { position: absolute !important; left: -9999px !important; top: 0 !important; width: 1px !important; height: 1px !important; overflow: hidden !important; opacity: 0 !important; } iframe.goog-te-banner-frame, .goog-te-banner-frame, .VIpgJd-ZVi9od-ORHb, .VIpgJd-ZVi9od-ORHb-OEPmef { display: none !important; visibility: hidden !important; height: 0 !important; } body { top: 0 !important; } .goog-text-highlight { background: none !important; box-shadow: none !important; }
+    <style>  .lang-search-wrap { display: flex; align-items: center; gap: 6px; padding: 8px 10px; border-bottom: 1px solid #f3f4f6; background: #fff; } .lang-search-wrap i { color: #9ca3af; font-size: 14px; flex-shrink: 0; } .lang-search-wrap input { border: none; outline: none; width: 100%; font-size: 0.8rem; color: #374151; background: transparent; } .lang-list { overflow: visible; max-height: none; padding: 6px 0; } .lang-dropdown a.lang-hidden { display: none; } .lang-dropdown { min-width: 210px; overflow: visible; }
+ .lang-list { overflow: visible; max-height: none; padding: 6px 0; }
+ .lang-submenu { position: relative; }
+ .lang-submenu.lang-hidden { display: none !important; }
+ .lang-submenu-trigger { display: flex; align-items: center; justify-content: space-between; width: 100%; gap: 8px; padding: 8px 16px; font-size: 0.875rem; font-weight: 600; color: #374151; background: transparent; border: none; cursor: pointer; text-align: left; transition: background 0.15s, color 0.15s; }
+ .lang-submenu-trigger:hover, .lang-submenu.open .lang-submenu-trigger, .lang-submenu:hover .lang-submenu-trigger { background: #eff6ff; color: #2563eb; }
+ .lang-submenu-label { display: flex; align-items: center; gap: 8px; }
+ .lang-submenu-caret { font-size: 1.15rem; line-height: 1; color: #6b7280; transition: color 0.15s, transform 0.15s; }
+ .lang-submenu.open .lang-submenu-caret, .lang-submenu:hover .lang-submenu-caret { color: #2563eb; transform: translateX(2px); }
+ .lang-submenu-panel { display: none; position: absolute; top: -6px; right: calc(100% + 6px); left: auto; min-width: 190px; max-height: 320px; overflow-y: auto; background: #fff; border: 1px solid #e5e7eb; border-radius: 10px; box-shadow: 0 8px 24px rgba(0,0,0,0.14); padding: 6px 0; z-index: 120; }
+ .lang-submenu.open > .lang-submenu-panel, .lang-submenu:hover > .lang-submenu-panel { display: block; } #othersLangPanel { overflow: visible; max-height: none; } .lang-submenu-nested > .lang-submenu-panel { position: absolute; top: -6px; right: calc(100% + 6px); left: auto; min-width: 190px; width: auto; max-height: 320px; overflow-y: auto; background: #fff; border: 1px solid #e5e7eb; border-radius: 10px; box-shadow: 0 8px 24px rgba(0,0,0,0.14); padding: 6px 0; z-index: 140; } .lang-submenu-nested.open > .lang-submenu-panel, .lang-submenu-nested:hover > .lang-submenu-panel { display: block; } .lang-submenu-nested.open .lang-submenu-caret, .lang-submenu-nested:hover .lang-submenu-caret { transform: translateX(2px); color: #2563eb; }
+ .lang-submenu-panel a { padding-left: 16px; }
+ @media (max-width: 640px) { .lang-submenu-panel { right: auto; left: 0; top: 100%; width: 100%; min-width: 0; box-shadow: none; border: none; border-radius: 0; background: #f9fafb; position: static; max-height: 200px; } }
+</style>
+
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* ── Top Bar ── */
+        @keyframes shimmer {
+            0% {
+                background-position: -400% center;
+            }
+
+            100% {
+                background-position: 400% center;
+            }
+        }
+
+        .header-top-bar {
+            background: #eff6ff;
+            border-bottom: 1px solid #dbeafe;
+            overflow: visible;
+            max-height: 44px;
+            position: relative;
+            transition: max-height 0.4s ease, opacity 0.3s ease;
+        }
+
+        .header-top-bar::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent 0%, #2563eb 30%, #60a5fa 50%, #2563eb 70%, transparent 100%);
+            background-size: 200% 100%;
+            animation: shimmer 3s linear infinite;
+        }
+
+        .header-top-bar.hidden-bar {
+            max-height: 0;
+            opacity: 0;
+        }
+
+        .topbar-inner {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 2.5rem;
+            height: 44px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .topbar-info {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        .topbar-info li a {
+            color: #374151;
+            text-decoration: none;
+            font-size: 12.5px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: color 0.2s;
+        }
+
+        .topbar-info li a i {
+            font-size: 13px;
+            color: #2563eb;
+        }
+
+        .topbar-info li a:hover {
+            color: #2563eb;
+        }
+
+        .topbar-divider {
+            width: 1px;
+            height: 14px;
+            background: #bfdbfe;
+        }
+
+        .topbar-social {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            align-items: center;
+            gap: 2px;
+        }
+
+        .topbar-social-badge {
+            position: relative;
+        }
+
+        .social-badge-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 30px;
+            height: 30px;
+            border-radius: 6px;
+            color: #6b7280 !important;
+            font-size: 14px;
+            border: 1px solid transparent;
+            transition: all 0.2s;
+        }
+
+        .social-badge-btn:hover {
+            color: #2563eb !important;
+            border-color: #bfdbfe;
+            background: #eff6ff;
+        }
+
+        .social-badge-tooltip {
+            position: absolute;
+            top: calc(100% + 7px);
+            left: 50%;
+            transform: translateX(-50%);
+            background: #2563eb;
+            color: #fff;
+            font-size: 11px;
+            font-weight: 600;
+            padding: 3px 9px;
+            border-radius: 4px;
+            white-space: nowrap;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.2s;
+            z-index: 9999;
+        }
+
+        .social-badge-tooltip::before {
+            content: '';
+            position: absolute;
+            bottom: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            border-width: 0 4px 5px 4px;
+            border-style: solid;
+            border-color: transparent transparent #2563eb transparent;
+        }
+
+        .topbar-social-badge:hover .social-badge-tooltip {
+            opacity: 1;
+        }
+
+        /* ── Main Navbar ── */
+        .main-navbar {
+            background: linear-gradient(135deg, #eff6ff 0%, #ffffff 60%, #eff6ff 100%);
+            border-bottom: 1px solid #dbeafe;
+            box-shadow: 0 2px 16px rgba(5, 150, 105, 0.07);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            transition: box-shadow 0.25s, background 0.25s, border-color 0.25s;
+        }
+
+        .main-navbar.scrolled {
+            background: rgba(255, 255, 255, 0.98);
+            border-bottom: 1px solid #bfdbfe;
+            box-shadow: 0 4px 24px rgba(5, 150, 105, 0.1);
+        }
+
+        .navbar-inner { width: 90%; max-width: none;
+            margin: 0 auto;
+            padding: 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 72px;
+        }
+
+        .nav-link {
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: #374151;
+            text-decoration: none;
+            padding: 6px 8px;
+            position: relative;
+            transition: color 0.2s;
+            white-space: nowrap;
+            border-radius: 10px;
+        }
+
+        .nav-link:focus-visible {
+            outline: 2px solid rgba(5, 150, 105, 0.5);
+            outline-offset: 3px;
+            border-radius: 10px;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #2563eb 0%, #60a5fa 100%);
+            border-radius: 2px;
+            transition: width 0.25s;
+        }
+
+        .nav-link:hover {
+            color: #2563eb;
+        }
+
+        .nav-link:hover::after { width: 100%; }
+
+        .nav-link.nav-current { color: #2563eb; font-weight: 600; }
+
+        .nav-link.nav-current::after,
+        .nav-link.nav-current:hover::after,
+        .nav-link.nav-current:focus::after { width: calc(100% - 14px); }
+
+        .brand-name { font-size: 1.35rem; font-weight: 800; color: #1e3a8a; letter-spacing: 0.08em; line-height: 1.15; white-space: nowrap; }
+
+        .brand-sub { font-size: 0.75rem; font-weight: 500; color: #2563eb; letter-spacing: 0.03em; line-height: 1.15; white-space: nowrap; }
+
+        @media (min-width: 1280px) {
+            .container {
+                max-width: 1270px !important;
+            }
+        }
+
+        /* ── Responsive Top Bar ── */
+        @media (max-width: 767px) {
+            .topbar-inner {
+                padding: 0 1rem;
+                flex-direction: column;
+                gap: 6px;
+            }
+
+            .topbar-info {
+                gap: 0.75rem;
+            }
+
+            .topbar-info li a {
+                font-size: 13px;
+            }
+
+            .topbar-divider {
+                display: none;
+            }
+        }
+
+        
+        /* ── About floating card ── */
+        @media (max-width: 767px) {
+            .about-float-card {
+                position: static !important;
+                margin-top: 1.5rem;
+                max-width: 100% !important;
+            }
+        }
+
+        /* ── Language Switcher ── */
+        .lang-switcher {
+            position: relative;
+        }
+
+        .lang-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            padding: 5px 12px;
+            border-radius: 8px;
+            gap: 2px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: #374151;
+            background: transparent;
+            border: 1.5px solid #e5e7eb;
+            cursor: pointer;
+            transition: all 0.2s;
+            white-space: nowrap;
+        }
+
+        .lang-btn .lang-row {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .lang-btn:hover {
+            border-color: #2563eb;
+            color: #2563eb;
+        }
+
+        .lang-dropdown {
+            position: absolute;
+            top: calc(100% + 8px);
+            right: 0;
+            background: #fff;
+            border: 1px solid #e5e7eb;
+            border-radius: 10px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+            min-width: 160px;
+            padding: 6px 0;
+            z-index: 100;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.2s, visibility 0.2s;
+        }
+
+        .lang-dropdown.open {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .lang-dropdown a {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            font-size: 0.875rem;
+            color: #374151;
+            text-decoration: none;
+            transition: background 0.15s, color 0.15s;
+        }
+
+        .lang-dropdown a:hover {
+            background: #eff6ff;
+            color: #2563eb;
+        }
+
+        .lang-dropdown a.active {
+            color: #2563eb;
+            font-weight: 700;
+        }
+
+        .lang-dropdown .lang-divider {
+            height: 1px;
+            background: #f3f4f6;
+            margin: 4px 0;
+        }
+    
+
+        /* Brand — large (restored) */
+        .navbar-brand {
+            max-width: none !important;
+            min-width: auto !important;
+            gap: 0.75rem !important;
+            align-items: center !important;
+            flex-shrink: 0 !important;
+        }
+        .navbar-brand .navbar-logo,
+        img.navbar-logo {
+            height: 3.25rem !important;
+            width: auto !important;
+            max-height: none !important;
+            flex-shrink: 0 !important;
+            object-fit: contain !important;
+            display: block !important;
+        }
+        @media (min-width: 768px) {
+            .navbar-brand .navbar-logo,
+            img.navbar-logo {
+                height: 3.5rem !important;
+            }
+        }
+        .brand-name {
+            font-size: 1.35rem !important;
+            font-weight: 800 !important;
+            letter-spacing: 0.08em !important;
+            line-height: 1.1 !important;
+            white-space: nowrap !important;
+        }
+        .brand-sub {
+            font-size: 0.75rem !important;
+            font-weight: 500 !important;
+            letter-spacing: 0.03em !important;
+            line-height: 1.15 !important;
+            white-space: nowrap !important;
+            display: block !important;
+        }
+        .navbar-inner {
+            height: 72px !important;
+        }
+        @media (max-width: 1023px) {
+            .brand-sub { display: block !important; font-size: 0.8rem !important; }
+            .brand-name { font-size: 1.35rem !important; }
+            .navbar-brand .navbar-logo,
+            img.navbar-logo { height: 2.75rem !important; }
+            .navbar-inner {
+                height: 64px !important;
+                padding-left: 0 !important;
+                padding-right: 0 !important;
+            }
+        }
+        @media (max-width: 380px) {
+            .brand-name { display: block !important; font-size: 1.15rem !important; }
+        }
+
+</style>
+
+  <link rel="stylesheet" href="site-header.css?v=contactsm1">
+</head>
+
+
+<body  class="pt-[116px]">
+    <div id="google_translate_element"></div>
+<header class="fixed top-0 left-0 right-0 z-50">
+        <!-- Top Bar -->
+        <div class="header-top-bar">
+            <div class="topbar-inner">
+                <ul class="topbar-info">
+                    <li><a href="tel:+919445092563"><i class="ri-phone-line"></i>+91 9445092563</a></li>
+                    <li class="topbar-divider"></li>
+                    <li><a href="mailto:info@presevi.in"><i class="ri-mail-line"></i>info@presevi.in</a></li>
+                    <li class="topbar-divider"></li>
+                    <li class="topbar-hide-sm"><a href="mailto:marketing@presevi.in"><i class="ri-mail-line"></i>marketing@presevi.in</a></li>
+                </ul>
+                <div class="hidden md:flex items-center gap-4">
+                    <ul class="topbar-social" style="display:flex;">
+                        <li class="topbar-social-badge">
+                            <a href="//facebook.com" class="social-badge-btn">
+                                <i class="ri-facebook-fill"></i>
+                                <span class="social-badge-tooltip">Facebook</span>
+                            </a>
+                        </li>
+                        <li class="topbar-social-badge">
+                            <a href="https://twitter.com" target="_blank" rel="noopener noreferrer"
+                                class="social-badge-btn">
+                                <i class="ri-twitter-x-line"></i>
+                                <span class="social-badge-tooltip">X (Twitter)</span>
+                            </a>
+                        </li>
+                        <li class="topbar-social-badge">
+                            <a href="//youtube.com" class="social-badge-btn">
+                                <i class="ri-youtube-line"></i>
+                                <span class="social-badge-tooltip">YouTube</span>
+                            </a>
+                        </li>
+                        <li class="topbar-social-badge">
+                            <a href="//linkedin.com" class="social-badge-btn">
+                                <i class="ri-linkedin-fill"></i>
+                                <span class="social-badge-tooltip">LinkedIn</span>
+                            </a>
+                        </li>
+                        <li class="topbar-social-badge">
+                            <a href="//skype.com" class="social-badge-btn">
+                                <i class="ri-google-line"></i>
+                                <span class="social-badge-tooltip">Gmail</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Navbar -->
+        <div class="main-navbar" id="mainNavbar">
+            <div class="navbar-inner">
+
+                <!-- Logo -->
+                <a href="index.html" class="flex items-center gap-3 flex-shrink-0 navbar-brand">
+                    <img src="logo.png" alt="Presevi Industries" class="navbar-logo h-14 w-auto object-contain drop-shadow-sm">
+                    <div style="display: flex; flex-direction: column; margin-top: 2px;">
+                        <span class="brand-name">PRESEVI</span>
+                        <span class="brand-sub">Industries Pvt. Ltd.</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="navbar-center-links hidden xl:flex items-center gap-4 xl:gap-5">
+                    <a href="index.html" class="nav-link">Home</a>
+                    <a href="about.html" class="nav-link">About</a>
+                    <div class="relative group">
+                        <a href="products-services.html" class="nav-link flex items-center gap-1">
+                            Products &amp; Services
+                            <i class="ri-arrow-down-s-line text-base transition-transform group-hover:rotate-180"></i>
+                        </a>
+                        <div
+                            class="absolute top-full left-0 mt-2 w-56 bg-white shadow-lg rounded-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 py-2 z-50">
+                            <a href="products-services.html" data-cat-link="all"
+                                class="block px-4 py-2.5 text-sm text-gray-700 hover:bg-gray-50 hover:text-blue-600 transition-colors whitespace-nowrap">All Products</a>
+                            <a href="products-services.html?cat=hvac" data-cat-link="hvac"
+                                class="block px-4 py-2.5 text-sm text-gray-700 hover:bg-gray-50 hover:text-blue-600 transition-colors whitespace-nowrap">HVAC</a>
+                            <a href="products-services.html?cat=telecom" data-cat-link="telecom"
+                                class="block px-4 py-2.5 text-sm text-gray-700 hover:bg-gray-50 hover:text-blue-600 transition-colors whitespace-nowrap">Telecom</a>
+                            <a href="products-services.html?cat=hospitality" data-cat-link="hospitality"
+                                class="block px-4 py-2.5 text-sm text-gray-700 hover:bg-gray-50 hover:text-blue-600 transition-colors whitespace-nowrap">Hospitality</a>
+                            <a href="products-services.html?cat=energy" data-cat-link="energy"
+                                class="block px-4 py-2.5 text-sm text-gray-700 hover:bg-gray-50 hover:text-blue-600 transition-colors whitespace-nowrap">Energy</a>
+                            <a href="products-services.html?cat=agriculture" data-cat-link="agriculture"
+                                class="block px-4 py-2.5 text-sm text-gray-700 hover:bg-gray-50 hover:text-blue-600 transition-colors whitespace-nowrap">Agriculture</a>
+                            <a href="products-services.html?cat=general" data-cat-link="general"
+                                class="block px-4 py-2.5 text-sm text-gray-700 hover:bg-gray-50 hover:text-blue-600 transition-colors whitespace-nowrap">General</a>
+                            <div class="my-1 border-t border-gray-100"></div>
+                            <a href="Technical-Resources/pamphlets/booklet-final.pdf" target="_blank" rel="noopener noreferrer"
+                                class="flex items-center gap-2 px-4 py-2.5 text-sm text-gray-700 hover:bg-gray-50 hover:text-blue-600 transition-colors whitespace-nowrap font-semibold">
+                                <i class="ri-book-open-line text-base text-blue-600"></i>Catalogue
+                            </a>
+                        </div>
+                    </div>
+                    <a href="career.html" class="nav-link">Career</a>
+                    <a href="blogs.html" class="nav-link">Blogs</a>
+                    <div class="relative group ml-1">
+                        <a href="contact.html"
+                            class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-full text-sm font-semibold transition-all duration-200 whitespace-nowrap shadow-sm hover:shadow-md flex items-center gap-1">
+                            Contact <i
+                                class="ri-arrow-down-s-line text-base transition-transform group-hover:rotate-180"></i>
+                        </a>
+                        <div
+                            class="absolute top-full right- -10 mt-2 w-52 bg-white shadow-lg rounded-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 py-2 z-50">
+                            <a href="adminstrative.html"
+                                class="block px-4 py-2.5 text-sm text-gray-700 hover:bg-gray-50 hover:text-blue-600 transition-colors whitespace-nowrap">Administrative</a>
+                            <a href="feedback.html"
+                                class="block px-4 py-2.5 text-sm text-gray-700 hover:bg-gray-50 hover:text-blue-600 transition-colors whitespace-nowrap">Customer
+                                Feedback</a>
+                            <a href="design.html"
+                                class="block px-4 py-2.5 text-sm text-gray-700 hover:bg-gray-50 hover:text-blue-600 transition-colors whitespace-nowrap">Design
+                                Support</a>
+                            <a href="sales.html"
+                                class="block px-4 py-2.5 text-sm text-gray-700 hover:bg-gray-50 hover:text-blue-600 transition-colors whitespace-nowrap">Marketing &amp; Sales</a>
+                            <a href="service.html"
+                                class="block px-4 py-2.5 text-sm text-gray-700 hover:bg-gray-50 hover:text-blue-600 transition-colors whitespace-nowrap">Service
+                                Support</a>
+                        </div>
+                    </div>
+                    </nav>
+                    <div class="navbar-end-actions hidden xl:flex items-center gap-3 flex-shrink-0">
+                    <!-- Language Switcher -->
+                    <div class="lang-switcher ml-1">
+                        <button class="lang-btn" id="langToggleBtn" onclick="toggleLangDropdown()" translate="no">
+                            <span
+                                style="font-size:9px;font-weight:700;letter-spacing:0.08em;color:#9ca3af;text-transform:uppercase;line-height:1;">Language</span>
+                            <div class="lang-row">
+                                <span id="activeLangFlag" class="flag-icon flag-icon-gb rounded-sm shadow-sm"></span>
+                                <span id="activeLangLabel" translate="no">English</span>
+                                <i class="ri-arrow-down-s-line text-xs" id="langArrow"></i>
+                            </div>
+                        </button>
+                                                <div class="lang-dropdown notranslate" id="langDropdown" translate="no">
+                          <div class="lang-list" id="langList">
+                            <div class="lang-menu-title">Language</div>
+                            <a href="#" class="active" data-lang="english" onclick="setLang(event,'EN','gb');return false;"><span class="flag-icon flag-icon-gb rounded-sm"></span> English</a>
+                            <div class="lang-submenu" id="othersLangGroup">
+                              <button type="button" class="lang-submenu-trigger" id="othersLangToggle" onclick="toggleOthersLangs(event)" aria-expanded="false">
+                                <span class="lang-submenu-label">More</span>
+                                <i class="ri-arrow-right-s-line lang-submenu-caret"></i>
+                              </button>
+                                                            <div class="lang-submenu-panel" id="othersLangPanel">
+                                <div class="lang-submenu lang-submenu-nested" id="indiaLangGroup">
+                                  <button type="button" class="lang-submenu-trigger" id="indiaLangToggle" onclick="toggleIndiaLangs(event)" aria-expanded="false">
+                                    <span class="lang-submenu-label"><span class="flag-icon flag-icon-in rounded-sm"></span> India</span>
+                                    <i class="ri-arrow-right-s-line lang-submenu-caret"></i>
+                                  </button>
+                                  <div class="lang-submenu-panel" id="indiaLangPanel">
+                                    <a href="#" data-lang="hindi" onclick="setLang(event,'HI','in');return false;"><span class="flag-icon flag-icon-in rounded-sm"></span> Hindi</a>
+                                    <a href="#" data-lang="telugu" onclick="setLang(event,'TE','in');return false;"><span class="flag-icon flag-icon-in rounded-sm"></span> Telugu</a>
+                                    <a href="#" data-lang="tamil" onclick="setLang(event,'TA','in');return false;"><span class="flag-icon flag-icon-in rounded-sm"></span> Tamil</a>
+                                    <a href="#" data-lang="malayalam" onclick="setLang(event,'ML','in');return false;"><span class="flag-icon flag-icon-in rounded-sm"></span> Malayalam</a>
+                                    <a href="#" data-lang="kannada" onclick="setLang(event,'KN','in');return false;"><span class="flag-icon flag-icon-in rounded-sm"></span> Kannada</a>
+                                    <a href="#" data-lang="bengali" onclick="setLang(event,'BN','in');return false;"><span class="flag-icon flag-icon-in rounded-sm"></span> Bengali</a>
+                                    <a href="#" data-lang="marathi" onclick="setLang(event,'MR','in');return false;"><span class="flag-icon flag-icon-in rounded-sm"></span> Marathi</a>
+                                    <a href="#" data-lang="gujarati" onclick="setLang(event,'GU','in');return false;"><span class="flag-icon flag-icon-in rounded-sm"></span> Gujarati</a>
+                                    <a href="#" data-lang="punjabi" onclick="setLang(event,'PA','in');return false;"><span class="flag-icon flag-icon-in rounded-sm"></span> Punjabi</a>
+                                    <a href="#" data-lang="odia" onclick="setLang(event,'OR','in');return false;"><span class="flag-icon flag-icon-in rounded-sm"></span> Odia</a>
+                                    <a href="#" data-lang="urdu" onclick="setLang(event,'UR','in');return false;"><span class="flag-icon flag-icon-in rounded-sm"></span> Urdu</a>
+                                  </div>
+                                </div>
+                                <div class="lang-divider"></div>
+                                <a href="#" data-lang="french" onclick="setLang(event,'FR','fr');return false;"><span class="flag-icon flag-icon-fr rounded-sm"></span> French</a>
+                                <a href="#" data-lang="german" onclick="setLang(event,'DE','de');return false;"><span class="flag-icon flag-icon-de rounded-sm"></span> German</a>
+                                <a href="#" data-lang="arabic" onclick="setLang(event,'AR','sa');return false;"><span class="flag-icon flag-icon-sa rounded-sm"></span> Arabic</a>
+                                <a href="#" data-lang="spanish" onclick="setLang(event,'ES','es');return false;"><span class="flag-icon flag-icon-es rounded-sm"></span> Spanish</a>
+                                <a href="#" data-lang="chinese" onclick="setLang(event,'ZH','cn');return false;"><span class="flag-icon flag-icon-cn rounded-sm"></span> Chinese</a>
+                                <a href="#" data-lang="japanese" onclick="setLang(event,'JA','jp');return false;"><span class="flag-icon flag-icon-jp rounded-sm"></span> Japanese</a>
+                                <a href="#" data-lang="portuguese" onclick="setLang(event,'PT','pt');return false;"><span class="flag-icon flag-icon-pt rounded-sm"></span> Portuguese</a>
+                                <a href="#" data-lang="russian" onclick="setLang(event,'RU','ru');return false;"><span class="flag-icon flag-icon-ru rounded-sm"></span> Russian</a>
+                                <div class="lang-divider"></div>
+                                                                <a href="#" data-lang="dutch" onclick="setLang(event,'NL','nl');return false;"><span class="flag-icon flag-icon-nl rounded-sm"></span> Dutch</a>
+                                <div class="lang-submenu lang-submenu-nested" id="extraLangGroup">
+                                  <button type="button" class="lang-submenu-trigger" id="extraLangToggle" onclick="toggleExtraLangs(event)" aria-expanded="false">
+                                    <span class="lang-submenu-label">More</span>
+                                    <i class="ri-arrow-right-s-line lang-submenu-caret"></i>
+                                  </button>
+                                  <div class="lang-submenu-panel" id="extraLangPanel">
+                                    <a href="#" data-lang="italian" onclick="setLang(event,'IT','it');return false;"><span class="flag-icon flag-icon-it rounded-sm"></span> Italian</a>
+                                    <a href="#" data-lang="korean" onclick="setLang(event,'KO','kr');return false;"><span class="flag-icon flag-icon-kr rounded-sm"></span> Korean</a>
+                                    <a href="#" data-lang="turkish" onclick="setLang(event,'TR','tr');return false;"><span class="flag-icon flag-icon-tr rounded-sm"></span> Turkish</a>
+                                    <a href="#" data-lang="indonesian" onclick="setLang(event,'ID','id');return false;"><span class="flag-icon flag-icon-id rounded-sm"></span> Indonesian</a>
+                                    <a href="#" data-lang="swedish" onclick="setLang(event,'SV','se');return false;"><span class="flag-icon flag-icon-se rounded-sm"></span> Swedish</a>
+                                    <a href="#" data-lang="polish" onclick="setLang(event,'PL','pl');return false;"><span class="flag-icon flag-icon-pl rounded-sm"></span> Polish</a>
+                                    <a href="#" data-lang="thai" onclick="setLang(event,'TH','th');return false;"><span class="flag-icon flag-icon-th rounded-sm"></span> Thai</a>
+                                    <a href="#" data-lang="vietnamese" onclick="setLang(event,'VI','vn');return false;"><span class="flag-icon flag-icon-vn rounded-sm"></span> Vietnamese</a>
+                                    <a href="#" data-lang="greek" onclick="setLang(event,'EL','gr');return false;"><span class="flag-icon flag-icon-gr rounded-sm"></span> Greek</a>
+                                    <a href="#" data-lang="hebrew" onclick="setLang(event,'IW','il');return false;"><span class="flag-icon flag-icon-il rounded-sm"></span> Hebrew</a>
+                                    <a href="#" data-lang="ukrainian" onclick="setLang(event,'UK','ua');return false;"><span class="flag-icon flag-icon-ua rounded-sm"></span> Ukrainian</a>
+                                    <a href="#" data-lang="malay" onclick="setLang(event,'MS','my');return false;"><span class="flag-icon flag-icon-my rounded-sm"></span> Malay</a>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+</div>
+                    </div>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button type="button" class="xl:hidden mobile-menu-btn w-10 h-10 inline-flex items-center justify-center rounded-full border border-blue-100 bg-white text-blue-600 hover:bg-blue-50 hover:border-blue-300 transition-colors" aria-label="Open menu" aria-expanded="false">
+                    <i class="ri-menu-line text-xl"></i>
+                </button>
+
+            </div>
+        </div>
+
+    </header>
+
+        <!-- Mobile Menu -->
+    <div id="mobileMenuOverlay"
+        class="fixed inset-0 z-[60] xl:hidden opacity-0 invisible transition-opacity duration-300">
+        <div class="absolute inset-0 bg-black/50 backdrop-blur-sm"></div>
+        <nav id="mobileMenuNav"
+            class="absolute right-0 top-0 bottom-0 w-full max-w-sm sm:max-w-md bg-white shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+
+            <div class="mobile-menu-header flex items-center justify-between gap-3 px-4 py-3.5 border-b border-gray-100 flex-shrink-0">
+                <a href="index.html" class="flex items-center gap-2.5 min-w-0">
+                    <img src="logo.png" alt="Presevi" class="h-9 w-auto object-contain flex-shrink-0">
+                    <span class="font-bold text-gray-900 text-[0.95rem] tracking-wide truncate">PRESEVI</span>
+                </a>
+                <button type="button" id="mobileMenuClose" class="w-10 h-10 flex items-center justify-center rounded-full border border-gray-200 text-gray-600 hover:bg-gray-50 hover:text-gray-900 transition-colors flex-shrink-0" aria-label="Close menu">
+                    <i class="ri-close-line text-xl"></i>
+                </button>
+            </div>
+
+            <div class="mobile-menu-body flex-1 overflow-y-auto overscroll-contain px-3 py-3">
+            <div class="mobile-menu-links space-y-0.5">
+                <a href="index.html"
+                    class="mobile-nav-link block px-3.5 py-2.5 text-gray-800 hover:bg-blue-50 hover:text-blue-600 rounded-xl transition-colors font-medium text-[0.95rem]">Home</a>
+                <a href="about.html"
+                    class="mobile-nav-link block px-3.5 py-2.5 text-gray-800 hover:bg-blue-50 hover:text-blue-600 rounded-xl transition-colors font-medium text-[0.95rem]">About</a>
+
+                <div class="mobile-accordion" data-mobile-accordion>
+                    <button type="button" class="mobile-accordion-btn w-full flex items-center justify-between px-3.5 py-2.5 text-gray-800 hover:bg-blue-50 hover:text-blue-600 rounded-xl transition-colors font-medium text-left text-[0.95rem]" aria-expanded="false">
+                        <span>Products &amp; Services</span>
+                        <i class="ri-arrow-down-s-line text-lg text-gray-400 transition-transform duration-200 flex-shrink-0"></i>
+                    </button>
+                    <div class="mobile-accordion-panel hidden pl-1 pb-1 space-y-0.5">
+                        <a href="products-services.html" data-cat-link="all"
+                            class="block px-3.5 py-2 text-sm text-gray-700 hover:bg-blue-50 hover:text-blue-600 rounded-lg transition-colors font-medium">All Products</a>
+                        <a href="products-services.html?cat=hvac" data-cat-link="hvac"
+                            class="block px-3.5 py-2 text-sm text-gray-600 hover:bg-blue-50 hover:text-blue-600 rounded-lg transition-colors">HVAC</a>
+                        <a href="products-services.html?cat=telecom" data-cat-link="telecom"
+                            class="block px-3.5 py-2 text-sm text-gray-600 hover:bg-blue-50 hover:text-blue-600 rounded-lg transition-colors">Telecom</a>
+                        <a href="products-services.html?cat=hospitality" data-cat-link="hospitality"
+                            class="block px-3.5 py-2 text-sm text-gray-600 hover:bg-blue-50 hover:text-blue-600 rounded-lg transition-colors">Hospitality</a>
+                        <a href="products-services.html?cat=energy" data-cat-link="energy"
+                            class="block px-3.5 py-2 text-sm text-gray-600 hover:bg-blue-50 hover:text-blue-600 rounded-lg transition-colors">Energy</a>
+                        <a href="products-services.html?cat=agriculture" data-cat-link="agriculture"
+                            class="block px-3.5 py-2 text-sm text-gray-600 hover:bg-blue-50 hover:text-blue-600 rounded-lg transition-colors">Agriculture</a>
+                        <a href="products-services.html?cat=general" data-cat-link="general"
+                            class="block px-3.5 py-2 text-sm text-gray-600 hover:bg-blue-50 hover:text-blue-600 rounded-lg transition-colors">General</a>
+                        <div class="my-1 mx-3 border-t border-gray-100"></div>
+                        <a href="Technical-Resources/pamphlets/booklet-final.pdf" target="_blank" rel="noopener noreferrer"
+                            class="flex items-center gap-2 px-3.5 py-2 text-sm text-gray-700 hover:bg-blue-50 hover:text-blue-600 rounded-lg transition-colors font-semibold">
+                            <i class="ri-book-open-line text-base text-blue-600"></i>Catalogue
+                        </a>
+                    </div>
+                </div>
+
+                <a href="career.html"
+                    class="mobile-nav-link block px-3.5 py-2.5 text-gray-800 hover:bg-blue-50 hover:text-blue-600 rounded-xl transition-colors font-medium text-[0.95rem]">Career</a>
+                <a href="blogs.html"
+                    class="mobile-nav-link block px-3.5 py-2.5 text-gray-800 hover:bg-blue-50 hover:text-blue-600 rounded-xl transition-colors font-medium text-[0.95rem]">Blogs</a>
+
+                <div class="mobile-accordion" data-mobile-accordion>
+                    <button type="button" class="mobile-accordion-btn w-full flex items-center justify-between px-3.5 py-2.5 text-gray-800 hover:bg-blue-50 hover:text-blue-600 rounded-xl transition-colors font-medium text-left text-[0.95rem]" aria-expanded="false">
+                        <span>Contact</span>
+                        <i class="ri-arrow-down-s-line text-lg text-gray-400 transition-transform duration-200 flex-shrink-0"></i>
+                    </button>
+                    <div class="mobile-accordion-panel hidden pl-1 pb-1 space-y-0.5">
+                        <a href="contact.html"
+                            class="block px-3.5 py-2 text-sm text-gray-700 hover:bg-blue-50 hover:text-blue-600 rounded-lg transition-colors font-medium">Contact Us</a>
+                        <a href="adminstrative.html"
+                            class="block px-3.5 py-2 text-sm text-gray-600 hover:bg-blue-50 hover:text-blue-600 rounded-lg transition-colors">Administrative</a>
+                        <a href="feedback.html"
+                            class="block px-3.5 py-2 text-sm text-gray-600 hover:bg-blue-50 hover:text-blue-600 rounded-lg transition-colors">Customer Feedback</a>
+                        <a href="design.html"
+                            class="block px-3.5 py-2 text-sm text-gray-600 hover:bg-blue-50 hover:text-blue-600 rounded-lg transition-colors">Design Support</a>
+                        <a href="sales.html"
+                            class="block px-3.5 py-2 text-sm text-gray-600 hover:bg-blue-50 hover:text-blue-600 rounded-lg transition-colors">Marketing &amp; Sales</a>
+                        <a href="service.html"
+                            class="block px-3.5 py-2 text-sm text-gray-600 hover:bg-blue-50 hover:text-blue-600 rounded-lg transition-colors">Service Support</a>
+                    </div>
+                </div>
+
+            </div>
+            </div>
+
+            <div class="mobile-menu-footer flex-shrink-0 p-3.5 border-t border-gray-100 bg-white">
+                <a href="contact.html" class="flex items-center justify-center gap-2 w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold transition-colors shadow-sm">
+                    Contact Us <i class="ri-arrow-right-line"></i>
+                </a>
+            </div>
+        </nav>
+    </div>
+
+
+
+    <!-- Floating Contact Buttons -->
+    <div class="fixed bottom-5 right-4 md:bottom-8 md:right-8 z-50">
+        <div id="contactMenu"
+            class="flex flex-col gap-2 md:gap-3 mb-3 transition-all duration-300 opacity-0 translate-y-4 pointer-events-none">
+            <!-- WhatsApp -->
+            <a href="https://wa.me/919445092563" target="_blank" class="flex items-center justify-end gap-2 group">
+                <span
+                    class="hidden md:block bg-white text-gray-800 text-xs font-semibold px-3 py-1 rounded-full shadow opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">WhatsApp</span>
+                <div
+                    class="w-11 h-11 md:w-13 md:h-13 flex items-center justify-center bg-green-500 hover:bg-green-600 text-white rounded-full shadow-lg hover:scale-110 transition">
+                    <i class="ri-whatsapp-line text-xl"></i>
+                </div>
+            </a>
+            <!-- Phone -->
+            <a href="tel:+919445092563" class="flex items-center justify-end gap-2 group">
+                <span
+                    class="hidden md:block bg-white text-gray-800 text-xs font-semibold px-3 py-1 rounded-full shadow opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">Call
+                    Us</span>
+                <div
+                    class="w-11 h-11 md:w-13 md:h-13 flex items-center justify-center bg-blue-500 hover:bg-blue-600 text-white rounded-full shadow-lg hover:scale-110 transition">
+                    <i class="ri-phone-line text-xl"></i>
+                </div>
+            </a>
+            <!-- Email -->
+            <a href="mailto:info@presevi.in,marketing@presevi.in" class="flex items-center justify-end gap-2 group">
+                <span
+                    class="hidden md:block bg-white text-gray-800 text-xs font-semibold px-3 py-1 rounded-full shadow opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">Email
+                    Us</span>
+                <div
+                    class="w-11 h-11 md:w-13 md:h-13 flex items-center justify-center bg-red-500 hover:bg-red-600 text-white rounded-full shadow-lg hover:scale-110 transition">
+                    <i class="ri-mail-line text-xl"></i>
+                </div>
+            </a>
+        </div>
+        <button id="contactToggle"
+            class="w-12 h-12 md:w-14 md:h-14 flex items-center justify-center bg-gradient-to-r from-blue-700 to-blue-500 text-white rounded-full shadow-xl hover:scale-110 transition ml-auto">
+            <span class="contact-toggle-ring"></span>
+            <i class="ri-customer-service-2-line text-2xl md:text-3xl"></i>
+        </button>
+    </div>
+
+    <main>
+        <!-- HVAC Hero -->
+        <section class="pt-44 pb-16 bg-white">
+            <div class="container mx-auto px-6 lg:px-12">
+                <div class="max-w-3xl mx-auto text-center">
+                    <div class="inline-flex items-center gap-2 px-4 py-2 bg-blue-50 rounded-full mb-6">
+                        <i class="ri-file-list-3-line text-blue-600"></i>
+                        <span class="text-sm font-medium text-blue-700">Technical Resources</span>
+                    </div>
+                    <h1 class="text-4xl lg:text-5xl font-bold text-gray-900 mb-4">HVAC Controllers Documentation</h1>
+                    <p class="text-lg text-gray-600">Access technical datasheets, manuals, and product specifications
+                    </p>
+                </div>
+            </div>
+        </section>
+        <!-- Search -->
+        <section class="pb-12 bg-white border-b border-gray-100">
+            <div class="container mx-auto px-6 lg:px-12">
+                <div class="max-w-2xl mx-auto">
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none"><i
+                                class="ri-search-line text-gray-400 text-xl"></i></div>
+                        <input id="searchInput" placeholder="Search documents by title, category, or keywords..."
+                            class="w-full pl-12 pr-4 py-4 bg-gray-50 border border-gray-200 rounded-2xl text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-300"
+                            type="text" autocomplete="off">
+                        <ul id="searchDropdown"
+                            class="absolute z-50 left-0 right-0 mt-2 bg-white border border-gray-200 rounded-2xl shadow-xl overflow-hidden hidden">
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Documents Grid -->
+        <section class="py-12 bg-gray-50">
+            <div class="container mx-auto px-6 lg:px-12">
+                <div id="docsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div
+                        class="group bg-white rounded-2xl p-6 shadow-sm hover:shadow-xl border border-gray-100 hover:border-blue-100 transition-all duration-300 hover:-translate-y-1">
+                        <div class="flex items-start justify-between mb-4">
+                            <div
+                                class="w-14 h-14 bg-red-50 rounded-xl flex items-center justify-center group-hover:bg-red-100 transition-colors duration-300">
+                                <i class="ri-file-pdf-2-line text-3xl text-red-500"></i>
+                            </div><span
+                                class="px-3 py-1 bg-blue-50 text-blue-700 text-xs font-medium rounded-full">Datasheet</span>
+                        </div>
+                        <h3
+                            class="text-lg font-semibold text-gray-900 mb-2 line-clamp-2 group-hover:text-blue-600 transition-colors duration-300">
+                            Air Conditioning Controller with Free Cooling</h3>
+                        <p class="text-sm text-gray-500 mb-4 line-clamp-3 leading-relaxed">Technical datasheet for the
+                            Air Conditioning Controller with Free Cooling feature, including specifications and wiring
+                            details.</p>
+                        <div class="flex items-center gap-4 text-xs text-gray-400 mb-5">
+                            <div class="flex items-center gap-1.5"><i class="ri-hard-drive-2-line"></i><span>PDF</span>
+                            </div>
+                            <div class="flex items-center gap-1.5"><i class="ri-folder-line"></i><span>HVAC</span></div>
+                        </div>
+                        <div class="flex gap-3"><a
+                                href="Technical-Resources/pamphlets/Air Conditioning Controller with Free Cooling.pdf"
+                                target="_blank"
+                                class="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 bg-blue-500 hover:bg-blue-600 text-white text-sm font-medium rounded-xl transition-all duration-300 cursor-pointer"><i
+                                    class="ri-eye-line"></i>View PDF</a><a
+                                href="Technical-Resources/pamphlets/Air Conditioning Controller with Free Cooling.pdf"
+                                download
+                                class="flex items-center justify-center gap-2 px-4 py-2.5 bg-gray-100 hover:bg-gray-200 text-gray-700 text-sm font-medium rounded-xl transition-all duration-300 cursor-pointer"><i
+                                    class="ri-download-line"></i></a></div>
+                    </div>
+                    <div
+                        class="group bg-white rounded-2xl p-6 shadow-sm hover:shadow-xl border border-gray-100 hover:border-blue-100 transition-all duration-300 hover:-translate-y-1">
+                        <div class="flex items-start justify-between mb-4">
+                            <div
+                                class="w-14 h-14 bg-red-50 rounded-xl flex items-center justify-center group-hover:bg-red-100 transition-colors duration-300">
+                                <i class="ri-file-pdf-2-line text-3xl text-red-500"></i>
+                            </div><span
+                                class="px-3 py-1 bg-blue-50 text-blue-700 text-xs font-medium rounded-full">Datasheet</span>
+                        </div>
+                        <h3
+                            class="text-lg font-semibold text-gray-900 mb-2 line-clamp-2 group-hover:text-blue-600 transition-colors duration-300">
+                            Cyclic Timer</h3>
+                        <p class="text-sm text-gray-500 mb-4 line-clamp-3 leading-relaxed">Technical datasheet for the
+                            Cyclic Timer controller, including specifications, timing configurations, and application
+                            details.</p>
+                        <div class="flex items-center gap-4 text-xs text-gray-400 mb-5">
+                            <div class="flex items-center gap-1.5"><i class="ri-hard-drive-2-line"></i><span>PDF</span>
+                            </div>
+                            <div class="flex items-center gap-1.5"><i class="ri-folder-line"></i><span>HVAC</span></div>
+                        </div>
+                        <div class="flex gap-3"><a href="Technical-Resources/pamphlets/Cyclic Timer.pdf"
+                                target="_blank"
+                                class="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 bg-blue-500 hover:bg-blue-600 text-white text-sm font-medium rounded-xl transition-all duration-300 cursor-pointer"><i
+                                    class="ri-eye-line"></i>View PDF</a><a
+                                href="Technical-Resources/pamphlets/Cyclic Timer.pdf" download
+                                class="flex items-center justify-center gap-2 px-4 py-2.5 bg-gray-100 hover:bg-gray-200 text-gray-700 text-sm font-medium rounded-xl transition-all duration-300 cursor-pointer"><i
+                                    class="ri-download-line"></i></a></div>
+                    </div>
+                    <div
+                        class="group bg-white rounded-2xl p-6 shadow-sm hover:shadow-xl border border-gray-100 hover:border-blue-100 transition-all duration-300 hover:-translate-y-1">
+                        <div class="flex items-start justify-between mb-4">
+                            <div
+                                class="w-14 h-14 bg-red-50 rounded-xl flex items-center justify-center group-hover:bg-red-100 transition-colors duration-300">
+                                <i class="ri-file-pdf-2-line text-3xl text-red-500"></i>
+                            </div><span
+                                class="px-3 py-1 bg-blue-50 text-blue-700 text-xs font-medium rounded-full">Datasheet</span>
+                        </div>
+                        <h3
+                            class="text-lg font-semibold text-gray-900 mb-2 line-clamp-2 group-hover:text-blue-600 transition-colors duration-300">
+                            Dual Set Thermostat for FCU/DX Systems</h3>
+                        <p class="text-sm text-gray-500 mb-4 line-clamp-3 leading-relaxed">Technical datasheet for the
+                            Dual Set Thermostat designed for Fan Coil Unit and Direct Expansion HVAC systems.</p>
+                        <div class="flex items-center gap-4 text-xs text-gray-400 mb-5">
+                            <div class="flex items-center gap-1.5"><i class="ri-hard-drive-2-line"></i><span>PDF</span>
+                            </div>
+                            <div class="flex items-center gap-1.5"><i class="ri-folder-line"></i><span>HVAC</span></div>
+                        </div>
+                        <div class="flex gap-3"><a
+                                href="Technical-Resources/hvac/Copy of Dual Set Thermostat for FCUDX systems.pdf"
+                                target="_blank"
+                                class="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 bg-blue-500 hover:bg-blue-600 text-white text-sm font-medium rounded-xl transition-all duration-300 cursor-pointer"><i
+                                    class="ri-eye-line"></i>View PDF</a><a
+                                href="Technical-Resources/hvac/Copy of Dual Set Thermostat for FCUDX systems.pdf"
+                                download
+                                class="flex items-center justify-center gap-2 px-4 py-2.5 bg-gray-100 hover:bg-gray-200 text-gray-700 text-sm font-medium rounded-xl transition-all duration-300 cursor-pointer"><i
+                                    class="ri-download-line"></i></a></div>
+                    </div>
+                    <div
+                        class="group bg-white rounded-2xl p-6 shadow-sm hover:shadow-xl border border-gray-100 hover:border-blue-100 transition-all duration-300 hover:-translate-y-1">
+                        <div class="flex items-start justify-between mb-4">
+                            <div
+                                class="w-14 h-14 bg-red-50 rounded-xl flex items-center justify-center group-hover:bg-red-100 transition-colors duration-300">
+                                <i class="ri-file-pdf-2-line text-3xl text-red-500"></i>
+                            </div><span
+                                class="px-3 py-1 bg-blue-50 text-blue-700 text-xs font-medium rounded-full">Datasheet</span>
+                        </div>
+                        <h3
+                            class="text-lg font-semibold text-gray-900 mb-2 line-clamp-2 group-hover:text-blue-600 transition-colors duration-300">
+                            Package Air Conditioner Controllers</h3>
+                        <p class="text-sm text-gray-500 mb-4 line-clamp-3 leading-relaxed">Technical datasheet for
+                            Package Air Conditioner Controllers with full specifications, control modes, and
+                            installation details.</p>
+                        <div class="flex items-center gap-4 text-xs text-gray-400 mb-5">
+                            <div class="flex items-center gap-1.5"><i class="ri-hard-drive-2-line"></i><span>PDF</span>
+                            </div>
+                            <div class="flex items-center gap-1.5"><i class="ri-folder-line"></i><span>HVAC</span></div>
+                        </div>
+                        <div class="flex gap-3"><a
+                                href="Technical-Resources/pamphlets/Package Air conditioners Controller.pdf"
+                                target="_blank"
+                                class="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 bg-blue-500 hover:bg-blue-600 text-white text-sm font-medium rounded-xl transition-all duration-300 cursor-pointer"><i
+                                    class="ri-eye-line"></i>View PDF</a><a
+                                href="Technical-Resources/pamphlets/Package Air conditioners Controller.pdf" download
+                                class="flex items-center justify-center gap-2 px-4 py-2.5 bg-gray-100 hover:bg-gray-200 text-gray-700 text-sm font-medium rounded-xl transition-all duration-300 cursor-pointer"><i
+                                    class="ri-download-line"></i></a></div>
+                    </div>
+                    <div
+                        class="group bg-white rounded-2xl p-6 shadow-sm hover:shadow-xl border border-gray-100 hover:border-blue-100 transition-all duration-300 hover:-translate-y-1">
+                        <div class="flex items-start justify-between mb-4">
+                            <div
+                                class="w-14 h-14 bg-red-50 rounded-xl flex items-center justify-center group-hover:bg-red-100 transition-colors duration-300">
+                                <i class="ri-file-pdf-2-line text-3xl text-red-500"></i>
+                            </div><span
+                                class="px-3 py-1 bg-blue-50 text-blue-700 text-xs font-medium rounded-full">Datasheet</span>
+                        </div>
+                        <h3
+                            class="text-lg font-semibold text-gray-900 mb-2 line-clamp-2 group-hover:text-blue-600 transition-colors duration-300">
+                            Precision Air Conditioning Controller with BMS Connectivity</h3>
+                        <p class="text-sm text-gray-500 mb-4 line-clamp-3 leading-relaxed">Technical datasheet for
+                            Precision Air Conditioning Controller with BMS connectivity using modulating valves.</p>
+                        <div class="flex items-center gap-4 text-xs text-gray-400 mb-5">
+                            <div class="flex items-center gap-1.5"><i class="ri-hard-drive-2-line"></i><span>PDF</span>
+                            </div>
+                            <div class="flex items-center gap-1.5"><i class="ri-folder-line"></i><span>HVAC</span></div>
+                        </div>
+                        <div class="flex gap-3"><a
+                                href="Technical-Resources/pamphlets/Precision AC with BMS valves.pdf"
+                                target="_blank"
+                                class="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 bg-blue-500 hover:bg-blue-600 text-white text-sm font-medium rounded-xl transition-all duration-300 cursor-pointer"><i
+                                    class="ri-eye-line"></i>View PDF</a><a
+                                href="Technical-Resources/pamphlets/Precision AC with BMS valves.pdf"
+                                download
+                                class="flex items-center justify-center gap-2 px-4 py-2.5 bg-gray-100 hover:bg-gray-200 text-gray-700 text-sm font-medium rounded-xl transition-all duration-300 cursor-pointer"><i
+                                    class="ri-download-line"></i></a></div>
+                    </div>
+                    <div
+                        class="group bg-white rounded-2xl p-6 shadow-sm hover:shadow-xl border border-gray-100 hover:border-blue-100 transition-all duration-300 hover:-translate-y-1">
+                        <div class="flex items-start justify-between mb-4">
+                            <div
+                                class="w-14 h-14 bg-red-50 rounded-xl flex items-center justify-center group-hover:bg-red-100 transition-colors duration-300">
+                                <i class="ri-file-pdf-2-line text-3xl text-red-500"></i>
+                            </div><span
+                                class="px-3 py-1 bg-blue-50 text-blue-700 text-xs font-medium rounded-full">Datasheet</span>
+                        </div>
+                        <h3
+                            class="text-lg font-semibold text-gray-900 mb-2 line-clamp-2 group-hover:text-blue-600 transition-colors duration-300">
+                            Precision Timer</h3>
+                        <p class="text-sm text-gray-500 mb-4 line-clamp-3 leading-relaxed">Technical datasheet for the
+                            Precision Timer controller with detailed specifications and configuration options.</p>
+                        <div class="flex items-center gap-4 text-xs text-gray-400 mb-5">
+                            <div class="flex items-center gap-1.5"><i class="ri-hard-drive-2-line"></i><span>PDF</span>
+                            </div>
+                            <div class="flex items-center gap-1.5"><i class="ri-folder-line"></i><span>HVAC</span></div>
+                        </div>
+                        <div class="flex gap-3"><a href="Technical-Resources/pamphlets/Precision Timer Controller.pdf"
+                                target="_blank"
+                                class="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 bg-blue-500 hover:bg-blue-600 text-white text-sm font-medium rounded-xl transition-all duration-300 cursor-pointer"><i
+                                    class="ri-eye-line"></i>View PDF</a><a
+                                href="Technical-Resources/pamphlets/Precision Timer Controller.pdf" download
+                                class="flex items-center justify-center gap-2 px-4 py-2.5 bg-gray-100 hover:bg-gray-200 text-gray-700 text-sm font-medium rounded-xl transition-all duration-300 cursor-pointer"><i
+                                    class="ri-download-line"></i></a></div>
+                    </div>
+                    <div
+                        class="group bg-white rounded-2xl p-6 shadow-sm hover:shadow-xl border border-gray-100 hover:border-blue-100 transition-all duration-300 hover:-translate-y-1">
+                        <div class="flex items-start justify-between mb-4">
+                            <div
+                                class="w-14 h-14 bg-red-50 rounded-xl flex items-center justify-center group-hover:bg-red-100 transition-colors duration-300">
+                                <i class="ri-file-pdf-2-line text-3xl text-red-500"></i>
+                            </div><span
+                                class="px-3 py-1 bg-blue-50 text-blue-700 text-xs font-medium rounded-full">Datasheet</span>
+                        </div>
+                        <h3
+                            class="text-lg font-semibold text-gray-900 mb-2 line-clamp-2 group-hover:text-blue-600 transition-colors duration-300">
+                            Shelter Guard</h3>
+                        <p class="text-sm text-gray-500 mb-4 line-clamp-3 leading-relaxed">Technical datasheet for the
+                            Shelter Guard controller with full specifications for shelter environment monitoring and
+                            protection.</p>
+                        <div class="flex items-center gap-4 text-xs text-gray-400 mb-5">
+                            <div class="flex items-center gap-1.5"><i class="ri-hard-drive-2-line"></i><span>PDF</span>
+                            </div>
+                            <div class="flex items-center gap-1.5"><i class="ri-folder-line"></i><span>HVAC</span></div>
+                        </div>
+                        <div class="flex gap-3"><a href="Technical-Resources/pamphlets/Shelter Guard.pdf"
+                                target="_blank"
+                                class="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 bg-blue-500 hover:bg-blue-600 text-white text-sm font-medium rounded-xl transition-all duration-300 cursor-pointer"><i
+                                    class="ri-eye-line"></i>View PDF</a><a
+                                href="Technical-Resources/pamphlets/Shelter Guard.pdf" download
+                                class="flex items-center justify-center gap-2 px-4 py-2.5 bg-gray-100 hover:bg-gray-200 text-gray-700 text-sm font-medium rounded-xl transition-all duration-300 cursor-pointer"><i
+                                    class="ri-download-line"></i></a></div>
+                    </div>
+                    <div
+                        class="group bg-white rounded-2xl p-6 shadow-sm hover:shadow-xl border border-gray-100 hover:border-blue-100 transition-all duration-300 hover:-translate-y-1">
+                        <div class="flex items-start justify-between mb-4">
+                            <div
+                                class="w-14 h-14 bg-red-50 rounded-xl flex items-center justify-center group-hover:bg-red-100 transition-colors duration-300">
+                                <i class="ri-file-pdf-2-line text-3xl text-red-500"></i>
+                            </div><span
+                                class="px-3 py-1 bg-blue-50 text-blue-700 text-xs font-medium rounded-full">Datasheet</span>
+                        </div>
+                        <h3
+                            class="text-lg font-semibold text-gray-900 mb-2 line-clamp-2 group-hover:text-blue-600 transition-colors duration-300">
+                            Temperature and Humidity Indicator</h3>
+                        <p class="text-sm text-gray-500 mb-4 line-clamp-3 leading-relaxed">Technical datasheet for the
+                            Temperature and Humidity Indicator with specifications, display features, and sensor
+                            compatibility.</p>
+                        <div class="flex items-center gap-4 text-xs text-gray-400 mb-5">
+                            <div class="flex items-center gap-1.5"><i class="ri-hard-drive-2-line"></i><span>PDF</span>
+                            </div>
+                            <div class="flex items-center gap-1.5"><i class="ri-folder-line"></i><span>HVAC</span></div>
+                        </div>
+                        <div class="flex gap-3"><a
+                                href="Technical-Resources/pamphlets/Temperature and humidity Indicator.pdf"
+                                target="_blank"
+                                class="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 bg-blue-500 hover:bg-blue-600 text-white text-sm font-medium rounded-xl transition-all duration-300 cursor-pointer"><i
+                                    class="ri-eye-line"></i>View PDF</a><a
+                                href="Technical-Resources/pamphlets/Temperature and humidity Indicator.pdf" download
+                                class="flex items-center justify-center gap-2 px-4 py-2.5 bg-gray-100 hover:bg-gray-200 text-gray-700 text-sm font-medium rounded-xl transition-all duration-300 cursor-pointer"><i
+                                    class="ri-download-line"></i></a></div>
+                    </div>
+                    <div
+                        class="group bg-white rounded-2xl p-6 shadow-sm hover:shadow-xl border border-gray-100 hover:border-blue-100 transition-all duration-300 hover:-translate-y-1">
+                        <div class="flex items-start justify-between mb-4">
+                            <div
+                                class="w-14 h-14 bg-red-50 rounded-xl flex items-center justify-center group-hover:bg-red-100 transition-colors duration-300">
+                                <i class="ri-file-pdf-2-line text-3xl text-red-500"></i>
+                            </div><span
+                                class="px-3 py-1 bg-blue-50 text-blue-700 text-xs font-medium rounded-full">Datasheet</span>
+                        </div>
+                        <h3
+                            class="text-lg font-semibold text-gray-900 mb-2 line-clamp-2 group-hover:text-blue-600 transition-colors duration-300">
+                            Temperature, Humidity & CO2 Controller</h3>
+                        <p class="text-sm text-gray-500 mb-4 line-clamp-3 leading-relaxed">Technical datasheet for the
+                            Temperature, Humidity & CO2 Controller with multi-parameter monitoring and control
+                            specifications.</p>
+                        <div class="flex items-center gap-4 text-xs text-gray-400 mb-5">
+                            <div class="flex items-center gap-1.5"><i class="ri-hard-drive-2-line"></i><span>PDF</span>
+                            </div>
+                            <div class="flex items-center gap-1.5"><i class="ri-folder-line"></i><span>HVAC</span></div>
+                        </div>
+                        <div class="flex gap-3"><a
+                                href="Technical-Resources/pamphlets/Temperature, Humidity & Co2 controller.pdf"
+                                target="_blank"
+                                class="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 bg-blue-500 hover:bg-blue-600 text-white text-sm font-medium rounded-xl transition-all duration-300 cursor-pointer"><i
+                                    class="ri-eye-line"></i>View PDF</a><a
+                                href="Technical-Resources/pamphlets/Temperature, Humidity & Co2 controller.pdf"
+                                download
+                                class="flex items-center justify-center gap-2 px-4 py-2.5 bg-gray-100 hover:bg-gray-200 text-gray-700 text-sm font-medium rounded-xl transition-all duration-300 cursor-pointer"><i
+                                    class="ri-download-line"></i></a></div>
+                    </div>
+                    <div
+                        class="group bg-white rounded-2xl p-6 shadow-sm hover:shadow-xl border border-gray-100 hover:border-blue-100 transition-all duration-300 hover:-translate-y-1">
+                        <div class="flex items-start justify-between mb-4">
+                            <div
+                                class="w-14 h-14 bg-red-50 rounded-xl flex items-center justify-center group-hover:bg-red-100 transition-colors duration-300">
+                                <i class="ri-file-pdf-2-line text-3xl text-red-500"></i>
+                            </div><span
+                                class="px-3 py-1 bg-blue-50 text-blue-700 text-xs font-medium rounded-full">Datasheet</span>
+                        </div>
+                        <h3
+                            class="text-lg font-semibold text-gray-900 mb-2 line-clamp-2 group-hover:text-blue-600 transition-colors duration-300">
+                            Window and Split Air Conditioning Models (A1 and A2 Series)</h3>
+                        <p class="text-sm text-gray-500 mb-4 line-clamp-3 leading-relaxed">Technical datasheet for
+                            Window and Split Air Conditioning controller models covering A1 and A2 series specifications
+                            and configurations.</p>
+                        <div class="flex items-center gap-4 text-xs text-gray-400 mb-5">
+                            <div class="flex items-center gap-1.5"><i class="ri-hard-drive-2-line"></i><span>PDF</span>
+                            </div>
+                            <div class="flex items-center gap-1.5"><i class="ri-folder-line"></i><span>HVAC</span></div>
+                        </div>
+                        <div class="flex gap-3"><a
+                                href="Technical-Resources/pamphlets/Controllers for Window Air conditioners(A1 series).pdf"
+                                target="_blank"
+                                class="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 bg-blue-500 hover:bg-blue-600 text-white text-sm font-medium rounded-xl transition-all duration-300 cursor-pointer"><i
+                                    class="ri-eye-line"></i>View PDF</a><a
+                                href="Technical-Resources/pamphlets/Controllers for Window Air conditioners(A1 series).pdf"
+                                download
+                                class="flex items-center justify-center gap-2 px-4 py-2.5 bg-gray-100 hover:bg-gray-200 text-gray-700 text-sm font-medium rounded-xl transition-all duration-300 cursor-pointer"><i
+                                    class="ri-download-line"></i></a></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Floating Contact Buttons -->
+        <div class="fixed bottom-8 right-8 z-50">
+            <div id="contactMenu"
+                class="flex flex-col gap-3 mb-4 transition-all duration-300 opacity-0 translate-y-4 pointer-events-none">
+                <a href="https://wa.me/919445092563" target="_blank"
+                    class="w-14 h-14 flex items-center justify-center bg-green-500 hover:bg-green-600 text-white rounded-full shadow-lg hover:scale-110 transition">
+                    <i class="ri-whatsapp-line text-2xl"></i>
+                </a>
+                <a href="tel:+919445092563"
+                    class="w-14 h-14 flex items-center justify-center bg-blue-500 hover:bg-blue-600 text-white rounded-full shadow-lg hover:scale-110 transition">
+                    <i class="ri-phone-line text-2xl"></i>
+                </a>
+                <a href="mailto:info@presevi.in,marketing@presevi.in"
+                    class="w-14 h-14 flex items-center justify-center bg-red-500 hover:bg-red-600 text-white rounded-full shadow-lg hover:scale-110 transition">
+                    <i class="ri-mail-line text-2xl"></i>
+                </a>
+            </div>
+            <button id="contactToggle"
+                class="w-16 h-16 flex items-center justify-center bg-gradient-to-r from-blue-700 to-blue-500 text-white rounded-full shadow-xl hover:scale-110 transition">
+                <i class="ri-customer-service-2-line text-3xl"></i>
+            </button>
+        </div>
+
+        <!-- Contact Form Section -->
+        <section id="contact" class="py-24 bg-gray-900 text-white">
+            <div class="container mx-auto px-6 lg:px-12 max-w-7xl">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                    <div>
+                        <div
+                            class="inline-flex items-center gap-2 px-4 py-2 bg-blue-500/10 text-blue-400 rounded-full text-sm font-semibold mb-6">
+                            <i class="ri-mail-line"></i><span>Get in Touch</span>
+                        </div>
+                        <h2 class="text-4xl md:text-5xl font-bold mb-6">Ready to Transform<br><span
+                                class="text-blue-400">Your Operations?</span></h2>
+                        <p class="text-xl text-gray-400 mb-8 leading-relaxed">Connect with our experts to discuss your
+                            requirements and discover how Presevi can deliver the perfect solution for your business.
+                        </p>
+                        <div class="space-y-6">
+                            <div class="flex items-start gap-4">
+                                <div
+                                    class="w-12 h-12 bg-blue-500/10 rounded-lg flex items-center justify-center flex-shrink-0">
+                                    <i class="ri-phone-line text-xl text-blue-400"></i>
+                                </div>
+                                <div>
+                                    <div class="font-semibold mb-1">Phone</div>
+                                    <div class="text-gray-400">+91 44 1234 5678</div>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-4">
+                                <div
+                                    class="w-12 h-12 bg-blue-500/10 rounded-lg flex items-center justify-center flex-shrink-0">
+                                    <i class="ri-mail-line text-xl text-blue-400"></i>
+                                </div>
+                                <div>
+                                    <div class="font-semibold mb-1">Email</div>
+                                    <div class="text-gray-400">info@presevi.com</div>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-4">
+                                <div
+                                    class="w-12 h-12 bg-blue-500/10 rounded-lg flex items-center justify-center flex-shrink-0">
+                                    <i class="ri-map-pin-line text-xl text-blue-400"></i>
+                                </div>
+                                <div>
+                                    <div class="font-semibold mb-1">Location</div>
+                                    <div class="text-gray-400">Chennai, Tamil Nadu, India</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-8">
+                        <form id="contact-form" data-readdy-form="true" class="space-y-6">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                                <div><label class="block text-sm font-semibold mb-2">Name *</label><input required=""
+                                        class="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:border-blue-500 transition-colors"
+                                        placeholder="Your name" type="text" value="" name="name" fdprocessedid="9dfars">
+                                </div>
+                                <div><label class="block text-sm font-semibold mb-2">Email *</label><input required=""
+                                        class="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:border-blue-500 transition-colors"
+                                        placeholder="your@email.com" type="email" value="" name="email"
+                                        fdprocessedid="m0jofi"></div>
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                                <div><label class="block text-sm font-semibold mb-2">Company</label><input
+                                        class="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:border-blue-500 transition-colors"
+                                        placeholder="Company name" type="text" value="" name="company"
+                                        fdprocessedid="jr18x"></div>
+                                <div><label class="block text-sm font-semibold mb-2">Phone</label><input
+                                        class="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:border-blue-500 transition-colors"
+                                        placeholder="+91 1234567890" type="tel" value="" name="phone"
+                                        fdprocessedid="3qv4se"></div>
+                            </div>
+                            <div><label class="block text-sm font-semibold mb-2">Industry</label><select name="industry"
+                                    class="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-lg text-white focus:outline-none focus:border-blue-500 transition-colors cursor-pointer"
+                                    fdprocessedid="laid4">
+                                    <option value="" class="bg-gray-900">Select industry</option>
+                                    <option value="HVAC" class="bg-gray-900">HVAC</option>
+                                    <option value="Telecom" class="bg-gray-900">Telecommunications</option>
+                                    <option value="Hospitality" class="bg-gray-900">Hospitality</option>
+                                    <option value="Energy" class="bg-gray-900">Energy Management</option>
+                                    <option value="Agriculture" class="bg-gray-900">Agriculture</option>
+                                    <option value="Industrial" class="bg-gray-900">Industrial Automation</option>
+                                    <option value="Other" class="bg-gray-900">Other</option>
+                                </select></div>
+                            <div><label class="block text-sm font-semibold mb-2">Message *</label><textarea
+                                    id="messageField" name="message" required="" rows="4" maxlength="500"
+                                    class="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:border-blue-500 transition-colors resize-none"
+                                    placeholder="Tell us about your requirements..."></textarea>
+                                <div id="charCount" class="text-xs text-gray-500 mt-1">0/500 characters</div>
+                            </div>
+                            <div id="formMessage" class="hidden p-4 rounded-lg text-sm"></div>
+                            <button type="submit" id="submitBtn"
+                                class="w-full bg-blue-500 hover:bg-blue-600 text-white py-4 rounded-lg font-semibold transition-all duration-300 flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed whitespace-nowrap cursor-pointer">
+                                <span id="submitText">Send Message</span><i id="submitIcon"
+                                    class="ri-send-plane-line"></i>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div
+            style="border-top: 1px solid rgb(31 41 55); --tw-border-opacity: 1; border-color: rgb(31 41 55 / var(--tw-border-opacity, 1));">
+        </div>
+            <footer class="bg-gray-900 text-white pt-20 pb-8">
+        <div class="container mx-auto px-6 lg:px-12">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+                <div class="lg:col-span-1">
+                    <div style="display:flex;align-items:center;gap:12px;margin-bottom:1rem;">
+                        <img alt="Presevi Industries" class="h-14" src="assests/logo.png" onerror="this.src='logo.png'">
+                        <div style="display:flex;flex-direction:column;">
+                            <span class="brand-name" style="color:#fff;">PRESEVI</span>
+                            <span class="brand-sub" style="color:#93c5fd;">Industries Pvt. Ltd.</span>
+                        </div>
+                    </div>
+                    <p class="text-gray-400 leading-relaxed text-sm mb-6">Engineering excellence in electronic
+                        controllers since 1986. Delivering innovative solutions across HVAC, telecom, hospitality, and
+                        industrial sectors worldwide.</p>
+                    <div class="flex gap-3"><a href="https://linkedin.com" aria-label="LinkedIn"
+                            class="w-10 h-10 flex items-center justify-center bg-gray-800 hover:bg-blue-500 rounded-xl transition-all duration-300 hover:scale-110"><i
+                                class="ri-linkedin-fill"></i></a><a href="https://twitter.com" aria-label="Twitter"
+                            class="w-10 h-10 flex items-center justify-center bg-gray-800 hover:bg-blue-500 rounded-xl transition-all duration-300 hover:scale-110"><i
+                                class="ri-twitter-x-line"></i></a><a href="https://facebook.com" aria-label="Facebook"
+                            class="w-10 h-10 flex items-center justify-center bg-gray-800 hover:bg-blue-500 rounded-xl transition-all duration-300 hover:scale-110"><i
+                                class="ri-facebook-fill"></i></a><a href="https://instagram.com" aria-label="Instagram"
+                            class="w-10 h-10 flex items-center justify-center bg-gray-800 hover:bg-blue-500 rounded-xl transition-all duration-300 hover:scale-110"><i
+                                class="ri-instagram-fill"></i></a></div>
+                </div>
+                <div>
+                    <h4 class="text-lg font-bold mb-6 text-white">Quick Links</h4>
+                    <ul class="space-y-3">
+                        <li><a class="text-gray-400 hover:text-blue-400 transition-colors text-sm flex items-center gap-2 group"
+                                href="about.html"><i
+                                    class="ri-arrow-right-s-line text-blue-500 opacity-0 group-hover:opacity-100 transition-opacity -ml-4 group-hover:ml-0"></i>About
+                                Us</a></li>
+                        <li><a class="text-gray-400 hover:text-blue-400 transition-colors text-sm flex items-center gap-2 group"
+                                href="products-services.html"><i
+                                    class="ri-arrow-right-s-line text-blue-500 opacity-0 group-hover:opacity-100 transition-opacity -ml-4 group-hover:ml-0"></i>Products &amp; Services</a>
+                        </li>
+                        <li><a class="text-gray-400 hover:text-blue-400 transition-colors text-sm flex items-center gap-2 group"
+                                href="career.html"><i
+                                    class="ri-arrow-right-s-line text-blue-500 opacity-0 group-hover:opacity-100 transition-opacity -ml-4 group-hover:ml-0"></i>Careers</a>
+                        </li>
+                        <li><a class="text-gray-400 hover:text-blue-400 transition-colors text-sm flex items-center gap-2 group"
+                                href="contact.html"><i
+                                    class="ri-arrow-right-s-line text-blue-500 opacity-0 group-hover:opacity-100 transition-opacity -ml-4 group-hover:ml-0"></i>Contact</a>
+                        </li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-bold mb-6 text-white">Products &amp; Services</h4>
+                    <ul class="space-y-3">
+                        <li><a href="products-services.html?cat=hvac" data-cat-link="hvac"
+                                class="text-gray-400 hover:text-blue-400 transition-colors text-sm flex items-center gap-2 group"><i
+                                    class="ri-arrow-right-s-line text-blue-500 opacity-0 group-hover:opacity-100 transition-opacity -ml-4 group-hover:ml-0"></i>HVAC
+                                Controllers</a></li>
+                        <li><a href="products-services.html?cat=telecom" data-cat-link="telecom"
+                                class="text-gray-400 hover:text-blue-400 transition-colors text-sm flex items-center gap-2 group"><i
+                                    class="ri-arrow-right-s-line text-blue-500 opacity-0 group-hover:opacity-100 transition-opacity -ml-4 group-hover:ml-0"></i>Telecom
+                                Systems</a></li>
+                        <li><a href="products-services.html?cat=hospitality" data-cat-link="hospitality"
+                                class="text-gray-400 hover:text-blue-400 transition-colors text-sm flex items-center gap-2 group"><i
+                                    class="ri-arrow-right-s-line text-blue-500 opacity-0 group-hover:opacity-100 transition-opacity -ml-4 group-hover:ml-0"></i>Hospitality
+                                Tech</a></li>
+                        <li><a href="products-services.html?cat=energy" data-cat-link="energy"
+                                class="text-gray-400 hover:text-blue-400 transition-colors text-sm flex items-center gap-2 group"><i
+                                    class="ri-arrow-right-s-line text-blue-500 opacity-0 group-hover:opacity-100 transition-opacity -ml-4 group-hover:ml-0"></i>Energy
+                                Management</a></li>
+                        <li><a href="products-services.html?cat=agriculture" data-cat-link="agriculture"
+                                class="text-gray-400 hover:text-blue-400 transition-colors text-sm flex items-center gap-2 group"><i
+                                    class="ri-arrow-right-s-line text-blue-500 opacity-0 group-hover:opacity-100 transition-opacity -ml-4 group-hover:ml-0"></i>Agriculture
+                                Tech</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-bold mb-6 text-white">Contact Us</h4>
+                    <ul class="space-y-4 text-sm">
+                        <li class="flex items-start gap-3">
+                            <div
+                                class="w-10 h-10 bg-gray-800 rounded-xl flex items-center justify-center flex-shrink-0">
+                                <i class="ri-map-pin-line text-blue-500"></i>
+                            </div><span class="text-gray-400">16,
+                                Pillayar Kovil Street,<br>Kanakam, Tharamani,<br>Chennai - 600113, India</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <div
+                                class="w-10 h-10 bg-gray-800 rounded-xl flex items-center justify-center flex-shrink-0">
+                                <i class="ri-phone-line text-blue-500"></i>
+                            </div><a href="tel:+919445092563"
+                                class="text-gray-400 hover:text-blue-400 transition-colors">+91 94450 92563</a>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <div
+                                class="w-10 h-10 bg-gray-800 rounded-xl flex items-center justify-center flex-shrink-0">
+                                <i class="ri-mail-line text-blue-500"></i>
+                            </div>
+                            <div class="flex flex-col gap-1">
+                                <a href="mailto:info@presevi.in"
+                                    class="text-gray-400 hover:text-blue-400 transition-colors">info@presevi.in</a>
+                                <a href="mailto:marketing@presevi.in"
+                                    class="text-gray-400 hover:text-blue-400 transition-colors">marketing@presevi.in</a>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 pt-8">
+                <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+                    <div class="text-sm text-gray-500">© 2026 Presevi Industries Pvt. Ltd. All rights reserved.</div>
+                    <div class="flex gap-6 text-sm"><a href="privacy-policy.html"
+                            class="text-gray-500 hover:text-blue-400 transition-colors">Privacy Policy</a><a
+                            href="terms-conditions.html"
+                            class="text-gray-500 hover:text-blue-400 transition-colors">Terms &amp; Conditions</a><a
+                            href="quality-policy.html"
+                            class="text-gray-500 hover:text-blue-400 transition-colors">Quality Policy</a></div>
+                </div>
+            </div>
+        </div>
+    </footer>
+    </main>
+
+    <script>
+        window.addEventListener('scroll', () => {
+            document.getElementById('mainNavbar').classList.toggle('scrolled', window.scrollY > 10);
+        });
+
+        const mobileBtn = document.querySelector('header .mobile-menu-btn') || document.querySelector('header .xl\\:hidden') || document.querySelector('.lg\\:hidden');
+        const overlay = document.getElementById('mobileMenuOverlay');
+        const nav = document.getElementById('mobileMenuNav');
+        const mobileMenuClose = document.getElementById('mobileMenuClose');
+        function setSectorMenuOpen(open) {
+            if (!overlay || !nav) return;
+            overlay.classList.toggle('opacity-0', !open);
+            overlay.classList.toggle('invisible', !open);
+            nav.classList.toggle('translate-x-full', !open);
+            document.body.classList.toggle('mobile-menu-open', open);
+            if (mobileBtn) {
+                const icon = mobileBtn.querySelector('i');
+                if (icon) icon.className = open ? 'ri-close-line text-xl' : 'ri-menu-line text-xl';
+                mobileBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+            }
+        }
+        if (mobileBtn && overlay && nav) {
+            mobileBtn.addEventListener('click', () => {
+                const open = overlay.classList.contains('invisible') || overlay.classList.contains('opacity-0');
+                setSectorMenuOpen(open);
+            });
+            if (mobileMenuClose) mobileMenuClose.addEventListener('click', (e) => { e.preventDefault(); setSectorMenuOpen(false); });
+            overlay.addEventListener('click', (e) => {
+                if (e.target === overlay.firstElementChild) setSectorMenuOpen(false);
+            });
+        }
+// Search functionality
+        const searchInput = document.getElementById('searchInput');
+        const searchDropdown = document.getElementById('searchDropdown');
+        const cards = document.querySelectorAll('#docsGrid > div');
+
+        searchInput.addEventListener('input', function () {
+            const q = this.value.trim().toLowerCase();
+
+            // Filter cards
+            cards.forEach(card => {
+                card.style.display = card.innerText.toLowerCase().includes(q) || q === '' ? '' : 'none';
+            });
+
+            // Dropdown recommendations
+            searchDropdown.innerHTML = '';
+            if (q.length < 1) { searchDropdown.classList.add('hidden'); return; }
+
+            const matches = [];
+            cards.forEach(card => {
+                const title = card.querySelector('h3')?.innerText || '';
+                const badge = card.querySelector('span.rounded-full')?.innerText || '';
+                if (title.toLowerCase().includes(q) || badge.toLowerCase().includes(q)) {
+                    matches.push({ title, badge });
+                }
+            });
+
+            if (matches.length === 0) {
+                searchDropdown.innerHTML = '<li class="px-4 py-3 text-sm text-gray-400">No results found</li>';
+            } else {
+                matches.forEach(m => {
+                    const li = document.createElement('li');
+                    li.className = 'flex items-center gap-3 px-4 py-3 hover:bg-blue-50 cursor-pointer transition-colors';
+                    li.innerHTML = `<i class="ri-file-pdf-2-line text-red-400"></i><span class="flex-1 text-sm text-gray-800">${m.title}</span><span class="text-xs px-2 py-0.5 bg-blue-50 text-blue-700 rounded-full">${m.badge}</span>`;
+                    li.addEventListener('click', () => {
+                        searchInput.value = m.title;
+                        searchDropdown.classList.add('hidden');
+                        cards.forEach(card => {
+                            card.style.display = (card.querySelector('h3')?.innerText === m.title) ? '' : 'none';
+                        });
+                    });
+                    searchDropdown.appendChild(li);
+                });
+            }
+            searchDropdown.classList.remove('hidden');
+        });
+
+        document.addEventListener('click', (e) => {
+            if (!searchInput.contains(e.target)) searchDropdown.classList.add('hidden');
+        });
+
+        const msg = document.getElementById('messageField');
+        const counter = document.getElementById('charCount');
+        if (msg) msg.addEventListener('input', () => counter.textContent = msg.value.length + '/500 characters');
+
+        // Contact form submit is handled by main.js
+</script>
+<script src="main.js?v=enq2" defer></script>
+<script src="products-data.js?v=mxsp69gw"></script>
+<script src="site-search.js?v=22" defer></script>
+<script src="enquiry-cart.js?v=enq2" defer></script>
+</body>
+
+</html>

@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+    <link rel="icon" type="image/png" href="logo.png">
+    <link rel="shortcut icon" type="image/png" href="logo.png">
+    <link rel="apple-touch-icon" href="logo.png">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Details - Presevi Industries</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.3.0/fonts/remixicon.css" rel="stylesheet">
+  <script src="translate.js?v=langfix1"></script>
+  <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+  <style>
+    #google_translate_element { position: absolute !important; left: -9999px !important; width: 1px !important; height: 1px !important; overflow: hidden !important; opacity: 0 !important; }
+    iframe.goog-te-banner-frame, .goog-te-banner-frame, .VIpgJd-ZVi9od-ORHb { display: none !important; }
+    body { top: 0 !important; }
+    .line-clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    #relatedProductsGrid .eq-add-btn { padding: 8px 10px; font-size: 12px; border-radius: 8px; }
+    #eqDetailAddBtn {
+      display: flex !important;
+      visibility: visible !important;
+      opacity: 1 !important;
+      width: 100%;
+      min-height: 48px;
+      margin: 0 0 18px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: 2px solid #2563eb;
+      background: #2563eb;
+      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.28);
+    }
+    #eqDetailAddBtn:hover { background: #1d4ed8; border-color: #1d4ed8; color: #fff; }
+    #eqDetailAddBtn.in-cart { background: #0f172a; border-color: #0f172a; }
+  
+        .brand-name { font-size: 1.35rem; font-weight: 800; color: #1e3a8a; letter-spacing: 0.08em; line-height: 1.15; white-space: nowrap; }
+        .brand-sub { font-size: 0.75rem; font-weight: 500; color: #2563eb; letter-spacing: 0.03em; line-height: 1.15; white-space: nowrap; }
+        .navbar-brand {
+            max-width: min(62vw, 380px);
+        }
+        .navbar-logo {
+            height: 3.75rem;
+            width: auto;
+            flex-shrink: 0;
+            object-fit: contain;
+        }
+        @media (min-width: 768px) {
+            .navbar-logo { height: 4rem; }
+        }
+        @media (max-width: 1023px) {
+            .brand-sub { display: block; font-size: 0.8rem; }
+            .brand-name { font-size: 1.35rem; }
+        }
+        @media (max-width: 380px) {
+            .brand-name { display: block; font-size: 1.15rem; }
+        }
+
+    
+
+        /* Brand — large (restored) */
+        .navbar-brand {
+            max-width: none !important;
+            min-width: auto !important;
+            gap: 0.75rem !important;
+            align-items: center !important;
+            flex-shrink: 0 !important;
+        }
+        .navbar-brand .navbar-logo,
+        img.navbar-logo {
+            height: 3.25rem !important;
+            width: auto !important;
+            max-height: none !important;
+            flex-shrink: 0 !important;
+            object-fit: contain !important;
+            display: block !important;
+        }
+        @media (min-width: 768px) {
+            .navbar-brand .navbar-logo,
+            img.navbar-logo {
+                height: 3.5rem !important;
+            }
+        }
+        .brand-name {
+            font-size: 1.35rem !important;
+            font-weight: 800 !important;
+            letter-spacing: 0.08em !important;
+            line-height: 1.1 !important;
+            white-space: nowrap !important;
+        }
+        .brand-sub {
+            font-size: 0.75rem !important;
+            font-weight: 500 !important;
+            letter-spacing: 0.03em !important;
+            line-height: 1.15 !important;
+            white-space: nowrap !important;
+            display: block !important;
+        }
+        .navbar-inner {
+            height: 72px !important;
+        }
+        @media (max-width: 1023px) {
+            .brand-sub { display: block !important; font-size: 0.8rem !important; }
+            .brand-name { font-size: 1.35rem !important; }
+            .navbar-brand .navbar-logo,
+            img.navbar-logo { height: 2.75rem !important; }
+            .navbar-inner {
+                height: 64px !important;
+                padding-left: 0 !important;
+                padding-right: 0 !important;
+            }
+        }
+        @media (max-width: 380px) {
+            .brand-name { display: block !important; font-size: 1.15rem !important; }
+        }
+
+        .product-image-zoom {
+            cursor: zoom-in;
+            touch-action: pan-y;
+        }
+        .product-image-zoom.is-zoomed {
+            cursor: zoom-out;
+        }
+        .product-image-zoom img {
+            transform-origin: center center;
+            will-change: transform;
+            transition: transform 0.12s ease-out;
+        }
+        .product-image-zoom.is-zoomed img {
+            transition: none;
+        }
+        #productImageLightbox:not(.hidden) {
+            display: flex;
+        }
+        #productImageLightbox .lb-img-wrap {
+            max-width: min(92vw, 1100px);
+            max-height: 82vh;
+            overflow: hidden;
+            cursor: grab;
+        }
+        #productImageLightbox .lb-img-wrap.is-dragging {
+            cursor: grabbing;
+        }
+        #productImageLightbox img {
+            max-height: 82vh;
+            max-width: 92vw;
+            object-fit: contain;
+            transform-origin: center center;
+            user-select: none;
+            -webkit-user-drag: none;
+        }
+
+</style>
+  <link rel="stylesheet" href="site-header.css?v=contactsm1">
+  <link href="https://cdn.jsdelivr.net/npm/flag-icon-css@4.1.7/css/flag-icons.min.css" rel="stylesheet">
+</head>
+
+<body  class="bg-gray-50 text-gray-900 pt-[116px]">
+  <div id="google_translate_element"></div>
+
+  <header class="fixed top-0 left-0 right-0 z-50">
+        <!-- Top Bar -->
+        <div class="header-top-bar">
+            <div class="topbar-inner">
+                <ul class="topbar-info">
+                    <li><a href="tel:+919445092563"><i class="ri-phone-line"></i>+91 9445092563</a></li>
+                    <li class="topbar-divider"></li>
+                    <li><a href="mailto:info@presevi.in"><i class="ri-mail-line"></i>info@presevi.in</a></li>
+                    <li class="topbar-divider"></li>
+                    <li class="topbar-hide-sm"><a href="mailto:marketing@presevi.in"><i class="ri-mail-line"></i>marketing@presevi.in</a></li>
+                </ul>
+                <div class="hidden md:flex items-center gap-4">
+                    <ul class="topbar-social" style="display:flex;">
+                        <li class="topbar-social-badge">
+                            <a href="//facebook.com" class="social-badge-btn">
+                                <i class="ri-facebook-fill"></i>
+                                <span class="social-badge-tooltip">Facebook</span>
+                            </a>
+                        </li>
+                        <li class="topbar-social-badge">
+                            <a href="https://twitter.com" target="_blank" rel="noopener noreferrer"
+                                class="social-badge-btn">
+                                <i class="ri-twitter-x-line"></i>
+                                <span class="social-badge-tooltip">X (Twitter)</span>
+                            </a>
+                        </li>
+                        <li class="topbar-social-badge">
+                            <a href="//youtube.com" class="social-badge-btn">
+                                <i class="ri-youtube-line"></i>
+                                <span class="social-badge-tooltip">YouTube</span>
+                            </a>
+                        </li>
+                        <li class="topbar-social-badge">
+                            <a href="//linkedin.com" class="social-badge-btn">
+                                <i class="ri-linkedin-fill"></i>
+                                <span class="social-badge-tooltip">LinkedIn</span>
+                            </a>
+                        </li>
+                        <li class="topbar-social-badge">
+                            <a href="//skype.com" class="social-badge-btn">
+                                <i class="ri-google-line"></i>
+                                <span class="social-badge-tooltip">Gmail</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Navbar -->
+        <div class="main-navbar" id="mainNavbar">
+            <div class="navbar-inner">
+
+                <!-- Logo -->
+                <a href="index.html" class="flex items-center gap-3 flex-shrink-0 navbar-brand">
+                    <img src="logo.png" alt="Presevi Industries" class="navbar-logo h-14 w-auto object-contain drop-shadow-sm">
+                    <div style="display: flex; flex-direction: column; margin-top: 2px;">
+                        <span class="brand-name">PRESEVI</span>
+                        <span class="brand-sub">Industries Pvt. Ltd.</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="navbar-center-links hidden xl:flex items-center gap-4 xl:gap-5">
+                    <a href="index.html" class="nav-link">Home</a>
+                    <a href="about.html" class="nav-link">About</a>
+                    <div class="relative group">
+                        <a href="products-services.html" class="nav-link flex items-center gap-1">
+                            Products &amp; Services
+                            <i class="ri-arrow-down-s-line text-base transition-transform group-hover:rotate-180"></i>
+                        </a>
+                        <div
+                            class="absolute top-full left-0 mt-2 w-56 bg-white shadow-lg rounded-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 py-2 z-50">
+                            <a href="products-services.html" data-cat-link="all"
+                                class="block px-4 py-2.5 text-sm text-gray-700 hover:bg-gray-50 hover:text-blue-600 transition-colors whitespace-nowrap">All Products</a>
+                            <a href="products-services.html?cat=hvac" data-cat-link="hvac"
+                                class="block px-4 py-2.5 text-sm text-gray-700 hover:bg-gray-50 hover:text-blue-600 transition-colors whitespace-nowrap">HVAC</a>
+                            <a href="products-services.html?cat=telecom" data-cat-link="telecom"
+                                class="block px-4 py-2.5 text-sm text-gray-700 hover:bg-gray-50 hover:text-blue-600 transition-colors whitespace-nowrap">Telecom</a>
+                            <a href="products-services.html?cat=hospitality" data-cat-link="hospitality"
+                                class="block px-4 py-2.5 text-sm text-gray-700 hover:bg-gray-50 hover:text-blue-600 transition-colors whitespace-nowrap">Hospitality</a>
+                            <a href="products-services.html?cat=energy" data-cat-link="energy"
+                                class="block px-4 py-2.5 text-sm text-gray-700 hover:bg-gray-50 hover:text-blue-600 transition-colors whitespace-nowrap">Energy</a>
+                            <a href="products-services.html?cat=agriculture" data-cat-link="agriculture"
+                                class="block px-4 py-2.5 text-sm text-gray-700 hover:bg-gray-50 hover:text-blue-600 transition-colors whitespace-nowrap">Agriculture</a>
+                            <a href="products-services.html?cat=general" data-cat-link="general"
+                                class="block px-4 py-2.5 text-sm text-gray-700 hover:bg-gray-50 hover:text-blue-600 transition-colors whitespace-nowrap">General</a>
+                            <div class="my-1 border-t border-gray-100"></div>
+                            <a href="Technical-Resources/pamphlets/booklet-final.pdf" target="_blank" rel="noopener noreferrer"
+                                class="flex items-center gap-2 px-4 py-2.5 text-sm text-gray-700 hover:bg-gray-50 hover:text-blue-600 transition-colors whitespace-nowrap font-semibold">
+                                <i class="ri-book-open-line text-base text-blue-600"></i>Catalogue
+                            </a>
+                        </div>
+                    </div>
+                    <a href="career.html" class="nav-link">Career</a>
+                    <a href="blogs.html" class="nav-link">Blogs</a>
+                    <div class="relative group ml-1">
+                        <a href="contact.html"
+                            class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-full text-sm font-semibold transition-all duration-200 whitespace-nowrap shadow-sm hover:shadow-md flex items-center gap-1">
+                            Contact <i
+                                class="ri-arrow-down-s-line text-base transition-transform group-hover:rotate-180"></i>
+                        </a>
+                        <div
+                            class="absolute top-full right- -10 mt-2 w-52 bg-white shadow-lg rounded-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 py-2 z-50">
+                            <a href="adminstrative.html"
+                                class="block px-4 py-2.5 text-sm text-gray-700 hover:bg-gray-50 hover:text-blue-600 transition-colors whitespace-nowrap">Administrative</a>
+                            <a href="feedback.html"
+                                class="block px-4 py-2.5 text-sm text-gray-700 hover:bg-gray-50 hover:text-blue-600 transition-colors whitespace-nowrap">Customer
+                                Feedback</a>
+                            <a href="design.html"
+                                class="block px-4 py-2.5 text-sm text-gray-700 hover:bg-gray-50 hover:text-blue-600 transition-colors whitespace-nowrap">Design
+                                Support</a>
+                            <a href="sales.html"
+                                class="block px-4 py-2.5 text-sm text-gray-700 hover:bg-gray-50 hover:text-blue-600 transition-colors whitespace-nowrap">Marketing &amp; Sales</a>
+                            <a href="service.html"
+                                class="block px-4 py-2.5 text-sm text-gray-700 hover:bg-gray-50 hover:text-blue-600 transition-colors whitespace-nowrap">Service
+                                Support</a>
+                        </div>
+                    </div>
+                    </nav>
+                    <div class="navbar-end-actions hidden xl:flex items-center gap-3 flex-shrink-0">
+                    <!-- Language Switcher -->
+                    <div class="lang-switcher ml-1">
+                        <button class="lang-btn" id="langToggleBtn" onclick="toggleLangDropdown()" translate="no">
+                            <span
+                                style="font-size:9px;font-weight:700;letter-spacing:0.08em;color:#9ca3af;text-transform:uppercase;line-height:1;">Language</span>
+                            <div class="lang-row">
+                                <span id="activeLangFlag" class="flag-icon flag-icon-gb rounded-sm shadow-sm"></span>
+                                <span id="activeLangLabel" translate="no">English</span>
+                                <i class="ri-arrow-down-s-line text-xs" id="langArrow"></i>
+                            </div>
+                        </button>
+                                                <div class="lang-dropdown notranslate" id="langDropdown" translate="no">
+                          <div class="lang-list" id="langList">
+                            <div class="lang-menu-title">Language</div>
+                            <a href="#" class="active" data-lang="english" onclick="setLang(event,'EN','gb');return false;"><span class="flag-icon flag-icon-gb rounded-sm"></span> English</a>
+                            <div class="lang-submenu" id="othersLangGroup">
+                              <button type="button" class="lang-submenu-trigger" id="othersLangToggle" onclick="toggleOthersLangs(event)" aria-expanded="false">
+                                <span class="lang-submenu-label">More</span>
+                                <i class="ri-arrow-right-s-line lang-submenu-caret"></i>
+                              </button>
+                                                            <div class="lang-submenu-panel" id="othersLangPanel">
+                                <div class="lang-submenu lang-submenu-nested" id="indiaLangGroup">
+                                  <button type="button" class="lang-submenu-trigger" id="indiaLangToggle" onclick="toggleIndiaLangs(event)" aria-expanded="false">
+                                    <span class="lang-submenu-label"><span class="flag-icon flag-icon-in rounded-sm"></span> India</span>
+                                    <i class="ri-arrow-right-s-line lang-submenu-caret"></i>
+                                  </button>
+                                  <div class="lang-submenu-panel" id="indiaLangPanel">
+                                    <a href="#" data-lang="hindi" onclick="setLang(event,'HI','in');return false;"><span class="flag-icon flag-icon-in rounded-sm"></span> Hindi</a>
+                                    <a href="#" data-lang="telugu" onclick="setLang(event,'TE','in');return false;"><span class="flag-icon flag-icon-in rounded-sm"></span> Telugu</a>
+                                    <a href="#" data-lang="tamil" onclick="setLang(event,'TA','in');return false;"><span class="flag-icon flag-icon-in rounded-sm"></span> Tamil</a>
+                                    <a href="#" data-lang="malayalam" onclick="setLang(event,'ML','in');return false;"><span class="flag-icon flag-icon-in rounded-sm"></span> Malayalam</a>
+                                    <a href="#" data-lang="kannada" onclick="setLang(event,'KN','in');return false;"><span class="flag-icon flag-icon-in rounded-sm"></span> Kannada</a>
+                                    <a href="#" data-lang="bengali" onclick="setLang(event,'BN','in');return false;"><span class="flag-icon flag-icon-in rounded-sm"></span> Bengali</a>
+                                    <a href="#" data-lang="marathi" onclick="setLang(event,'MR','in');return false;"><span class="flag-icon flag-icon-in rounded-sm"></span> Marathi</a>
+                                    <a href="#" data-lang="gujarati" onclick="setLang(event,'GU','in');return false;"><span class="flag-icon flag-icon-in rounded-sm"></span> Gujarati</a>
+                                    <a href="#" data-lang="punjabi" onclick="setLang(event,'PA','in');return false;"><span class="flag-icon flag-icon-in rounded-sm"></span> Punjabi</a>
+                                    <a href="#" data-lang="odia" onclick="setLang(event,'OR','in');return false;"><span class="flag-icon flag-icon-in rounded-sm"></span> Odia</a>
+                                    <a href="#" data-lang="urdu" onclick="setLang(event,'UR','in');return false;"><span class="flag-icon flag-icon-in rounded-sm"></span> Urdu</a>
+                                  </div>
+                                </div>
+                                <div class="lang-divider"></div>
+                                <a href="#" data-lang="french" onclick="setLang(event,'FR','fr');return false;"><span class="flag-icon flag-icon-fr rounded-sm"></span> French</a>
+                                <a href="#" data-lang="german" onclick="setLang(event,'DE','de');return false;"><span class="flag-icon flag-icon-de rounded-sm"></span> German</a>
+                                <a href="#" data-lang="arabic" onclick="setLang(event,'AR','sa');return false;"><span class="flag-icon flag-icon-sa rounded-sm"></span> Arabic</a>
+                                <a href="#" data-lang="spanish" onclick="setLang(event,'ES','es');return false;"><span class="flag-icon flag-icon-es rounded-sm"></span> Spanish</a>
+                                <a href="#" data-lang="chinese" onclick="setLang(event,'ZH','cn');return false;"><span class="flag-icon flag-icon-cn rounded-sm"></span> Chinese</a>
+                                <a href="#" data-lang="japanese" onclick="setLang(event,'JA','jp');return false;"><span class="flag-icon flag-icon-jp rounded-sm"></span> Japanese</a>
+                                <a href="#" data-lang="portuguese" onclick="setLang(event,'PT','pt');return false;"><span class="flag-icon flag-icon-pt rounded-sm"></span> Portuguese</a>
+                                <a href="#" data-lang="russian" onclick="setLang(event,'RU','ru');return false;"><span class="flag-icon flag-icon-ru rounded-sm"></span> Russian</a>
+                                <div class="lang-divider"></div>
+                                                                <a href="#" data-lang="dutch" onclick="setLang(event,'NL','nl');return false;"><span class="flag-icon flag-icon-nl rounded-sm"></span> Dutch</a>
+                                <div class="lang-submenu lang-submenu-nested" id="extraLangGroup">
+                                  <button type="button" class="lang-submenu-trigger" id="extraLangToggle" onclick="toggleExtraLangs(event)" aria-expanded="false">
+                                    <span class="lang-submenu-label">More</span>
+                                    <i class="ri-arrow-right-s-line lang-submenu-caret"></i>
+                                  </button>
+                                  <div class="lang-submenu-panel" id="extraLangPanel">
+                                    <a href="#" data-lang="italian" onclick="setLang(event,'IT','it');return false;"><span class="flag-icon flag-icon-it rounded-sm"></span> Italian</a>
+                                    <a href="#" data-lang="korean" onclick="setLang(event,'KO','kr');return false;"><span class="flag-icon flag-icon-kr rounded-sm"></span> Korean</a>
+                                    <a href="#" data-lang="turkish" onclick="setLang(event,'TR','tr');return false;"><span class="flag-icon flag-icon-tr rounded-sm"></span> Turkish</a>
+                                    <a href="#" data-lang="indonesian" onclick="setLang(event,'ID','id');return false;"><span class="flag-icon flag-icon-id rounded-sm"></span> Indonesian</a>
+                                    <a href="#" data-lang="swedish" onclick="setLang(event,'SV','se');return false;"><span class="flag-icon flag-icon-se rounded-sm"></span> Swedish</a>
+                                    <a href="#" data-lang="polish" onclick="setLang(event,'PL','pl');return false;"><span class="flag-icon flag-icon-pl rounded-sm"></span> Polish</a>
+                                    <a href="#" data-lang="thai" onclick="setLang(event,'TH','th');return false;"><span class="flag-icon flag-icon-th rounded-sm"></span> Thai</a>
+                                    <a href="#" data-lang="vietnamese" onclick="setLang(event,'VI','vn');return false;"><span class="flag-icon flag-icon-vn rounded-sm"></span> Vietnamese</a>
+                                    <a href="#" data-lang="greek" onclick="setLang(event,'EL','gr');return false;"><span class="flag-icon flag-icon-gr rounded-sm"></span> Greek</a>
+                                    <a href="#" data-lang="hebrew" onclick="setLang(event,'IW','il');return false;"><span class="flag-icon flag-icon-il rounded-sm"></span> Hebrew</a>
+                                    <a href="#" data-lang="ukrainian" onclick="setLang(event,'UK','ua');return false;"><span class="flag-icon flag-icon-ua rounded-sm"></span> Ukrainian</a>
+                                    <a href="#" data-lang="malay" onclick="setLang(event,'MS','my');return false;"><span class="flag-icon flag-icon-my rounded-sm"></span> Malay</a>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+</div>
+                    </div>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button type="button" class="xl:hidden mobile-menu-btn w-10 h-10 inline-flex items-center justify-center rounded-full border border-blue-100 bg-white text-blue-600 hover:bg-blue-50 hover:border-blue-300 transition-colors" aria-label="Open menu" aria-expanded="false">
+                    <i class="ri-menu-line text-xl"></i>
+                </button>
+
+            </div>
+        </div>
+
+    </header>
+
+        <!-- Mobile Menu -->
+    <div id="mobileMenuOverlay"
+        class="fixed inset-0 z-[60] xl:hidden opacity-0 invisible transition-opacity duration-300">
+        <div class="absolute inset-0 bg-black/50 backdrop-blur-sm"></div>
+        <nav id="mobileMenuNav"
+            class="absolute right-0 top-0 bottom-0 w-full max-w-sm sm:max-w-md bg-white shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+
+            <div class="mobile-menu-header flex items-center justify-between gap-3 px-4 py-3.5 border-b border-gray-100 flex-shrink-0">
+                <a href="index.html" class="flex items-center gap-2.5 min-w-0">
+                    <img src="logo.png" alt="Presevi" class="h-9 w-auto object-contain flex-shrink-0">
+                    <span class="font-bold text-gray-900 text-[0.95rem] tracking-wide truncate">PRESEVI</span>
+                </a>
+                <button type="button" id="mobileMenuClose" class="w-10 h-10 flex items-center justify-center rounded-full border border-gray-200 text-gray-600 hover:bg-gray-50 hover:text-gray-900 transition-colors flex-shrink-0" aria-label="Close menu">
+                    <i class="ri-close-line text-xl"></i>
+                </button>
+            </div>
+
+            <div class="mobile-menu-body flex-1 overflow-y-auto overscroll-contain px-3 py-3">
+            <div class="mobile-menu-links space-y-0.5">
+                <a href="index.html"
+                    class="mobile-nav-link block px-3.5 py-2.5 text-gray-800 hover:bg-blue-50 hover:text-blue-600 rounded-xl transition-colors font-medium text-[0.95rem]">Home</a>
+                <a href="about.html"
+                    class="mobile-nav-link block px-3.5 py-2.5 text-gray-800 hover:bg-blue-50 hover:text-blue-600 rounded-xl transition-colors font-medium text-[0.95rem]">About</a>
+
+                <div class="mobile-accordion" data-mobile-accordion>
+                    <button type="button" class="mobile-accordion-btn w-full flex items-center justify-between px-3.5 py-2.5 text-gray-800 hover:bg-blue-50 hover:text-blue-600 rounded-xl transition-colors font-medium text-left text-[0.95rem]" aria-expanded="false">
+                        <span>Products &amp; Services</span>
+                        <i class="ri-arrow-down-s-line text-lg text-gray-400 transition-transform duration-200 flex-shrink-0"></i>
+                    </button>
+                    <div class="mobile-accordion-panel hidden pl-1 pb-1 space-y-0.5">
+                        <a href="products-services.html" data-cat-link="all"
+                            class="block px-3.5 py-2 text-sm text-gray-700 hover:bg-blue-50 hover:text-blue-600 rounded-lg transition-colors font-medium">All Products</a>
+                        <a href="products-services.html?cat=hvac" data-cat-link="hvac"
+                            class="block px-3.5 py-2 text-sm text-gray-600 hover:bg-blue-50 hover:text-blue-600 rounded-lg transition-colors">HVAC</a>
+                        <a href="products-services.html?cat=telecom" data-cat-link="telecom"
+                            class="block px-3.5 py-2 text-sm text-gray-600 hover:bg-blue-50 hover:text-blue-600 rounded-lg transition-colors">Telecom</a>
+                        <a href="products-services.html?cat=hospitality" data-cat-link="hospitality"
+                            class="block px-3.5 py-2 text-sm text-gray-600 hover:bg-blue-50 hover:text-blue-600 rounded-lg transition-colors">Hospitality</a>
+                        <a href="products-services.html?cat=energy" data-cat-link="energy"
+                            class="block px-3.5 py-2 text-sm text-gray-600 hover:bg-blue-50 hover:text-blue-600 rounded-lg transition-colors">Energy</a>
+                        <a href="products-services.html?cat=agriculture" data-cat-link="agriculture"
+                            class="block px-3.5 py-2 text-sm text-gray-600 hover:bg-blue-50 hover:text-blue-600 rounded-lg transition-colors">Agriculture</a>
+                        <a href="products-services.html?cat=general" data-cat-link="general"
+                            class="block px-3.5 py-2 text-sm text-gray-600 hover:bg-blue-50 hover:text-blue-600 rounded-lg transition-colors">General</a>
+                        <div class="my-1 mx-3 border-t border-gray-100"></div>
+                        <a href="Technical-Resources/pamphlets/booklet-final.pdf" target="_blank" rel="noopener noreferrer"
+                            class="flex items-center gap-2 px-3.5 py-2 text-sm text-gray-700 hover:bg-blue-50 hover:text-blue-600 rounded-lg transition-colors font-semibold">
+                            <i class="ri-book-open-line text-base text-blue-600"></i>Catalogue
+                        </a>
+                    </div>
+                </div>
+
+                <a href="career.html"
+                    class="mobile-nav-link block px-3.5 py-2.5 text-gray-800 hover:bg-blue-50 hover:text-blue-600 rounded-xl transition-colors font-medium text-[0.95rem]">Career</a>
+                <a href="blogs.html"
+                    class="mobile-nav-link block px-3.5 py-2.5 text-gray-800 hover:bg-blue-50 hover:text-blue-600 rounded-xl transition-colors font-medium text-[0.95rem]">Blogs</a>
+
+                <div class="mobile-accordion" data-mobile-accordion>
+                    <button type="button" class="mobile-accordion-btn w-full flex items-center justify-between px-3.5 py-2.5 text-gray-800 hover:bg-blue-50 hover:text-blue-600 rounded-xl transition-colors font-medium text-left text-[0.95rem]" aria-expanded="false">
+                        <span>Contact</span>
+                        <i class="ri-arrow-down-s-line text-lg text-gray-400 transition-transform duration-200 flex-shrink-0"></i>
+                    </button>
+                    <div class="mobile-accordion-panel hidden pl-1 pb-1 space-y-0.5">
+                        <a href="contact.html"
+                            class="block px-3.5 py-2 text-sm text-gray-700 hover:bg-blue-50 hover:text-blue-600 rounded-lg transition-colors font-medium">Contact Us</a>
+                        <a href="adminstrative.html"
+                            class="block px-3.5 py-2 text-sm text-gray-600 hover:bg-blue-50 hover:text-blue-600 rounded-lg transition-colors">Administrative</a>
+                        <a href="feedback.html"
+                            class="block px-3.5 py-2 text-sm text-gray-600 hover:bg-blue-50 hover:text-blue-600 rounded-lg transition-colors">Customer Feedback</a>
+                        <a href="design.html"
+                            class="block px-3.5 py-2 text-sm text-gray-600 hover:bg-blue-50 hover:text-blue-600 rounded-lg transition-colors">Design Support</a>
+                        <a href="sales.html"
+                            class="block px-3.5 py-2 text-sm text-gray-600 hover:bg-blue-50 hover:text-blue-600 rounded-lg transition-colors">Marketing &amp; Sales</a>
+                        <a href="service.html"
+                            class="block px-3.5 py-2 text-sm text-gray-600 hover:bg-blue-50 hover:text-blue-600 rounded-lg transition-colors">Service Support</a>
+                    </div>
+                </div>
+
+            </div>
+            </div>
+
+            <div class="mobile-menu-footer flex-shrink-0 p-3.5 border-t border-gray-100 bg-white">
+                <a href="contact.html" class="flex items-center justify-center gap-2 w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold transition-colors shadow-sm">
+                    Contact Us <i class="ri-arrow-right-line"></i>
+                </a>
+            </div>
+        </nav>
+    </div>
+
+
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 py-8 md:py-12">
+    <div id="productMissing" class="hidden text-center py-20 bg-white rounded-2xl border border-dashed border-gray-200">
+      <i class="ri-error-warning-line text-4xl text-gray-300 mb-3"></i>
+      <h1 class="text-xl font-bold text-gray-800 mb-2">Product not found</h1>
+      <p class="text-gray-500 mb-6">Please go back to the catalogue and choose a product.</p>
+      <a href="catalogue.html" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-blue-600 text-white font-semibold hover:bg-blue-700">Back to Catalogue</a>
+    </div>
+
+    <div id="productContent" class="hidden">
+      <div class="mb-6 flex flex-wrap items-center justify-between gap-3">
+        <button type="button" id="productBackBtn"
+          class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-gray-200 bg-white text-sm font-semibold text-gray-700 hover:border-blue-500 hover:text-blue-700 transition shadow-sm">
+          <i class="ri-arrow-left-line"></i>
+          Back
+        </button>
+        <nav class="text-sm text-gray-500 flex flex-wrap items-center gap-1">
+          <a href="index.html" class="hover:text-blue-700">Home</a>
+          <i class="ri-arrow-right-s-line"></i>
+          <a href="products-services.html" class="hover:text-blue-700">Products &amp; Services</a>
+          <i class="ri-arrow-right-s-line"></i>
+          <span id="crumbName" class="text-blue-700 font-medium"></span>
+        </nav>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <!-- Left: product info -->
+        <section class="lg:col-span-7 space-y-6">
+          <div class="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
+            <div class="bg-gray-50 p-6 md:p-8">
+              <div class="relative flex items-center justify-center min-h-[280px]">
+                <button type="button" id="productImagePrev" aria-label="Previous image"
+                  class="hidden absolute left-0 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-white border border-gray-200 shadow-sm text-gray-700 hover:text-blue-600 hover:border-blue-300 items-center justify-center">
+                  <i class="ri-arrow-left-s-line text-xl"></i>
+                </button>
+                <div id="productImageZoom" class="product-image-zoom relative w-full h-[280px] md:h-[320px] overflow-hidden rounded-xl flex items-center justify-center bg-gray-50"
+                  title="Hover to zoom · Click for full view">
+                  <img id="productImage" src="" alt="" class="max-h-full max-w-full object-contain pointer-events-none select-none">
+                </div>
+                <button type="button" id="productImageZoomBtn" aria-label="Zoom image"
+                  class="absolute top-2 right-2 z-10 w-10 h-10 rounded-full bg-white border border-gray-200 shadow-sm text-gray-700 hover:text-blue-600 hover:border-blue-300 inline-flex items-center justify-center">
+                  <i class="ri-zoom-in-line text-lg"></i>
+                </button>
+                <button type="button" id="productImageNext" aria-label="Next image"
+                  class="hidden absolute right-0 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-white border border-gray-200 shadow-sm text-gray-700 hover:text-blue-600 hover:border-blue-300 items-center justify-center">
+                  <i class="ri-arrow-right-s-line text-xl"></i>
+                </button>
+              </div>
+
+              <div id="productImageLightbox" class="hidden fixed inset-0 z-[120] bg-black/80 backdrop-blur-sm items-center justify-center p-4"
+                role="dialog" aria-modal="true" aria-label="Product image zoom">
+                <button type="button" id="productLightboxClose" aria-label="Close"
+                  class="absolute top-4 right-4 w-11 h-11 rounded-full bg-white/95 text-gray-800 hover:bg-white inline-flex items-center justify-center shadow">
+                  <i class="ri-close-line text-2xl"></i>
+                </button>
+                <button type="button" id="productLightboxPrev" aria-label="Previous image"
+                  class="hidden absolute left-3 md:left-6 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/95 text-gray-800 hover:bg-white items-center justify-center shadow">
+                  <i class="ri-arrow-left-s-line text-2xl"></i>
+                </button>
+                <div class="lb-img-wrap flex items-center justify-center">
+                  <img id="productLightboxImage" src="" alt="">
+                </div>
+                <button type="button" id="productLightboxNext" aria-label="Next image"
+                  class="hidden absolute right-3 md:right-6 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/95 text-gray-800 hover:bg-white items-center justify-center shadow">
+                  <i class="ri-arrow-right-s-line text-2xl"></i>
+                </button>
+                <div class="absolute bottom-5 left-1/2 -translate-x-1/2 flex items-center gap-2 bg-white/95 rounded-full px-2 py-1.5 shadow">
+                  <button type="button" id="productLightboxZoomOut" aria-label="Zoom out"
+                    class="w-9 h-9 rounded-full hover:bg-gray-100 text-gray-700 inline-flex items-center justify-center">
+                    <i class="ri-zoom-out-line text-lg"></i>
+                  </button>
+                  <span id="productLightboxZoomLabel" class="text-xs font-semibold text-gray-600 min-w-[3rem] text-center">100%</span>
+                  <button type="button" id="productLightboxZoomIn" aria-label="Zoom in"
+                    class="w-9 h-9 rounded-full hover:bg-gray-100 text-gray-700 inline-flex items-center justify-center">
+                    <i class="ri-zoom-in-line text-lg"></i>
+                  </button>
+                  <button type="button" id="productLightboxZoomReset" aria-label="Reset zoom"
+                    class="w-9 h-9 rounded-full hover:bg-gray-100 text-gray-700 inline-flex items-center justify-center">
+                    <i class="ri-refresh-line text-lg"></i>
+                  </button>
+                </div>
+              </div>
+              <p id="productImageCount" class="hidden text-center text-xs text-gray-500 mt-3"></p>
+              <div id="productThumbs" class="hidden mt-4 flex gap-2 overflow-x-auto pb-1"></div>
+            </div>
+            <div class="p-6 md:p-8">
+              <h1 id="productTitle" class="text-2xl md:text-3xl font-bold text-gray-900 mb-4"></h1>
+              <div id="productModelsWrap" class="hidden mb-5">
+                <h2 class="text-sm font-bold uppercase tracking-wide text-gray-500 mb-2">Model No.</h2>
+                <div id="productModels" class="flex flex-wrap gap-2"></div>
+              </div>
+              <h2 class="text-sm font-bold uppercase tracking-wide text-gray-500 mb-2">About this product</h2>
+              <p id="productAbout" class="text-gray-600 leading-relaxed"></p>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-gray-100 shadow-sm p-6 md:p-8">
+            <h2 class="text-lg font-bold text-gray-900 mb-4">Features</h2>
+            <ul id="productFeatures" class="space-y-3"></ul>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-gray-100 shadow-sm p-6 md:p-8">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+              <h2 class="text-lg font-bold text-gray-900">Product Datasheet (PDF)</h2>
+              <a id="productPdfLink" href="#" target="_blank" rel="noopener"
+                class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-blue-600 text-white text-sm font-semibold hover:bg-blue-700">
+                <i class="ri-file-pdf-2-line"></i> Open / Download PDF
+              </a>
+            </div>
+            <div class="rounded-xl overflow-hidden border border-gray-200 bg-gray-50">
+              <iframe id="productPdfFrame" title="Product PDF" class="w-full h-[480px]" src=""></iframe>
+            </div>
+            <p id="productPdfNote" class="hidden text-sm text-amber-700 mt-3">PDF preview unavailable for this product. Use the download button if shown, or contact us for the datasheet.</p>
+          </div>
+        </section>
+
+        <!-- Right: enquiry form -->
+        <aside class="lg:col-span-5">
+          <div class="bg-white rounded-2xl border border-gray-100 shadow-sm p-6 md:p-8 lg:sticky lg:top-28">
+            <div class="flex items-center gap-3 mb-6">
+              <div class="w-10 h-10 bg-blue-100 rounded-xl flex items-center justify-center">
+                <i class="ri-mail-send-line text-blue-600 text-xl"></i>
+              </div>
+              <div>
+                <h2 class="text-lg font-bold text-gray-900">Product Enquiry</h2>
+                <p id="formProductLabel" class="text-sm text-blue-600 font-medium"></p>
+                <p class="text-xs text-gray-500 mt-1">Add more products to your enquiry cart, then send one combined request.</p>
+              </div>
+            </div>
+
+            <form id="productDetailForm" class="space-y-4">
+              <input type="hidden" id="detailProductField" name="Product">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-semibold text-gray-600 mb-1">Name *</label>
+                  <input type="text" name="name" required placeholder="Your name"
+                    class="w-full px-3 py-2.5 border border-gray-200 rounded-lg text-sm focus:outline-none focus:border-blue-500">
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-gray-600 mb-1">Phone *</label>
+                  <input type="tel" name="phone" required placeholder="+91 XXXXXXXXXX"
+                    class="w-full px-3 py-2.5 border border-gray-200 rounded-lg text-sm focus:outline-none focus:border-blue-500">
+                </div>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-gray-600 mb-1">Email *</label>
+                <input type="email" name="email" required placeholder="your@email.com"
+                  class="w-full px-3 py-2.5 border border-gray-200 rounded-lg text-sm focus:outline-none focus:border-blue-500">
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-gray-600 mb-1">Model No. *</label>
+                <input type="text" name="model" required placeholder="Enter model number"
+                  class="w-full px-3 py-2.5 border border-gray-200 rounded-lg text-sm focus:outline-none focus:border-blue-500">
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-gray-600 mb-1">Company</label>
+                <input type="text" name="company" placeholder="Company name"
+                  class="w-full px-3 py-2.5 border border-gray-200 rounded-lg text-sm focus:outline-none focus:border-blue-500">
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-gray-600 mb-1">Message</label>
+                <textarea name="message" rows="4" placeholder="Tell us your requirements..."
+                  class="w-full px-3 py-2.5 border border-gray-200 rounded-lg text-sm focus:outline-none focus:border-blue-500 resize-none"></textarea>
+              </div>
+              <div id="detailFormMsg" class="hidden text-sm p-3 rounded-lg"></div>
+              <button type="submit"
+                class="w-full bg-blue-600 hover:bg-blue-700 text-white py-3 rounded-xl font-semibold transition flex items-center justify-center gap-2">
+                <span id="detailSubmitText">Send Enquiry</span>
+                <i id="detailSubmitIcon" class="ri-send-plane-line"></i>
+              </button>
+            </form>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Related / suggested products -->
+      <section id="relatedProductsSection" class="mt-12 hidden">
+        <div class="flex flex-wrap items-end justify-between gap-3 mb-6">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-wider text-blue-600 mb-1">Suggestions</p>
+            <h2 class="text-2xl font-bold text-gray-900">Related Products</h2>
+            <p id="relatedProductsSubtitle" class="text-sm text-gray-500 mt-1">More controllers you may also need</p>
+          </div>
+          <a href="catalogue.html" class="inline-flex items-center gap-1.5 text-sm font-semibold text-blue-600 hover:text-blue-700">
+            View full catalogue <i class="ri-arrow-right-line"></i>
+          </a>
+        </div>
+        <div id="relatedProductsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+      </section>
+    </div>
+  </main>
+
+  <script src="products-data.js?v=mxsp69gw"></script>
+  <script src="enquiry-cart.js?v=enq2" defer></script>
+  <script src="product-detail.js?v=enq2"></script>
+
+    <footer class="bg-gray-900 text-white pt-20 pb-8">
+        <div class="container mx-auto px-6 lg:px-12">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+                <div class="lg:col-span-1">
+                    <div style="display:flex;align-items:center;gap:12px;margin-bottom:1rem;">
+                        <img alt="Presevi Industries" class="h-14" src="assests/logo.png" onerror="this.src='logo.png'">
+                        <div style="display:flex;flex-direction:column;">
+                            <span class="brand-name" style="color:#fff;">PRESEVI</span>
+                            <span class="brand-sub" style="color:#93c5fd;">Industries Pvt. Ltd.</span>
+                        </div>
+                    </div>
+                    <p class="text-gray-400 leading-relaxed text-sm mb-6">Engineering excellence in electronic
+                        controllers since 1986. Delivering innovative solutions across HVAC, telecom, hospitality, and
+                        industrial sectors worldwide.</p>
+                    <div class="flex gap-3"><a href="https://linkedin.com" aria-label="LinkedIn"
+                            class="w-10 h-10 flex items-center justify-center bg-gray-800 hover:bg-blue-500 rounded-xl transition-all duration-300 hover:scale-110"><i
+                                class="ri-linkedin-fill"></i></a><a href="https://twitter.com" aria-label="Twitter"
+                            class="w-10 h-10 flex items-center justify-center bg-gray-800 hover:bg-blue-500 rounded-xl transition-all duration-300 hover:scale-110"><i
+                                class="ri-twitter-x-line"></i></a><a href="https://facebook.com" aria-label="Facebook"
+                            class="w-10 h-10 flex items-center justify-center bg-gray-800 hover:bg-blue-500 rounded-xl transition-all duration-300 hover:scale-110"><i
+                                class="ri-facebook-fill"></i></a><a href="https://instagram.com" aria-label="Instagram"
+                            class="w-10 h-10 flex items-center justify-center bg-gray-800 hover:bg-blue-500 rounded-xl transition-all duration-300 hover:scale-110"><i
+                                class="ri-instagram-fill"></i></a></div>
+                </div>
+                <div>
+                    <h4 class="text-lg font-bold mb-6 text-white">Quick Links</h4>
+                    <ul class="space-y-3">
+                        <li><a class="text-gray-400 hover:text-blue-400 transition-colors text-sm flex items-center gap-2 group"
+                                href="about.html"><i
+                                    class="ri-arrow-right-s-line text-blue-500 opacity-0 group-hover:opacity-100 transition-opacity -ml-4 group-hover:ml-0"></i>About
+                                Us</a></li>
+                        <li><a class="text-gray-400 hover:text-blue-400 transition-colors text-sm flex items-center gap-2 group"
+                                href="products-services.html"><i
+                                    class="ri-arrow-right-s-line text-blue-500 opacity-0 group-hover:opacity-100 transition-opacity -ml-4 group-hover:ml-0"></i>Products &amp; Services</a>
+                        </li>
+                        <li><a class="text-gray-400 hover:text-blue-400 transition-colors text-sm flex items-center gap-2 group"
+                                href="career.html"><i
+                                    class="ri-arrow-right-s-line text-blue-500 opacity-0 group-hover:opacity-100 transition-opacity -ml-4 group-hover:ml-0"></i>Careers</a>
+                        </li>
+                        <li><a class="text-gray-400 hover:text-blue-400 transition-colors text-sm flex items-center gap-2 group"
+                                href="contact.html"><i
+                                    class="ri-arrow-right-s-line text-blue-500 opacity-0 group-hover:opacity-100 transition-opacity -ml-4 group-hover:ml-0"></i>Contact</a>
+                        </li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-bold mb-6 text-white">Products &amp; Services</h4>
+                    <ul class="space-y-3">
+                        <li><a href="products-services.html?cat=hvac" data-cat-link="hvac"
+                                class="text-gray-400 hover:text-blue-400 transition-colors text-sm flex items-center gap-2 group"><i
+                                    class="ri-arrow-right-s-line text-blue-500 opacity-0 group-hover:opacity-100 transition-opacity -ml-4 group-hover:ml-0"></i>HVAC
+                                Controllers</a></li>
+                        <li><a href="products-services.html?cat=telecom" data-cat-link="telecom"
+                                class="text-gray-400 hover:text-blue-400 transition-colors text-sm flex items-center gap-2 group"><i
+                                    class="ri-arrow-right-s-line text-blue-500 opacity-0 group-hover:opacity-100 transition-opacity -ml-4 group-hover:ml-0"></i>Telecom
+                                Systems</a></li>
+                        <li><a href="products-services.html?cat=hospitality" data-cat-link="hospitality"
+                                class="text-gray-400 hover:text-blue-400 transition-colors text-sm flex items-center gap-2 group"><i
+                                    class="ri-arrow-right-s-line text-blue-500 opacity-0 group-hover:opacity-100 transition-opacity -ml-4 group-hover:ml-0"></i>Hospitality
+                                Tech</a></li>
+                        <li><a href="products-services.html?cat=energy" data-cat-link="energy"
+                                class="text-gray-400 hover:text-blue-400 transition-colors text-sm flex items-center gap-2 group"><i
+                                    class="ri-arrow-right-s-line text-blue-500 opacity-0 group-hover:opacity-100 transition-opacity -ml-4 group-hover:ml-0"></i>Energy
+                                Management</a></li>
+                        <li><a href="products-services.html?cat=agriculture" data-cat-link="agriculture"
+                                class="text-gray-400 hover:text-blue-400 transition-colors text-sm flex items-center gap-2 group"><i
+                                    class="ri-arrow-right-s-line text-blue-500 opacity-0 group-hover:opacity-100 transition-opacity -ml-4 group-hover:ml-0"></i>Agriculture
+                                Tech</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-bold mb-6 text-white">Contact Us</h4>
+                    <ul class="space-y-4 text-sm">
+                        <li class="flex items-start gap-3">
+                            <div
+                                class="w-10 h-10 bg-gray-800 rounded-xl flex items-center justify-center flex-shrink-0">
+                                <i class="ri-map-pin-line text-blue-500"></i>
+                            </div><span class="text-gray-400">16,
+                                Pillayar Kovil Street,<br>Kanakam, Tharamani,<br>Chennai - 600113, India</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <div
+                                class="w-10 h-10 bg-gray-800 rounded-xl flex items-center justify-center flex-shrink-0">
+                                <i class="ri-phone-line text-blue-500"></i>
+                            </div><a href="tel:+919445092563"
+                                class="text-gray-400 hover:text-blue-400 transition-colors">+91 94450 92563</a>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <div
+                                class="w-10 h-10 bg-gray-800 rounded-xl flex items-center justify-center flex-shrink-0">
+                                <i class="ri-mail-line text-blue-500"></i>
+                            </div>
+                            <div class="flex flex-col gap-1">
+                                <a href="mailto:info@presevi.in"
+                                    class="text-gray-400 hover:text-blue-400 transition-colors">info@presevi.in</a>
+                                <a href="mailto:marketing@presevi.in"
+                                    class="text-gray-400 hover:text-blue-400 transition-colors">marketing@presevi.in</a>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 pt-8">
+                <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+                    <div class="text-sm text-gray-500">© 2026 Presevi Industries Pvt. Ltd. All rights reserved.</div>
+                    <div class="flex gap-6 text-sm"><a href="privacy-policy.html"
+                            class="text-gray-500 hover:text-blue-400 transition-colors">Privacy Policy</a><a
+                            href="terms-conditions.html"
+                            class="text-gray-500 hover:text-blue-400 transition-colors">Terms &amp; Conditions</a><a
+                            href="quality-policy.html"
+                            class="text-gray-500 hover:text-blue-400 transition-colors">Quality Policy</a></div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+  <script src="main.js?v=enq2" defer></script>
+  <script src="products-data.js?v=mxsp69gw"></script>
+  <script src="site-search.js?v=22" defer></script>
+</body>
+
+</html>

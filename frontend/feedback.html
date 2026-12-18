@@ -1,0 +1,1060 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+    <link rel="icon" type="image/png" href="logo.png">
+    <link rel="shortcut icon" type="image/png" href="logo.png">
+    <link rel="apple-touch-icon" href="logo.png">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customer Feedback - Presevi Industries</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.3.0/fonts/remixicon.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/flag-icon-css@4.1.7/css/flag-icons.min.css" rel="stylesheet">
+
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+
+    /* ── Top Bar ── */
+    .header-top-bar {
+      background: #eff6ff;
+      border-bottom: 1px solid #dbeafe;
+      overflow: visible;
+      max-height: 44px;
+      padding: 0;
+      position: relative;
+      transition: max-height 0.4s ease, opacity 0.3s ease, padding 0.3s ease;
+    }
+    .header-top-bar.hidden-bar {
+      max-height: 0 !important;
+      opacity: 0 !important;
+      overflow: hidden !important;
+      padding: 0 !important;
+      border-bottom-width: 0 !important;
+      pointer-events: none;
+    }
+
+    .topbar-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 2.5rem;
+      height: 44px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .topbar-info {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      gap: 1.75rem;
+    }
+
+    .topbar-info li a {
+      color: #374151;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      transition: color 0.2s;
+    }
+
+    .topbar-info li a i {
+      font-size: 13px;
+      color: #2563eb;
+      opacity: 1;
+    }
+
+    .topbar-info li a:hover {
+      color: #2563eb;
+    }
+
+    .topbar-divider {
+      width: 1px;
+      height: 14px;
+      background: #bfdbfe;
+    }
+
+    .topbar-social {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Social Badge with Tooltip */
+    .topbar-social-badge {
+      position: relative;
+    }
+
+    .social-badge-btn {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 6px;
+      color: #6b7280 !important;
+      font-size: 14px;
+      border: 1px solid transparent;
+      transition: all 0.2s;
+    }
+
+    .social-badge-btn:hover {
+      color: #2563eb !important;
+      border-color: #bfdbfe;
+      background: #eff6ff;
+      filter: none;
+    }
+
+    .social-badge-tooltip {
+      position: absolute;
+      bottom: -26px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1d4ed8;
+      color: #fff;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 4px;
+      white-space: nowrap;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.2s;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+    }
+
+    .social-badge-tooltip::before {
+      content: '';
+      position: absolute;
+      top: -5px;
+      left: 50%;
+      transform: translateX(-50%);
+      border-width: 0 5px 5px 5px;
+      border-style: solid;
+      border-color: transparent transparent #f4b942 transparent;
+    }
+
+    .topbar-social-badge:hover .social-badge-tooltip {
+      opacity: 1;
+    }
+
+    /* ── Main Navbar ── */
+    .main-navbar {
+      background: #ffffff;
+      border-bottom: 1px solid #e5e7eb;
+      box-shadow: 0 1px 8px rgba(0, 0, 0, 0.06);
+      transition: box-shadow 0.3s;
+    }
+
+    .main-navbar.scrolled {
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.10);
+    }
+
+    .navbar-inner { width: 90%; max-width: none;
+      margin: 0 auto;
+      padding: 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 72px;
+    }
+
+    .nav-link {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: #374151;
+      text-decoration: none;
+      padding: 6px 2px;
+      position: relative;
+      transition: color 0.2s;
+      white-space: nowrap;
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: #2563eb;
+      border-radius: 2px;
+      transition: width 0.25s;
+    }
+
+    .nav-link:hover {
+      color: #2563eb;
+    }
+
+    .nav-link:hover::after { width: 100%; }
+    .nav-link.nav-current { color: #2563eb; font-weight: 600; }
+    .nav-link.nav-current::after,
+    .nav-link.nav-current:hover::after,
+    .nav-link.nav-current:focus::after { width: 100%; }
+
+    .brand-name { font-size: 1.35rem; font-weight: 800; color: #1e3a8a; letter-spacing: 0.08em; line-height: 1.15; white-space: nowrap; }
+
+    .brand-sub { font-size: 0.75rem; font-weight: 500; color: #2563eb; letter-spacing: 0.03em; line-height: 1.15; white-space: nowrap; }
+
+    @media (min-width: 1280px) {
+      .container {
+        max-width: 1270px !important;
+      }
+    }
+
+    @media (max-width: 767px) {
+      .topbar-inner {
+        padding: 0 1rem;
+        flex-direction: column;
+        gap: 6px;
+      }
+
+      .topbar-info {
+        gap: 0.75rem;
+      }
+
+      .topbar-info li a {
+        font-size: 13px;
+      }
+
+      .topbar-divider {
+        display: none;
+      }
+    }
+
+    @media (max-width: 1023px) {
+      .navbar-inner {
+        padding: 0 1rem;
+      }
+    }
+  
+
+        /* Brand — large (restored) */
+        .navbar-brand {
+            max-width: none !important;
+            min-width: auto !important;
+            gap: 0.75rem !important;
+            align-items: center !important;
+            flex-shrink: 0 !important;
+        }
+        .navbar-brand .navbar-logo,
+        img.navbar-logo {
+            height: 3.25rem !important;
+            width: auto !important;
+            max-height: none !important;
+            flex-shrink: 0 !important;
+            object-fit: contain !important;
+            display: block !important;
+        }
+        @media (min-width: 768px) {
+            .navbar-brand .navbar-logo,
+            img.navbar-logo {
+                height: 3.5rem !important;
+            }
+        }
+        .brand-name {
+            font-size: 1.35rem !important;
+            font-weight: 800 !important;
+            letter-spacing: 0.08em !important;
+            line-height: 1.1 !important;
+            white-space: nowrap !important;
+        }
+        .brand-sub {
+            font-size: 0.75rem !important;
+            font-weight: 500 !important;
+            letter-spacing: 0.03em !important;
+            line-height: 1.15 !important;
+            white-space: nowrap !important;
+            display: block !important;
+        }
+        .navbar-inner {
+            height: 72px !important;
+        }
+        @media (max-width: 1023px) {
+            .brand-sub { display: block !important; font-size: 0.8rem !important; }
+            .brand-name { font-size: 1.35rem !important; }
+            .navbar-brand .navbar-logo,
+            img.navbar-logo { height: 2.75rem !important; }
+            .navbar-inner {
+                height: 64px !important;
+                padding-left: 0 !important;
+                padding-right: 0 !important;
+            }
+        }
+        @media (max-width: 380px) {
+            .brand-name { display: block !important; font-size: 1.15rem !important; }
+        }
+
+</style>
+<style>
+        </style>
+    <script src="translate.js?v=langfix1"></script>
+    <script type="text/javascript" src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+  <link rel="stylesheet" href="site-header.css?v=contactsm1">
+</head>
+
+<body  class="pt-[116px]">
+      <style>
+            #google_translate_element { position: absolute !important; left: -9999px !important; top: 0 !important; width: 1px !important; height: 1px !important; overflow: hidden !important; opacity: 0 !important; pointer-events: none !important; }
+            #google_translate_element .skiptranslate, #google_translate_element .goog-te-gadget, .goog-te-combo { position: absolute !important; left: -9999px !important; width: 1px !important; height: 1px !important; overflow: hidden !important; opacity: 0 !important; pointer-events: none !important; }
+            iframe.goog-te-banner-frame, .goog-te-banner-frame, .VIpgJd-ZVi9od-ORHb, .VIpgJd-ZVi9od-ORHb-OEPmef { display: none !important; visibility: hidden !important; height: 0 !important; }
+            body { top: 0 !important; } .goog-text-highlight { background: none !important; box-shadow: none !important; }
+    </style>
+  <div id="google_translate_element"></div>
+
+  <!-- ═══════════════════════════ HEADER / NAV ═══════════════════════════ -->
+  <header class="fixed top-0 left-0 right-0 z-50">
+        <!-- Top Bar -->
+        <div class="header-top-bar">
+            <div class="topbar-inner">
+                <ul class="topbar-info">
+                    <li><a href="tel:+919445092563"><i class="ri-phone-line"></i>+91 9445092563</a></li>
+                    <li class="topbar-divider"></li>
+                    <li><a href="mailto:info@presevi.in"><i class="ri-mail-line"></i>info@presevi.in</a></li>
+                    <li class="topbar-divider"></li>
+                    <li class="topbar-hide-sm"><a href="mailto:marketing@presevi.in"><i class="ri-mail-line"></i>marketing@presevi.in</a></li>
+                </ul>
+                <div class="hidden md:flex items-center gap-4">
+                    <ul class="topbar-social" style="display:flex;">
+                        <li class="topbar-social-badge">
+                            <a href="//facebook.com" class="social-badge-btn">
+                                <i class="ri-facebook-fill"></i>
+                                <span class="social-badge-tooltip">Facebook</span>
+                            </a>
+                        </li>
+                        <li class="topbar-social-badge">
+                            <a href="https://twitter.com" target="_blank" rel="noopener noreferrer"
+                                class="social-badge-btn">
+                                <i class="ri-twitter-x-line"></i>
+                                <span class="social-badge-tooltip">X (Twitter)</span>
+                            </a>
+                        </li>
+                        <li class="topbar-social-badge">
+                            <a href="//youtube.com" class="social-badge-btn">
+                                <i class="ri-youtube-line"></i>
+                                <span class="social-badge-tooltip">YouTube</span>
+                            </a>
+                        </li>
+                        <li class="topbar-social-badge">
+                            <a href="//linkedin.com" class="social-badge-btn">
+                                <i class="ri-linkedin-fill"></i>
+                                <span class="social-badge-tooltip">LinkedIn</span>
+                            </a>
+                        </li>
+                        <li class="topbar-social-badge">
+                            <a href="//skype.com" class="social-badge-btn">
+                                <i class="ri-google-line"></i>
+                                <span class="social-badge-tooltip">Gmail</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Navbar -->
+        <div class="main-navbar" id="mainNavbar">
+            <div class="navbar-inner">
+
+                <!-- Logo -->
+                <a href="index.html" class="flex items-center gap-3 flex-shrink-0 navbar-brand">
+                    <img src="logo.png" alt="Presevi Industries" class="navbar-logo h-14 w-auto object-contain drop-shadow-sm">
+                    <div style="display: flex; flex-direction: column; margin-top: 2px;">
+                        <span class="brand-name">PRESEVI</span>
+                        <span class="brand-sub">Industries Pvt. Ltd.</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="navbar-center-links hidden xl:flex items-center gap-4 xl:gap-5">
+                    <a href="index.html" class="nav-link">Home</a>
+                    <a href="about.html" class="nav-link">About</a>
+                    <div class="relative group">
+                        <a href="products-services.html" class="nav-link flex items-center gap-1">
+                            Products &amp; Services
+                            <i class="ri-arrow-down-s-line text-base transition-transform group-hover:rotate-180"></i>
+                        </a>
+                        <div
+                            class="absolute top-full left-0 mt-2 w-56 bg-white shadow-lg rounded-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 py-2 z-50">
+                            <a href="products-services.html" data-cat-link="all"
+                                class="block px-4 py-2.5 text-sm text-gray-700 hover:bg-gray-50 hover:text-blue-600 transition-colors whitespace-nowrap">All Products</a>
+                            <a href="products-services.html?cat=hvac" data-cat-link="hvac"
+                                class="block px-4 py-2.5 text-sm text-gray-700 hover:bg-gray-50 hover:text-blue-600 transition-colors whitespace-nowrap">HVAC</a>
+                            <a href="products-services.html?cat=telecom" data-cat-link="telecom"
+                                class="block px-4 py-2.5 text-sm text-gray-700 hover:bg-gray-50 hover:text-blue-600 transition-colors whitespace-nowrap">Telecom</a>
+                            <a href="products-services.html?cat=hospitality" data-cat-link="hospitality"
+                                class="block px-4 py-2.5 text-sm text-gray-700 hover:bg-gray-50 hover:text-blue-600 transition-colors whitespace-nowrap">Hospitality</a>
+                            <a href="products-services.html?cat=energy" data-cat-link="energy"
+                                class="block px-4 py-2.5 text-sm text-gray-700 hover:bg-gray-50 hover:text-blue-600 transition-colors whitespace-nowrap">Energy</a>
+                            <a href="products-services.html?cat=agriculture" data-cat-link="agriculture"
+                                class="block px-4 py-2.5 text-sm text-gray-700 hover:bg-gray-50 hover:text-blue-600 transition-colors whitespace-nowrap">Agriculture</a>
+                            <a href="products-services.html?cat=general" data-cat-link="general"
+                                class="block px-4 py-2.5 text-sm text-gray-700 hover:bg-gray-50 hover:text-blue-600 transition-colors whitespace-nowrap">General</a>
+                            <div class="my-1 border-t border-gray-100"></div>
+                            <a href="Technical-Resources/pamphlets/booklet-final.pdf" target="_blank" rel="noopener noreferrer"
+                                class="flex items-center gap-2 px-4 py-2.5 text-sm text-gray-700 hover:bg-gray-50 hover:text-blue-600 transition-colors whitespace-nowrap font-semibold">
+                                <i class="ri-book-open-line text-base text-blue-600"></i>Catalogue
+                            </a>
+                        </div>
+                    </div>
+                    <a href="career.html" class="nav-link">Career</a>
+                    <a href="blogs.html" class="nav-link">Blogs</a>
+                    <div class="relative group ml-1">
+                        <a href="contact.html"
+                            class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-full text-sm font-semibold transition-all duration-200 whitespace-nowrap shadow-sm hover:shadow-md flex items-center gap-1">
+                            Contact <i
+                                class="ri-arrow-down-s-line text-base transition-transform group-hover:rotate-180"></i>
+                        </a>
+                        <div
+                            class="absolute top-full right- -10 mt-2 w-52 bg-white shadow-lg rounded-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 py-2 z-50">
+                            <a href="adminstrative.html"
+                                class="block px-4 py-2.5 text-sm text-gray-700 hover:bg-gray-50 hover:text-blue-600 transition-colors whitespace-nowrap">Administrative</a>
+                            <a href="feedback.html"
+                                class="block px-4 py-2.5 text-sm text-gray-700 hover:bg-gray-50 hover:text-blue-600 transition-colors whitespace-nowrap">Customer
+                                Feedback</a>
+                            <a href="design.html"
+                                class="block px-4 py-2.5 text-sm text-gray-700 hover:bg-gray-50 hover:text-blue-600 transition-colors whitespace-nowrap">Design
+                                Support</a>
+                            <a href="sales.html"
+                                class="block px-4 py-2.5 text-sm text-gray-700 hover:bg-gray-50 hover:text-blue-600 transition-colors whitespace-nowrap">Marketing &amp; Sales</a>
+                            <a href="service.html"
+                                class="block px-4 py-2.5 text-sm text-gray-700 hover:bg-gray-50 hover:text-blue-600 transition-colors whitespace-nowrap">Service
+                                Support</a>
+                        </div>
+                    </div>
+                    </nav>
+                    <div class="navbar-end-actions hidden xl:flex items-center gap-3 flex-shrink-0">
+                    <!-- Language Switcher -->
+                    <div class="lang-switcher ml-1">
+                        <button class="lang-btn" id="langToggleBtn" onclick="toggleLangDropdown()" translate="no">
+                            <span
+                                style="font-size:9px;font-weight:700;letter-spacing:0.08em;color:#9ca3af;text-transform:uppercase;line-height:1;">Language</span>
+                            <div class="lang-row">
+                                <span id="activeLangFlag" class="flag-icon flag-icon-gb rounded-sm shadow-sm"></span>
+                                <span id="activeLangLabel" translate="no">English</span>
+                                <i class="ri-arrow-down-s-line text-xs" id="langArrow"></i>
+                            </div>
+                        </button>
+                                                <div class="lang-dropdown notranslate" id="langDropdown" translate="no">
+                          <div class="lang-list" id="langList">
+                            <div class="lang-menu-title">Language</div>
+                            <a href="#" class="active" data-lang="english" onclick="setLang(event,'EN','gb');return false;"><span class="flag-icon flag-icon-gb rounded-sm"></span> English</a>
+                            <div class="lang-submenu" id="othersLangGroup">
+                              <button type="button" class="lang-submenu-trigger" id="othersLangToggle" onclick="toggleOthersLangs(event)" aria-expanded="false">
+                                <span class="lang-submenu-label">More</span>
+                                <i class="ri-arrow-right-s-line lang-submenu-caret"></i>
+                              </button>
+                                                            <div class="lang-submenu-panel" id="othersLangPanel">
+                                <div class="lang-submenu lang-submenu-nested" id="indiaLangGroup">
+                                  <button type="button" class="lang-submenu-trigger" id="indiaLangToggle" onclick="toggleIndiaLangs(event)" aria-expanded="false">
+                                    <span class="lang-submenu-label"><span class="flag-icon flag-icon-in rounded-sm"></span> India</span>
+                                    <i class="ri-arrow-right-s-line lang-submenu-caret"></i>
+                                  </button>
+                                  <div class="lang-submenu-panel" id="indiaLangPanel">
+                                    <a href="#" data-lang="hindi" onclick="setLang(event,'HI','in');return false;"><span class="flag-icon flag-icon-in rounded-sm"></span> Hindi</a>
+                                    <a href="#" data-lang="telugu" onclick="setLang(event,'TE','in');return false;"><span class="flag-icon flag-icon-in rounded-sm"></span> Telugu</a>
+                                    <a href="#" data-lang="tamil" onclick="setLang(event,'TA','in');return false;"><span class="flag-icon flag-icon-in rounded-sm"></span> Tamil</a>
+                                    <a href="#" data-lang="malayalam" onclick="setLang(event,'ML','in');return false;"><span class="flag-icon flag-icon-in rounded-sm"></span> Malayalam</a>
+                                    <a href="#" data-lang="kannada" onclick="setLang(event,'KN','in');return false;"><span class="flag-icon flag-icon-in rounded-sm"></span> Kannada</a>
+                                    <a href="#" data-lang="bengali" onclick="setLang(event,'BN','in');return false;"><span class="flag-icon flag-icon-in rounded-sm"></span> Bengali</a>
+                                    <a href="#" data-lang="marathi" onclick="setLang(event,'MR','in');return false;"><span class="flag-icon flag-icon-in rounded-sm"></span> Marathi</a>
+                                    <a href="#" data-lang="gujarati" onclick="setLang(event,'GU','in');return false;"><span class="flag-icon flag-icon-in rounded-sm"></span> Gujarati</a>
+                                    <a href="#" data-lang="punjabi" onclick="setLang(event,'PA','in');return false;"><span class="flag-icon flag-icon-in rounded-sm"></span> Punjabi</a>
+                                    <a href="#" data-lang="odia" onclick="setLang(event,'OR','in');return false;"><span class="flag-icon flag-icon-in rounded-sm"></span> Odia</a>
+                                    <a href="#" data-lang="urdu" onclick="setLang(event,'UR','in');return false;"><span class="flag-icon flag-icon-in rounded-sm"></span> Urdu</a>
+                                  </div>
+                                </div>
+                                <div class="lang-divider"></div>
+                                <a href="#" data-lang="french" onclick="setLang(event,'FR','fr');return false;"><span class="flag-icon flag-icon-fr rounded-sm"></span> French</a>
+                                <a href="#" data-lang="german" onclick="setLang(event,'DE','de');return false;"><span class="flag-icon flag-icon-de rounded-sm"></span> German</a>
+                                <a href="#" data-lang="arabic" onclick="setLang(event,'AR','sa');return false;"><span class="flag-icon flag-icon-sa rounded-sm"></span> Arabic</a>
+                                <a href="#" data-lang="spanish" onclick="setLang(event,'ES','es');return false;"><span class="flag-icon flag-icon-es rounded-sm"></span> Spanish</a>
+                                <a href="#" data-lang="chinese" onclick="setLang(event,'ZH','cn');return false;"><span class="flag-icon flag-icon-cn rounded-sm"></span> Chinese</a>
+                                <a href="#" data-lang="japanese" onclick="setLang(event,'JA','jp');return false;"><span class="flag-icon flag-icon-jp rounded-sm"></span> Japanese</a>
+                                <a href="#" data-lang="portuguese" onclick="setLang(event,'PT','pt');return false;"><span class="flag-icon flag-icon-pt rounded-sm"></span> Portuguese</a>
+                                <a href="#" data-lang="russian" onclick="setLang(event,'RU','ru');return false;"><span class="flag-icon flag-icon-ru rounded-sm"></span> Russian</a>
+                                <div class="lang-divider"></div>
+                                                                <a href="#" data-lang="dutch" onclick="setLang(event,'NL','nl');return false;"><span class="flag-icon flag-icon-nl rounded-sm"></span> Dutch</a>
+                                <div class="lang-submenu lang-submenu-nested" id="extraLangGroup">
+                                  <button type="button" class="lang-submenu-trigger" id="extraLangToggle" onclick="toggleExtraLangs(event)" aria-expanded="false">
+                                    <span class="lang-submenu-label">More</span>
+                                    <i class="ri-arrow-right-s-line lang-submenu-caret"></i>
+                                  </button>
+                                  <div class="lang-submenu-panel" id="extraLangPanel">
+                                    <a href="#" data-lang="italian" onclick="setLang(event,'IT','it');return false;"><span class="flag-icon flag-icon-it rounded-sm"></span> Italian</a>
+                                    <a href="#" data-lang="korean" onclick="setLang(event,'KO','kr');return false;"><span class="flag-icon flag-icon-kr rounded-sm"></span> Korean</a>
+                                    <a href="#" data-lang="turkish" onclick="setLang(event,'TR','tr');return false;"><span class="flag-icon flag-icon-tr rounded-sm"></span> Turkish</a>
+                                    <a href="#" data-lang="indonesian" onclick="setLang(event,'ID','id');return false;"><span class="flag-icon flag-icon-id rounded-sm"></span> Indonesian</a>
+                                    <a href="#" data-lang="swedish" onclick="setLang(event,'SV','se');return false;"><span class="flag-icon flag-icon-se rounded-sm"></span> Swedish</a>
+                                    <a href="#" data-lang="polish" onclick="setLang(event,'PL','pl');return false;"><span class="flag-icon flag-icon-pl rounded-sm"></span> Polish</a>
+                                    <a href="#" data-lang="thai" onclick="setLang(event,'TH','th');return false;"><span class="flag-icon flag-icon-th rounded-sm"></span> Thai</a>
+                                    <a href="#" data-lang="vietnamese" onclick="setLang(event,'VI','vn');return false;"><span class="flag-icon flag-icon-vn rounded-sm"></span> Vietnamese</a>
+                                    <a href="#" data-lang="greek" onclick="setLang(event,'EL','gr');return false;"><span class="flag-icon flag-icon-gr rounded-sm"></span> Greek</a>
+                                    <a href="#" data-lang="hebrew" onclick="setLang(event,'IW','il');return false;"><span class="flag-icon flag-icon-il rounded-sm"></span> Hebrew</a>
+                                    <a href="#" data-lang="ukrainian" onclick="setLang(event,'UK','ua');return false;"><span class="flag-icon flag-icon-ua rounded-sm"></span> Ukrainian</a>
+                                    <a href="#" data-lang="malay" onclick="setLang(event,'MS','my');return false;"><span class="flag-icon flag-icon-my rounded-sm"></span> Malay</a>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+</div>
+                    </div>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button type="button" class="xl:hidden mobile-menu-btn w-10 h-10 inline-flex items-center justify-center rounded-full border border-blue-100 bg-white text-blue-600 hover:bg-blue-50 hover:border-blue-300 transition-colors" aria-label="Open menu" aria-expanded="false">
+                    <i class="ri-menu-line text-xl"></i>
+                </button>
+
+            </div>
+        </div>
+
+    </header>
+
+        <!-- Mobile Menu -->
+    <div id="mobileMenuOverlay"
+        class="fixed inset-0 z-[60] xl:hidden opacity-0 invisible transition-opacity duration-300">
+        <div class="absolute inset-0 bg-black/50 backdrop-blur-sm"></div>
+        <nav id="mobileMenuNav"
+            class="absolute right-0 top-0 bottom-0 w-full max-w-sm sm:max-w-md bg-white shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+
+            <div class="mobile-menu-header flex items-center justify-between gap-3 px-4 py-3.5 border-b border-gray-100 flex-shrink-0">
+                <a href="index.html" class="flex items-center gap-2.5 min-w-0">
+                    <img src="logo.png" alt="Presevi" class="h-9 w-auto object-contain flex-shrink-0">
+                    <span class="font-bold text-gray-900 text-[0.95rem] tracking-wide truncate">PRESEVI</span>
+                </a>
+                <button type="button" id="mobileMenuClose" class="w-10 h-10 flex items-center justify-center rounded-full border border-gray-200 text-gray-600 hover:bg-gray-50 hover:text-gray-900 transition-colors flex-shrink-0" aria-label="Close menu">
+                    <i class="ri-close-line text-xl"></i>
+                </button>
+            </div>
+
+            <div class="mobile-menu-body flex-1 overflow-y-auto overscroll-contain px-3 py-3">
+            <div class="mobile-menu-links space-y-0.5">
+                <a href="index.html"
+                    class="mobile-nav-link block px-3.5 py-2.5 text-gray-800 hover:bg-blue-50 hover:text-blue-600 rounded-xl transition-colors font-medium text-[0.95rem]">Home</a>
+                <a href="about.html"
+                    class="mobile-nav-link block px-3.5 py-2.5 text-gray-800 hover:bg-blue-50 hover:text-blue-600 rounded-xl transition-colors font-medium text-[0.95rem]">About</a>
+
+                <div class="mobile-accordion" data-mobile-accordion>
+                    <button type="button" class="mobile-accordion-btn w-full flex items-center justify-between px-3.5 py-2.5 text-gray-800 hover:bg-blue-50 hover:text-blue-600 rounded-xl transition-colors font-medium text-left text-[0.95rem]" aria-expanded="false">
+                        <span>Products &amp; Services</span>
+                        <i class="ri-arrow-down-s-line text-lg text-gray-400 transition-transform duration-200 flex-shrink-0"></i>
+                    </button>
+                    <div class="mobile-accordion-panel hidden pl-1 pb-1 space-y-0.5">
+                        <a href="products-services.html" data-cat-link="all"
+                            class="block px-3.5 py-2 text-sm text-gray-700 hover:bg-blue-50 hover:text-blue-600 rounded-lg transition-colors font-medium">All Products</a>
+                        <a href="products-services.html?cat=hvac" data-cat-link="hvac"
+                            class="block px-3.5 py-2 text-sm text-gray-600 hover:bg-blue-50 hover:text-blue-600 rounded-lg transition-colors">HVAC</a>
+                        <a href="products-services.html?cat=telecom" data-cat-link="telecom"
+                            class="block px-3.5 py-2 text-sm text-gray-600 hover:bg-blue-50 hover:text-blue-600 rounded-lg transition-colors">Telecom</a>
+                        <a href="products-services.html?cat=hospitality" data-cat-link="hospitality"
+                            class="block px-3.5 py-2 text-sm text-gray-600 hover:bg-blue-50 hover:text-blue-600 rounded-lg transition-colors">Hospitality</a>
+                        <a href="products-services.html?cat=energy" data-cat-link="energy"
+                            class="block px-3.5 py-2 text-sm text-gray-600 hover:bg-blue-50 hover:text-blue-600 rounded-lg transition-colors">Energy</a>
+                        <a href="products-services.html?cat=agriculture" data-cat-link="agriculture"
+                            class="block px-3.5 py-2 text-sm text-gray-600 hover:bg-blue-50 hover:text-blue-600 rounded-lg transition-colors">Agriculture</a>
+                        <a href="products-services.html?cat=general" data-cat-link="general"
+                            class="block px-3.5 py-2 text-sm text-gray-600 hover:bg-blue-50 hover:text-blue-600 rounded-lg transition-colors">General</a>
+                        <div class="my-1 mx-3 border-t border-gray-100"></div>
+                        <a href="Technical-Resources/pamphlets/booklet-final.pdf" target="_blank" rel="noopener noreferrer"
+                            class="flex items-center gap-2 px-3.5 py-2 text-sm text-gray-700 hover:bg-blue-50 hover:text-blue-600 rounded-lg transition-colors font-semibold">
+                            <i class="ri-book-open-line text-base text-blue-600"></i>Catalogue
+                        </a>
+                    </div>
+                </div>
+
+                <a href="career.html"
+                    class="mobile-nav-link block px-3.5 py-2.5 text-gray-800 hover:bg-blue-50 hover:text-blue-600 rounded-xl transition-colors font-medium text-[0.95rem]">Career</a>
+                <a href="blogs.html"
+                    class="mobile-nav-link block px-3.5 py-2.5 text-gray-800 hover:bg-blue-50 hover:text-blue-600 rounded-xl transition-colors font-medium text-[0.95rem]">Blogs</a>
+
+                <div class="mobile-accordion" data-mobile-accordion>
+                    <button type="button" class="mobile-accordion-btn w-full flex items-center justify-between px-3.5 py-2.5 text-gray-800 hover:bg-blue-50 hover:text-blue-600 rounded-xl transition-colors font-medium text-left text-[0.95rem]" aria-expanded="false">
+                        <span>Contact</span>
+                        <i class="ri-arrow-down-s-line text-lg text-gray-400 transition-transform duration-200 flex-shrink-0"></i>
+                    </button>
+                    <div class="mobile-accordion-panel hidden pl-1 pb-1 space-y-0.5">
+                        <a href="contact.html"
+                            class="block px-3.5 py-2 text-sm text-gray-700 hover:bg-blue-50 hover:text-blue-600 rounded-lg transition-colors font-medium">Contact Us</a>
+                        <a href="adminstrative.html"
+                            class="block px-3.5 py-2 text-sm text-gray-600 hover:bg-blue-50 hover:text-blue-600 rounded-lg transition-colors">Administrative</a>
+                        <a href="feedback.html"
+                            class="block px-3.5 py-2 text-sm text-gray-600 hover:bg-blue-50 hover:text-blue-600 rounded-lg transition-colors">Customer Feedback</a>
+                        <a href="design.html"
+                            class="block px-3.5 py-2 text-sm text-gray-600 hover:bg-blue-50 hover:text-blue-600 rounded-lg transition-colors">Design Support</a>
+                        <a href="sales.html"
+                            class="block px-3.5 py-2 text-sm text-gray-600 hover:bg-blue-50 hover:text-blue-600 rounded-lg transition-colors">Marketing &amp; Sales</a>
+                        <a href="service.html"
+                            class="block px-3.5 py-2 text-sm text-gray-600 hover:bg-blue-50 hover:text-blue-600 rounded-lg transition-colors">Service Support</a>
+                    </div>
+                </div>
+
+            </div>
+            </div>
+
+            <div class="mobile-menu-footer flex-shrink-0 p-3.5 border-t border-gray-100 bg-white">
+                <a href="contact.html" class="flex items-center justify-center gap-2 w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold transition-colors shadow-sm">
+                    Contact Us <i class="ri-arrow-right-line"></i>
+                </a>
+            </div>
+        </nav>
+    </div>
+
+
+
+  <!-- ═══════════════════════════ PAGE CONTENT ═══════════════════════════ -->
+  <main>
+    <section
+      style="background:#f2f2f2; min-height:100vh; display:flex; align-items:center; justify-content:center; padding:60px 20px;">
+      <div
+        style="background:#fff; max-width:820px; width:100%; padding:56px 52px; box-shadow:0 2px 24px rgba(0,0,0,0.07);">
+
+        <!-- Header -->
+        <div style="text-align:center; margin-bottom:44px;">
+          <div
+            style="display:inline-flex; align-items:center; justify-content:center; width:52px; height:52px; background:#fff8e6; border-radius:50%; margin-bottom:16px;">
+            <i class="ri-chat-smile-2-line" style="font-size:1.6rem; color:#f4b942;"></i>
+          </div>
+          <h1 style="font-size:1.45rem; font-weight:800; letter-spacing:0.08em; color:#111; margin:0 0 10px;">CUSTOMER
+            FEEDBACK FORM</h1>
+          <p style="font-size:0.92rem; color:#888; margin:0;">Your feedback helps us serve you better. We value every
+            response.</p>
+        </div>
+
+        <form>
+          <!-- Name row -->
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:28px; margin-bottom:28px;">
+            <div>
+              <label
+                style="font-size:0.75rem; font-weight:600; letter-spacing:0.06em; color:#555; display:block; margin-bottom:8px;">FIRST
+                NAME</label>
+              <input type="text" placeholder="First name"
+                style="width:100%; border:none; border-bottom:1.5px solid #ccc; outline:none; padding:8px 0; font-size:0.95rem; color:#222; background:transparent; box-sizing:border-box;">
+            </div>
+            <div>
+              <label
+                style="font-size:0.75rem; font-weight:600; letter-spacing:0.06em; color:#555; display:block; margin-bottom:8px;">LAST
+                NAME</label>
+              <input type="text" placeholder="Last name"
+                style="width:100%; border:none; border-bottom:1.5px solid #ccc; outline:none; padding:8px 0; font-size:0.95rem; color:#222; background:transparent; box-sizing:border-box;">
+            </div>
+          </div>
+
+          <!-- Email + Phone -->
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:28px; margin-bottom:28px;">
+            <div>
+              <label
+                style="font-size:0.75rem; font-weight:600; letter-spacing:0.06em; color:#555; display:block; margin-bottom:8px;">EMAIL</label>
+              <input type="email" placeholder="Email address"
+                style="width:100%; border:none; border-bottom:1.5px solid #ccc; outline:none; padding:8px 0; font-size:0.95rem; color:#222; background:transparent; box-sizing:border-box;">
+            </div>
+            <div>
+              <label
+                style="font-size:0.75rem; font-weight:600; letter-spacing:0.06em; color:#555; display:block; margin-bottom:8px;">PHONE
+                NUMBER</label>
+              <input type="tel" placeholder="Phone number"
+                style="width:100%; border:none; border-bottom:1.5px solid #ccc; outline:none; padding:8px 0; font-size:0.95rem; color:#222; background:transparent; box-sizing:border-box;">
+            </div>
+          </div>
+
+          <!-- Product + Overall Experience -->
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:28px; margin-bottom:36px;">
+            <div>
+              <label
+                style="font-size:0.75rem; font-weight:600; letter-spacing:0.06em; color:#555; display:block; margin-bottom:8px;">PRODUCT
+                / SERVICE USED</label>
+              <select
+                style="width:100%; border:none; border-bottom:1.5px solid #ccc; outline:none; padding:8px 0; font-size:0.9rem; color:#555; background:transparent; appearance:none; cursor:pointer; box-sizing:border-box;">
+                <option value="">Select a product</option>
+                <option>HVAC Controllers</option>
+                <option>Telecom Systems</option>
+                <option>Hospitality Tech</option>
+                <option>Energy Management</option>
+                <option>Agriculture Tech</option>
+                <option>General Products</option>
+              </select>
+            </div>
+            <div>
+              <label
+                style="font-size:0.75rem; font-weight:600; letter-spacing:0.06em; color:#555; display:block; margin-bottom:8px;">OVERALL
+                EXPERIENCE</label>
+              <select
+                style="width:100%; border:none; border-bottom:1.5px solid #ccc; outline:none; padding:8px 0; font-size:0.9rem; color:#555; background:transparent; appearance:none; cursor:pointer; box-sizing:border-box;">
+                <option value="">Select experience</option>
+                <option>&#11088; Excellent</option>
+                <option>&#128077; Good</option>
+                <option>&#128528; Average</option>
+                <option>&#128078; Poor</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Star Rating -->
+          <div style="margin-bottom:36px;">
+            <label
+              style="font-size:0.75rem; font-weight:600; letter-spacing:0.06em; color:#555; display:block; margin-bottom:14px;">RATE
+              YOUR EXPERIENCE</label>
+            <div style="display:flex; gap:10px;" id="starRating">
+              <span data-val="1" onclick="setRating(1)"
+                style="font-size:2rem; cursor:pointer; color:#ddd; transition:color 0.15s;">&#9733;</span>
+              <span data-val="2" onclick="setRating(2)"
+                style="font-size:2rem; cursor:pointer; color:#ddd; transition:color 0.15s;">&#9733;</span>
+              <span data-val="3" onclick="setRating(3)"
+                style="font-size:2rem; cursor:pointer; color:#ddd; transition:color 0.15s;">&#9733;</span>
+              <span data-val="4" onclick="setRating(4)"
+                style="font-size:2rem; cursor:pointer; color:#ddd; transition:color 0.15s;">&#9733;</span>
+              <span data-val="5" onclick="setRating(5)"
+                style="font-size:2rem; cursor:pointer; color:#ddd; transition:color 0.15s;">&#9733;</span>
+            </div>
+            <input type="hidden" name="rating" id="ratingValue">
+          </div>
+
+          <!-- Message -->
+          <div style="margin-bottom:40px;">
+            <label
+              style="font-size:0.75rem; font-weight:600; letter-spacing:0.06em; color:#555; display:block; margin-bottom:8px;">YOUR
+              FEEDBACK</label>
+            <textarea rows="5" placeholder="Share your experience, suggestions, or concerns..."
+              style="width:100%; border:none; border-bottom:1.5px solid #ccc; outline:none; padding:8px 0; font-size:0.95rem; color:#222; background:transparent; resize:none; box-sizing:border-box;"></textarea>
+          </div>
+
+          <!-- Submit -->
+          <div style="text-align:center;">
+            <button type="submit"
+              style="background:#f4b942; color:#111; font-size:0.85rem; font-weight:700; letter-spacing:0.1em; padding:14px 48px; border:none; cursor:pointer; transition:background 0.2s;"
+              onmouseover="this.style.background='#e0a830'" onmouseout="this.style.background='#f4b942'">SUBMIT
+              FEEDBACK</button>
+          </div>
+        </form>
+
+      </div>
+    </section>
+  </main>
+  <section class="py-16 px-4 bg-white">
+    <div class="max-w-6xl mx-auto">
+
+      <!-- Heading -->
+      <div class="text-center mb-12">
+        <h2 class="text-2xl md:text-3xl font-bold text-gray-900 mb-3">
+          Support Channels
+        </h2>
+
+        <p class="text-gray-500 text-sm max-w-lg mx-auto">
+          Choose the right department for faster, more accurate assistance.
+        </p>
+
+        <div class="w-12 h-1 bg-blue-500 rounded-full mx-auto mt-4"></div>
+      </div>
+
+      <!-- Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+
+        <!-- Sales -->
+        <a href="sales.html"
+          class="group flex flex-col items-center text-center p-6 rounded-xl border border-gray-100 hover:border-blue-300 hover:bg-blue-50/40 transition-all duration-300">
+
+          <div
+            class="w-12 h-12 flex items-center justify-center rounded-xl text-blue-600 bg-blue-50 mb-4 group-hover:scale-110 transition-transform">
+            <i class="ri-customer-service-line text-xl"></i>
+          </div>
+
+          <h4 class="text-sm font-semibold text-gray-900 mb-1.5">
+            Marketing &amp; Sales
+          </h4>
+
+          <p class="text-xs text-gray-500">
+            Enquiries about products, pricing, and orders.
+          </p>
+
+          <span
+            class="mt-3 text-xs text-blue-600 font-medium flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+            Visit <i class="ri-arrow-right-line"></i>
+          </span>
+        </a>
+
+        <!-- Service -->
+        <a href="service.html"
+          class="group flex flex-col items-center text-center p-6 rounded-xl border border-gray-100 hover:border-blue-300 hover:bg-blue-50/40 transition-all duration-300">
+
+          <div
+            class="w-12 h-12 flex items-center justify-center rounded-xl text-blue-600 bg-blue-50 mb-4 group-hover:scale-110 transition-transform">
+            <i class="ri-tools-line text-xl"></i>
+          </div>
+
+          <h4 class="text-sm font-semibold text-gray-900 mb-1.5">
+            Service Support
+          </h4>
+
+          <p class="text-xs text-gray-500">
+            Technical assistance and after-sales service.
+          </p>
+
+          <span
+            class="mt-3 text-xs text-blue-600 font-medium flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+            Visit <i class="ri-arrow-right-line"></i>
+          </span>
+        </a>
+
+        <!-- Design -->
+        <a href="design.html"
+          class="group flex flex-col items-center text-center p-6 rounded-xl border border-gray-100 hover:border-blue-300 hover:bg-blue-50/40 transition-all duration-300">
+
+          <div
+            class="w-12 h-12 flex items-center justify-center rounded-xl text-blue-600 bg-blue-50 mb-4 group-hover:scale-110 transition-transform">
+            <i class="ri-draft-line text-xl"></i>
+          </div>
+
+          <h4 class="text-sm font-semibold text-gray-900 mb-1.5">
+            Design Support
+          </h4>
+
+          <p class="text-xs text-gray-500">
+            Custom design and engineering consultations.
+          </p>
+
+          <span
+            class="mt-3 text-xs text-blue-600 font-medium flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+            Visit <i class="ri-arrow-right-line"></i>
+          </span>
+        </a>
+
+        <!-- Administrative -->
+        <a href="adminstrative.html"
+          class="group flex flex-col items-center text-center p-6 rounded-xl border border-gray-100 hover:border-blue-300 hover:bg-blue-50/40 transition-all duration-300">
+
+          <div
+            class="w-12 h-12 flex items-center justify-center rounded-xl text-blue-600 bg-blue-50 mb-4 group-hover:scale-110 transition-transform">
+            <i class="ri-building-2-line text-xl"></i>
+          </div>
+
+          <h4 class="text-sm font-semibold text-gray-900 mb-1.5">
+            Administrative
+          </h4>
+
+          <p class="text-xs text-gray-500">
+            General administrative and corporate queries.
+          </p>
+
+          <span
+            class="mt-3 text-xs text-blue-600 font-medium flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+            Visit <i class="ri-arrow-right-line"></i>
+          </span>
+        </a>
+
+        <!-- Feedback -->
+        <a href="feedback.html"
+          class="group flex flex-col items-center text-center p-6 rounded-xl border border-gray-100 hover:border-blue-300 hover:bg-blue-50/40 transition-all duration-300">
+
+          <div
+            class="w-12 h-12 flex items-center justify-center rounded-xl text-blue-600 bg-blue-50 mb-4 group-hover:scale-110 transition-transform">
+            <i class="ri-feedback-line text-xl"></i>
+          </div>
+
+          <h4 class="text-sm font-semibold text-gray-900 mb-1.5">
+            Customer Feedback
+          </h4>
+
+          <p class="text-xs text-gray-500">
+            Share your experience and help us improve.
+          </p>
+
+          <span
+            class="mt-3 text-xs text-blue-600 font-medium flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+            Visit <i class="ri-arrow-right-line"></i>
+          </span>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const stars = document.querySelectorAll('#starRating span');
+    function setRating(val) {
+      document.getElementById('ratingValue').value = val;
+      stars.forEach(s => s.style.color = parseInt(s.dataset.val) <= val ? '#f4b942' : '#ddd');
+    }
+    stars.forEach(s => {
+      s.addEventListener('mouseover', () => stars.forEach(x => x.style.color = parseInt(x.dataset.val) <= parseInt(s.dataset.val) ? '#f4b942' : '#ddd'));
+      s.addEventListener('mouseout', () => {
+        const cur = parseInt(document.getElementById('ratingValue').value) || 0;
+        stars.forEach(x => x.style.color = parseInt(x.dataset.val) <= cur ? '#f4b942' : '#ddd');
+      });
+    });
+  </script>
+
+  <!-- ═══════════════════════════ FOOTER ═══════════════════════════ -->
+  <div style="border-top: 1px solid rgb(31 41 55);"></div>
+      <footer class="bg-gray-900 text-white pt-20 pb-8">
+        <div class="container mx-auto px-6 lg:px-12">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+                <div class="lg:col-span-1">
+                    <div style="display:flex;align-items:center;gap:12px;margin-bottom:1rem;">
+                        <img alt="Presevi Industries" class="h-14" src="assests/logo.png" onerror="this.src='logo.png'">
+                        <div style="display:flex;flex-direction:column;">
+                            <span class="brand-name" style="color:#fff;">PRESEVI</span>
+                            <span class="brand-sub" style="color:#93c5fd;">Industries Pvt. Ltd.</span>
+                        </div>
+                    </div>
+                    <p class="text-gray-400 leading-relaxed text-sm mb-6">Engineering excellence in electronic
+                        controllers since 1986. Delivering innovative solutions across HVAC, telecom, hospitality, and
+                        industrial sectors worldwide.</p>
+                    <div class="flex gap-3"><a href="https://linkedin.com" aria-label="LinkedIn"
+                            class="w-10 h-10 flex items-center justify-center bg-gray-800 hover:bg-blue-500 rounded-xl transition-all duration-300 hover:scale-110"><i
+                                class="ri-linkedin-fill"></i></a><a href="https://twitter.com" aria-label="Twitter"
+                            class="w-10 h-10 flex items-center justify-center bg-gray-800 hover:bg-blue-500 rounded-xl transition-all duration-300 hover:scale-110"><i
+                                class="ri-twitter-x-line"></i></a><a href="https://facebook.com" aria-label="Facebook"
+                            class="w-10 h-10 flex items-center justify-center bg-gray-800 hover:bg-blue-500 rounded-xl transition-all duration-300 hover:scale-110"><i
+                                class="ri-facebook-fill"></i></a><a href="https://instagram.com" aria-label="Instagram"
+                            class="w-10 h-10 flex items-center justify-center bg-gray-800 hover:bg-blue-500 rounded-xl transition-all duration-300 hover:scale-110"><i
+                                class="ri-instagram-fill"></i></a></div>
+                </div>
+                <div>
+                    <h4 class="text-lg font-bold mb-6 text-white">Quick Links</h4>
+                    <ul class="space-y-3">
+                        <li><a class="text-gray-400 hover:text-blue-400 transition-colors text-sm flex items-center gap-2 group"
+                                href="about.html"><i
+                                    class="ri-arrow-right-s-line text-blue-500 opacity-0 group-hover:opacity-100 transition-opacity -ml-4 group-hover:ml-0"></i>About
+                                Us</a></li>
+                        <li><a class="text-gray-400 hover:text-blue-400 transition-colors text-sm flex items-center gap-2 group"
+                                href="products-services.html"><i
+                                    class="ri-arrow-right-s-line text-blue-500 opacity-0 group-hover:opacity-100 transition-opacity -ml-4 group-hover:ml-0"></i>Products &amp; Services</a>
+                        </li>
+                        <li><a class="text-gray-400 hover:text-blue-400 transition-colors text-sm flex items-center gap-2 group"
+                                href="career.html"><i
+                                    class="ri-arrow-right-s-line text-blue-500 opacity-0 group-hover:opacity-100 transition-opacity -ml-4 group-hover:ml-0"></i>Careers</a>
+                        </li>
+                        <li><a class="text-gray-400 hover:text-blue-400 transition-colors text-sm flex items-center gap-2 group"
+                                href="contact.html"><i
+                                    class="ri-arrow-right-s-line text-blue-500 opacity-0 group-hover:opacity-100 transition-opacity -ml-4 group-hover:ml-0"></i>Contact</a>
+                        </li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-bold mb-6 text-white">Products &amp; Services</h4>
+                    <ul class="space-y-3">
+                        <li><a href="products-services.html?cat=hvac" data-cat-link="hvac"
+                                class="text-gray-400 hover:text-blue-400 transition-colors text-sm flex items-center gap-2 group"><i
+                                    class="ri-arrow-right-s-line text-blue-500 opacity-0 group-hover:opacity-100 transition-opacity -ml-4 group-hover:ml-0"></i>HVAC
+                                Controllers</a></li>
+                        <li><a href="products-services.html?cat=telecom" data-cat-link="telecom"
+                                class="text-gray-400 hover:text-blue-400 transition-colors text-sm flex items-center gap-2 group"><i
+                                    class="ri-arrow-right-s-line text-blue-500 opacity-0 group-hover:opacity-100 transition-opacity -ml-4 group-hover:ml-0"></i>Telecom
+                                Systems</a></li>
+                        <li><a href="products-services.html?cat=hospitality" data-cat-link="hospitality"
+                                class="text-gray-400 hover:text-blue-400 transition-colors text-sm flex items-center gap-2 group"><i
+                                    class="ri-arrow-right-s-line text-blue-500 opacity-0 group-hover:opacity-100 transition-opacity -ml-4 group-hover:ml-0"></i>Hospitality
+                                Tech</a></li>
+                        <li><a href="products-services.html?cat=energy" data-cat-link="energy"
+                                class="text-gray-400 hover:text-blue-400 transition-colors text-sm flex items-center gap-2 group"><i
+                                    class="ri-arrow-right-s-line text-blue-500 opacity-0 group-hover:opacity-100 transition-opacity -ml-4 group-hover:ml-0"></i>Energy
+                                Management</a></li>
+                        <li><a href="products-services.html?cat=agriculture" data-cat-link="agriculture"
+                                class="text-gray-400 hover:text-blue-400 transition-colors text-sm flex items-center gap-2 group"><i
+                                    class="ri-arrow-right-s-line text-blue-500 opacity-0 group-hover:opacity-100 transition-opacity -ml-4 group-hover:ml-0"></i>Agriculture
+                                Tech</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-bold mb-6 text-white">Contact Us</h4>
+                    <ul class="space-y-4 text-sm">
+                        <li class="flex items-start gap-3">
+                            <div
+                                class="w-10 h-10 bg-gray-800 rounded-xl flex items-center justify-center flex-shrink-0">
+                                <i class="ri-map-pin-line text-blue-500"></i>
+                            </div><span class="text-gray-400">16,
+                                Pillayar Kovil Street,<br>Kanakam, Tharamani,<br>Chennai - 600113, India</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <div
+                                class="w-10 h-10 bg-gray-800 rounded-xl flex items-center justify-center flex-shrink-0">
+                                <i class="ri-phone-line text-blue-500"></i>
+                            </div><a href="tel:+919445092563"
+                                class="text-gray-400 hover:text-blue-400 transition-colors">+91 94450 92563</a>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <div
+                                class="w-10 h-10 bg-gray-800 rounded-xl flex items-center justify-center flex-shrink-0">
+                                <i class="ri-mail-line text-blue-500"></i>
+                            </div>
+                            <div class="flex flex-col gap-1">
+                                <a href="mailto:info@presevi.in"
+                                    class="text-gray-400 hover:text-blue-400 transition-colors">info@presevi.in</a>
+                                <a href="mailto:marketing@presevi.in"
+                                    class="text-gray-400 hover:text-blue-400 transition-colors">marketing@presevi.in</a>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 pt-8">
+                <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+                    <div class="text-sm text-gray-500">© 2026 Presevi Industries Pvt. Ltd. All rights reserved.</div>
+                    <div class="flex gap-6 text-sm"><a href="privacy-policy.html"
+                            class="text-gray-500 hover:text-blue-400 transition-colors">Privacy Policy</a><a
+                            href="terms-conditions.html"
+                            class="text-gray-500 hover:text-blue-400 transition-colors">Terms &amp; Conditions</a><a
+                            href="quality-policy.html"
+                            class="text-gray-500 hover:text-blue-400 transition-colors">Quality Policy</a></div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+  <script>
+    // Navbar scroll shadow
+    window.addEventListener('scroll', () => {
+      var scrolled = window.scrollY > 10;
+            var mainNav = document.getElementById('mainNavbar');
+            var topBar = document.querySelector('.header-top-bar');
+            if (mainNav) mainNav.classList.toggle('scrolled', scrolled);
+            if (topBar) topBar.classList.toggle('hidden-bar', scrolled);
+    });
+
+    // Mobile menu
+        const mobileMenuBtn = document.querySelector('header .mobile-menu-btn') || document.querySelector('header .xl\\:hidden');
+            const mobileMenuOverlay = document.getElementById('mobileMenuOverlay');
+            const mobileMenuNav = document.getElementById('mobileMenuNav');
+            const mobileMenuClose = document.getElementById('mobileMenuClose');
+            let isMobileMenuOpen = false;
+            function setMobileMenuOpen(open) {
+                if (!mobileMenuBtn || !mobileMenuOverlay || !mobileMenuNav) return;
+                isMobileMenuOpen = open;
+                mobileMenuOverlay.classList.toggle('opacity-0', !open);
+                mobileMenuOverlay.classList.toggle('invisible', !open);
+                mobileMenuNav.classList.toggle('translate-x-full', !open);
+                document.body.classList.toggle('mobile-menu-open', open);
+                const icon = mobileMenuBtn.querySelector('i');
+                if (icon) icon.className = open ? 'ri-close-line text-xl' : 'ri-menu-line text-xl';
+                mobileMenuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+                mobileMenuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+            }
+            if (mobileMenuBtn && mobileMenuOverlay && mobileMenuNav) {
+                mobileMenuBtn.addEventListener('click', function () { setMobileMenuOpen(!isMobileMenuOpen); });
+                if (mobileMenuClose) mobileMenuClose.addEventListener('click', function (e) { e.preventDefault(); setMobileMenuOpen(false); });
+                var backdrop = mobileMenuOverlay.querySelector('.absolute.inset-0');
+                if (backdrop) backdrop.addEventListener('click', function () { setMobileMenuOpen(false); });
+            }
+  </script>
+<script src="main.js?v=enq2" defer></script>
+<script src="products-data.js?v=mxsp69gw"></script>
+<script src="site-search.js?v=22" defer></script>
+<script src="enquiry-cart.js?v=enq2" defer></script>
+</body>
+
+</html>
