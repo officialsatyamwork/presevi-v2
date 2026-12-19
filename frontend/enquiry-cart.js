@@ -1,7 +1,5 @@
-/**
- * Presevi multi-product enquiry cart
- * Persist products in localStorage, enquire all together → marketing@presevi.in
- */
+
+
 (function () {
   'use strict';
 
@@ -9,24 +7,38 @@
   var ENQUIRY_EMAIL = 'marketing@presevi.in';
   var STYLE_ID = 'presevi-enquiry-cart-style';
 
-  /**
-   * Send a submission to marketing@presevi.in (FormSubmit) and save it in the admin panel.
-   * opts.email  - fields for the email (FormSubmit format, e.g. _subject, Name, ...)
-   * opts.record - fields for the backend enquiry (type, name, email, phone, products, ...)
-   * Resolves true if at least one of the two succeeded, so a lead is never lost.
-   */
   window.PreseviSubmitEnquiry = function (opts) {
-    var emailFields = Object.assign({ _captcha: 'false', _template: 'table' }, opts.email || {});
     var record = Object.assign({ source: location.pathname || 'website' }, opts.record || {});
-    var apiBase = window.PRESEVI_API_BASE || '';
+    var apiBase = (typeof window.PRESEVI_API_BASE === 'string')
+      ? window.PRESEVI_API_BASE
+      : (function () {
+          var host = String(location.hostname || '');
+          if (!host || host === 'localhost' || host === '127.0.0.1' || /\.onrender\.com$/i.test(host)) return '';
+          return 'https://presevi-backend.onrender.com';
+        })();
+    var sendEmail;
 
-    var sendEmail = fetch('https://formsubmit.co/ajax/' + ENQUIRY_EMAIL, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify(emailFields)
-    }).then(function (r) { return r.json(); }).then(function (d) {
-      return d && (d.success === true || d.success === 'true');
-    });
+    if (opts.formData) {
+      var formData = opts.formData;
+      if (!formData.has('_captcha')) formData.append('_captcha', 'false');
+      if (!formData.has('_template')) formData.append('_template', 'table');
+      sendEmail = fetch('https://formsubmit.co/ajax/' + ENQUIRY_EMAIL, {
+        method: 'POST',
+        headers: { Accept: 'application/json' },
+        body: formData
+      }).then(function (r) { return r.json(); }).then(function (d) {
+        return d && (d.success === true || d.success === 'true');
+      });
+    } else {
+      var emailFields = Object.assign({ _captcha: 'false', _template: 'table' }, opts.email || {});
+      sendEmail = fetch('https://formsubmit.co/ajax/' + ENQUIRY_EMAIL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(emailFields)
+      }).then(function (r) { return r.json(); }).then(function (d) {
+        return d && (d.success === true || d.success === 'true');
+      });
+    }
 
     var saveRecord = fetch(apiBase + '/api/public/enquiries', {
       method: 'POST',
@@ -40,8 +52,147 @@
     ]).then(function (results) {
       if (!results[0]) console.warn('Presevi: enquiry email failed');
       if (!results[1]) console.warn('Presevi: saving enquiry to admin panel failed');
-      return results[0] || results[1];
+      if (!opts.silentPopup) {
+        var copy = Object.assign(popupCopy(record, results[0]), opts.popup || {});
+        window.PreseviShowSubmitPopup({
+          ok: results[0],
+          title: copy.title,
+          message: copy.message
+        });
+      }
+      return results[0];
     });
+  };
+
+  var POPUP_STYLE_ID = 'presevi-submit-popup-style';
+  var popupTimer = null;
+  var popupLastFocus = null;
+
+  function popupCopy(record, ok) {
+    var type = String((record && record.type) || 'contact');
+    if (!ok) {
+      return {
+        title: 'Could not send',
+        message: 'Your form did not go through. Please try again, or email our marketing team directly.'
+      };
+    }
+    if (type === 'career') {
+      return {
+        title: 'Application received',
+        message: 'Thank you for applying. Our team has received your application and will contact you if your profile is a match.'
+      };
+    }
+    if (type === 'feedback') {
+      return {
+        title: 'Feedback received',
+        message: 'Thank you for sharing your experience. Your feedback has been sent to our team.'
+      };
+    }
+    if (type === 'newsletter') {
+      return {
+        title: "You're on the list",
+        message: 'We will notify you as soon as the Presevi blog launches.'
+      };
+    }
+    if (type === 'product' || type === 'cart') {
+      return {
+        title: 'Enquiry sent',
+        message: 'Thank you. Your product enquiry has been sent to our marketing team. We will get back to you shortly.'
+      };
+    }
+    return {
+      title: 'Message sent',
+      message: 'Thank you. Your message has been sent to our marketing team. We will get back to you shortly.'
+    };
+  }
+
+  function ensurePopupStyles() {
+    if (document.getElementById(POPUP_STYLE_ID)) return;
+    var style = document.createElement('style');
+    style.id = POPUP_STYLE_ID;
+    style.textContent = [
+      '.psp-overlay{position:fixed;inset:0;z-index:120;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(15,23,42,.58);backdrop-filter:blur(8px);opacity:0;visibility:hidden;transition:opacity .22s ease,visibility .22s ease;}',
+      '.psp-overlay.is-open{opacity:1;visibility:visible;}',
+      '.psp-card{position:relative;width:min(440px,100%);background:#fff;border-radius:24px;padding:36px 28px 28px;text-align:center;box-shadow:0 28px 80px rgba(15,23,42,.28);transform:translateY(16px) scale(.96);transition:transform .24s ease;}',
+      '.psp-overlay.is-open .psp-card{transform:translateY(0) scale(1);}',
+      '.psp-close{position:absolute;top:14px;right:14px;width:36px;height:36px;border:0;border-radius:50%;background:#f8fafc;color:#64748b;font-size:22px;line-height:1;cursor:pointer;}',
+      '.psp-close:hover{background:#e2e8f0;color:#0f172a;}',
+      '.psp-icon{width:76px;height:76px;margin:0 auto 18px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:38px;}',
+      '.psp-icon.ok{background:#ecfdf5;color:#059669;box-shadow:0 0 0 10px rgba(16,185,129,.12);}',
+      '.psp-icon.err{background:#fef2f2;color:#dc2626;box-shadow:0 0 0 10px rgba(239,68,68,.12);}',
+      '.psp-card h2{margin:0 0 10px;font-size:1.55rem;line-height:1.2;color:#0f172a;font-weight:800;}',
+      '.psp-card p{margin:0 auto 18px;max-width:34ch;color:#475569;font-size:.98rem;line-height:1.55;}',
+      '.psp-mail{display:inline-flex;align-items:center;gap:8px;margin:0 0 22px;padding:8px 14px;border-radius:999px;background:#eff6ff;color:#1d4ed8;font-size:.86rem;font-weight:700;text-decoration:none;}',
+      '.psp-done{display:inline-flex;align-items:center;justify-content:center;min-width:148px;border:0;border-radius:999px;padding:12px 22px;background:#1d4ed8;color:#fff;font-size:.95rem;font-weight:700;cursor:pointer;box-shadow:0 10px 24px rgba(29,78,216,.28);}',
+      '.psp-done:hover{background:#1e40af;}',
+      '.psp-overlay.is-error .psp-done{background:#0f172a;box-shadow:none;}',
+      '@media (max-width:480px){.psp-card{padding:32px 20px 22px;border-radius:20px;}.psp-card h2{font-size:1.35rem;}}'
+    ].join('');
+    document.head.appendChild(style);
+  }
+
+  function closeSubmitPopup() {
+    var overlay = document.getElementById('preseviSubmitPopup');
+    if (!overlay) return;
+    overlay.classList.remove('is-open');
+    overlay.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+    if (popupTimer) {
+      clearTimeout(popupTimer);
+      popupTimer = null;
+    }
+    if (popupLastFocus && popupLastFocus.focus) popupLastFocus.focus();
+  }
+
+  function ensurePopup() {
+    ensurePopupStyles();
+    var overlay = document.getElementById('preseviSubmitPopup');
+    if (overlay) return overlay;
+    overlay = document.createElement('div');
+    overlay.id = 'preseviSubmitPopup';
+    overlay.className = 'psp-overlay';
+    overlay.setAttribute('aria-hidden', 'true');
+    overlay.innerHTML =
+      '<div class="psp-card" role="dialog" aria-modal="true" aria-labelledby="pspTitle" aria-describedby="pspMessage">' +
+        '<button type="button" class="psp-close" aria-label="Close">&times;</button>' +
+        '<div class="psp-icon ok" id="pspIcon"><i class="ri-checkbox-circle-fill"></i></div>' +
+        '<h2 id="pspTitle">Message sent</h2>' +
+        '<p id="pspMessage"></p>' +
+        '<a class="psp-mail" href="mailto:' + ENQUIRY_EMAIL + '"><i class="ri-mail-line"></i>' + ENQUIRY_EMAIL + '</a>' +
+        '<div><button type="button" class="psp-done">Done</button></div>' +
+      '</div>';
+    document.body.appendChild(overlay);
+    overlay.addEventListener('click', function (e) {
+      if (e.target === overlay) closeSubmitPopup();
+    });
+    overlay.querySelector('.psp-close').addEventListener('click', closeSubmitPopup);
+    overlay.querySelector('.psp-done').addEventListener('click', closeSubmitPopup);
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && overlay.classList.contains('is-open')) closeSubmitPopup();
+    });
+    return overlay;
+  }
+
+  window.PreseviShowSubmitPopup = function (opts) {
+    opts = opts || {};
+    var ok = opts.ok !== false;
+    var overlay = ensurePopup();
+    var icon = overlay.querySelector('#pspIcon');
+    popupLastFocus = document.activeElement;
+    overlay.classList.toggle('is-error', !ok);
+    icon.className = 'psp-icon ' + (ok ? 'ok' : 'err');
+    icon.innerHTML = ok ? '<i class="ri-checkbox-circle-fill"></i>' : '<i class="ri-error-warning-fill"></i>';
+    overlay.querySelector('#pspTitle').textContent = opts.title || (ok ? 'Message sent' : 'Could not send');
+    overlay.querySelector('#pspMessage').textContent = opts.message || (ok
+      ? 'Thank you. Your message has been sent to our marketing team.'
+      : 'Your form did not go through. Please try again, or email our marketing team directly.');
+    overlay.querySelector('.psp-done').textContent = ok ? 'Done' : 'Try again';
+    overlay.classList.add('is-open');
+    overlay.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    overlay.querySelector('.psp-done').focus();
+    if (popupTimer) clearTimeout(popupTimer);
+    popupTimer = ok ? setTimeout(closeSubmitPopup, 8000) : null;
   };
 
   function readCart() {
@@ -75,12 +226,106 @@
     return findIndex(id) !== -1;
   }
 
+  function catalogModelsForProduct(id) {
+    var resolved = (typeof window.resolveProductId === 'function') ? window.resolveProductId(id) : id;
+    var catalog = (typeof window.getProductById === 'function')
+      ? window.getProductById(id)
+      : (window.PRESEVI_PRODUCTS || {})[resolved];
+    if (typeof window.getProductModels === 'function') return window.getProductModels(catalog);
+    if (catalog && Array.isArray(catalog.models)) return catalog.models.map(String);
+    if (catalog && catalog.model) return [String(catalog.model)];
+    return [];
+  }
+
+  function modelsForProduct(id, fallback) {
+    if (Array.isArray(fallback)) return fallback.map(String).filter(Boolean);
+    if (fallback) return [String(fallback)];
+    var catalogModels = catalogModelsForProduct(id);
+    return catalogModels.length === 1 ? catalogModels : [];
+  }
+
+  function selectedModelsForAdd(id, explicitModels) {
+    if (Array.isArray(explicitModels) && explicitModels.length) {
+      return explicitModels.map(String).filter(Boolean);
+    }
+    var params = new URLSearchParams(window.location.search);
+    var pageId = params.get('id');
+    var resolved = (typeof window.resolveProductId === 'function') ? window.resolveProductId(id) : id;
+    var pageResolved = pageId && typeof window.resolveProductId === 'function' ? window.resolveProductId(pageId) : pageId;
+    if (pageResolved && pageResolved === resolved && typeof window.getSelectedProductModels === 'function') {
+      var selected = window.getSelectedProductModels() || [];
+      if (selected.length) return selected.map(String);
+    }
+    return modelsForProduct(id);
+  }
+
+  function cartModelText() {
+    var seen = {};
+    var models = [];
+    readCart().forEach(function (item) {
+      var list = Array.isArray(item.models) ? item.models : [];
+      if (!list.length) list = modelsForProduct(item.id);
+      list.forEach(function (model) {
+        var value = String(model || '').trim();
+        if (!value || seen[value]) return;
+        seen[value] = true;
+        models.push(value);
+      });
+    });
+    return models.join(', ');
+  }
+
+  function fillCartModelField() {
+    var form = document.getElementById('eqCartForm');
+    if (!form || !form.model) return;
+    var text = cartModelText();
+    form.model.value = text;
+    var needsPick = readCart().some(function (item) {
+      return catalogModelsForProduct(item.id).length > 1 && !(item.models && item.models.length);
+    });
+    form.model.placeholder = needsPick ? 'Select a model number above' : 'Enter model number';
+  }
+
+  function setItemModels(id, models) {
+    var list = readCart();
+    var idx = findIndex(id);
+    if (idx === -1) return;
+    list[idx].models = (models || []).map(String).filter(Boolean);
+    writeCart(list);
+  }
+
+  function digitsOnlyPhone(value) {
+    return String(value || '').replace(/\D/g, '').slice(0, 10);
+  }
+
+  function bindCartPhoneLimit(input) {
+    if (!input || input.dataset.eqPhoneBound) return;
+    input.dataset.eqPhoneBound = '1';
+    input.setAttribute('type', 'tel');
+    input.setAttribute('inputmode', 'numeric');
+    input.setAttribute('maxlength', '10');
+    input.setAttribute('pattern', '[0-9]{10}');
+    input.setAttribute('placeholder', '10-digit number');
+    input.addEventListener('input', function () {
+      var next = digitsOnlyPhone(input.value);
+      if (input.value !== next) input.value = next;
+    });
+    input.addEventListener('paste', function (e) {
+      e.preventDefault();
+      var pasted = '';
+      try { pasted = (e.clipboardData || window.clipboardData).getData('text') || ''; } catch (err) {}
+      input.value = digitsOnlyPhone(pasted);
+    });
+  }
+
   function addItem(item) {
     if (!item || !item.id) return false;
     var list = readCart();
     var idx = findIndex(item.id);
+    var models = selectedModelsForAdd(item.id, item.models);
     if (idx !== -1) {
       list[idx].qty = (list[idx].qty || 1) + (item.qty || 1);
+      if (models.length) list[idx].models = models;
       writeCart(list);
       return 'updated';
     }
@@ -89,6 +334,7 @@
       name: item.name || item.id,
       category: item.category || '',
       image: item.image || '',
+      models: models,
       qty: item.qty || 1
     });
     writeCart(list);
@@ -149,6 +395,11 @@
       '.eq-item img{width:56px;height:56px;object-fit:contain;background:#f8fafc;border-radius:10px;padding:4px;}',
       '.eq-item-name{font-size:14px;font-weight:700;color:#0f172a;line-height:1.3;}',
       '.eq-item-meta{font-size:12px;color:#64748b;margin-top:2px;}',
+      '.eq-item-models{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;}',
+      '.eq-model-chip{border:1px solid #cbd5e1;background:#f8fafc;color:#0f172a;border-radius:8px;padding:4px 8px;font-size:11px;font-weight:700;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;cursor:pointer;}',
+      '.eq-model-chip:hover{border-color:#93c5fd;background:#eff6ff;color:#1d4ed8;}',
+      '.eq-model-chip.is-selected{border-color:#2563eb;background:#2563eb;color:#fff;}',
+      '.eq-model-hint{margin-top:6px;font-size:11px;color:#b45309;font-weight:600;}',
       '.eq-item-actions{display:flex;flex-direction:column;align-items:flex-end;gap:8px;}',
       '.eq-qty{display:inline-flex;align-items:center;border:1px solid #dbeafe;border-radius:8px;overflow:hidden;}',
       '.eq-qty button{border:0;background:#eff6ff;width:26px;height:26px;cursor:pointer;color:#1d4ed8;font-weight:700;}',
@@ -172,15 +423,15 @@
       '.eq-clear:hover{color:#ef4444;}',
       '.eq-add-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:42px;padding:10px 14px;border-radius:10px;border:1.5px solid #2563eb;background:#fff;color:#2563eb;font-size:13px;font-weight:700;line-height:1.2;cursor:pointer;transition:all .2s;box-sizing:border-box;white-space:nowrap;}',
       '.eq-add-btn:hover{background:#eff6ff;}',
-      '.eq-add-btn.in-cart{background:#2563eb;color:#fff;border-color:#2563eb;}',
-      '.eq-add-btn.in-cart:hover{background:#1d4ed8;}',
+      '.eq-add-btn.in-cart{background:#16a34a;color:#fff;border-color:#16a34a;}',
+      '.eq-add-btn.in-cart:hover{background:#15803d;border-color:#15803d;color:#fff;}',
       '.eq-card-actions{display:flex;flex-direction:column;gap:8px;width:100%;margin-top:4px;}',
       '.eq-card-actions .learn-more-btn{width:100% !important;min-height:42px;box-sizing:border-box;white-space:nowrap;flex-shrink:0;}',
       '.eq-card-actions .eq-add-btn{width:100%;flex-shrink:0;}',
       '#eqDetailAddBtn{display:flex !important;visibility:visible !important;opacity:1 !important;position:relative;z-index:2;width:100%;min-height:48px;margin:0 0 18px;padding:12px 16px;border-radius:12px;border:2px solid #2563eb;background:#2563eb;color:#fff;font-size:14px;font-weight:700;box-shadow:0 8px 20px rgba(37,99,235,.28);}',
       '#eqDetailAddBtn:hover{background:#1d4ed8;border-color:#1d4ed8;color:#fff;}',
-      '#eqDetailAddBtn.in-cart{background:#0f172a;border-color:#0f172a;box-shadow:0 8px 20px rgba(15,23,42,.22);}',
-      '#eqDetailAddBtn.in-cart:hover{background:#1e293b;border-color:#1e293b;}',
+      '#eqDetailAddBtn.in-cart{background:#16a34a;border-color:#16a34a;box-shadow:0 8px 20px rgba(22,163,74,.28);}',
+      '#eqDetailAddBtn.in-cart:hover{background:#15803d;border-color:#15803d;}',
       '#eqDetailAddBtn i{font-size:18px;line-height:1;}',
       '@media (max-width:640px){.eq-form .grid{grid-template-columns:1fr;}.eq-fab{right:14px;bottom:88px;padding:11px 14px;}}'
     ].join('');
@@ -188,7 +439,7 @@
   }
 
   function productFromCatalogueCard(card) {
-    var link = card.querySelector('a[href*="product.html?id="]');
+    var link = card.querySelector('a[href*="/product?id="], a[href*="/product?id="], a[href*="product?id="]');
     if (!link) return null;
     var match = link.getAttribute('href').match(/[?&]id=([^&#]+)/);
     if (!match) return null;
@@ -212,8 +463,14 @@
     var catalog = (typeof window.getProductById === 'function')
       ? window.getProductById(id)
       : (window.PRESEVI_PRODUCTS || {})[resolved];
-    if (!catalog) return { id: id, name: id, category: '', image: '' };
-    return { id: resolved, name: catalog.name, category: catalog.category || '', image: catalog.image || '' };
+    if (!catalog) return { id: id, name: id, category: '', image: '', models: [] };
+    return {
+      id: resolved,
+      name: catalog.name,
+      category: catalog.category || '',
+      image: catalog.image || '',
+      models: modelsForProduct(resolved)
+    };
   }
 
   function toast(message) {
@@ -236,7 +493,7 @@
       var inCart = hasItem(id);
       btn.classList.toggle('in-cart', inCart);
       btn.innerHTML = inCart
-        ? '<i class="ri-checkbox-circle-line"></i><span>In Enquiry Cart</span>'
+        ? '<i class="ri-checkbox-circle-fill"></i><span>Added to cart</span>'
         : '<i class="ri-shopping-cart-2-line"></i><span>Add to Enquiry</span>';
     });
   }
@@ -255,19 +512,32 @@
       listEl.innerHTML = '';
       if (emptyEl) emptyEl.style.display = 'block';
       if (formWrap) formWrap.style.display = 'none';
+      fillCartModelField();
       return;
     }
 
     if (emptyEl) emptyEl.style.display = 'none';
     if (formWrap) formWrap.style.display = 'block';
+    fillCartModelField();
 
     listEl.innerHTML = items.map(function (item) {
+      var available = catalogModelsForProduct(item.id);
+      var selected = Array.isArray(item.models) ? item.models : [];
+      if (!selected.length && available.length === 1) selected = available.slice();
+      var chips = available.length
+        ? ('<div class="eq-item-models">' + available.map(function (model) {
+            var on = selected.indexOf(model) !== -1;
+            return '<button type="button" class="eq-model-chip' + (on ? ' is-selected' : '') + '" data-eq-model="' + escapeHtml(model) + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + escapeHtml(model) + '</button>';
+          }).join('') + '</div>' +
+          (available.length > 1 && !selected.length ? '<div class="eq-model-hint">Select the model number</div>' : ''))
+        : '';
       return (
         '<div class="eq-item" data-id="' + escapeHtml(item.id) + '">' +
           '<img src="' + escapeHtml(item.image || 'logo.png') + '" alt="' + escapeHtml(item.name) + '" onerror="this.src=\'logo.png\'">' +
           '<div>' +
             '<div class="eq-item-name">' + escapeHtml(item.name) + '</div>' +
-            '<div class="eq-item-meta">' + escapeHtml(item.category || 'Product') + '</div>' +
+            '<div class="eq-item-meta">' + escapeHtml(selected.length ? selected.join(', ') : (item.category || 'Product')) + '</div>' +
+            chips +
           '</div>' +
           '<div class="eq-item-actions">' +
             '<div class="eq-qty">' +
@@ -334,7 +604,7 @@
         '<form id="eqCartForm">' +
           '<div class="grid">' +
             '<div><label>Name *</label><input name="name" required placeholder="Your name"></div>' +
-            '<div><label>Phone *</label><input name="phone" required placeholder="+91 ..."></div>' +
+            '<div><label>Phone *</label><input name="phone" type="tel" inputmode="numeric" maxlength="10" pattern="[0-9]{10}" required placeholder="10-digit number"></div>' +
             '<div class="full"><label>Email *</label><input type="email" name="email" required placeholder="your@email.com"></div>' +
             '<div class="full"><label>Model No. *</label><input name="model" required placeholder="Enter model number"></div>' +
             '<div class="full"><label>Company</label><input name="company" placeholder="Company name"></div>' +
@@ -353,13 +623,30 @@
     fab.addEventListener('click', openDrawer);
     overlay.addEventListener('click', closeDrawer);
     document.getElementById('eqClose').addEventListener('click', closeDrawer);
+    bindCartPhoneLimit(document.querySelector('#eqCartForm [name="phone"]'));
+    fillCartModelField();
 
     document.getElementById('eqCartList').addEventListener('click', function (e) {
       var itemEl = e.target.closest('.eq-item');
       if (!itemEl) return;
       var id = itemEl.getAttribute('data-id');
+      var modelBtn = e.target.closest('[data-eq-model]');
       var qtyBtn = e.target.closest('[data-eq-qty]');
       var removeBtn = e.target.closest('[data-eq-remove]');
+      if (modelBtn) {
+        var chosen = modelBtn.getAttribute('data-eq-model') || '';
+        var currentItem = getCart().find(function (x) { return x.id === id; });
+        var availableModels = catalogModelsForProduct(id);
+        var nextModels = currentItem && Array.isArray(currentItem.models) ? currentItem.models.slice() : [];
+        if (!nextModels.length && availableModels.length === 1) nextModels = availableModels.slice();
+        var modelIdx = nextModels.indexOf(chosen);
+        if (availableModels.length === 1) nextModels = [chosen];
+        else if (modelIdx === -1) nextModels.push(chosen);
+        else nextModels.splice(modelIdx, 1);
+        setItemModels(id, nextModels);
+        renderDrawerItems();
+        return;
+      }
       if (qtyBtn) {
         var delta = parseInt(qtyBtn.getAttribute('data-eq-qty'), 10) || 0;
         var current = getCart().find(function (x) { return x.id === id; });
@@ -392,6 +679,18 @@
         return;
       }
       var form = e.target;
+      form.phone.value = digitsOnlyPhone(form.phone.value);
+      if (form.phone.value.length !== 10) {
+        toast('Enter a 10-digit phone number');
+        form.phone.focus();
+        return;
+      }
+      if (!String(form.model.value || '').trim()) fillCartModelField();
+      if (!String(form.model.value || '').trim()) {
+        toast('Select a model number');
+        form.model.focus();
+        return;
+      }
       var submitBtn = document.getElementById('eqSubmitBtn');
       var submitText = document.getElementById('eqSubmitText');
       var submitIcon = document.getElementById('eqSubmitIcon');
@@ -461,6 +760,7 @@
     var id = btn.getAttribute('data-eq-add');
     if (!id) return;
     if (hasItem(id)) {
+      updateAddButtons();
       openDrawer();
       return;
     }
@@ -468,9 +768,21 @@
     if (btn.getAttribute('data-name')) product.name = btn.getAttribute('data-name');
     if (btn.getAttribute('data-category')) product.category = btn.getAttribute('data-category');
     if (btn.getAttribute('data-image')) product.image = btn.getAttribute('data-image');
+    product.models = selectedModelsForAdd(id);
+    if (catalogModelsForProduct(id).length > 1 && !product.models.length && btn.id === 'eqDetailAddBtn') {
+      toast('Select a model number first');
+      var modelsBox = document.getElementById('productModels');
+      if (modelsBox) modelsBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
     addItem(product);
     updateFab();
     updateAddButtons();
+    if (catalogModelsForProduct(id).length > 1 && !(product.models && product.models.length)) {
+      toast('Select a model number in the cart');
+      openDrawer();
+      return;
+    }
     toast('Added to enquiry cart');
   }
 
@@ -482,10 +794,10 @@
 
       var actions = card.querySelector('.p-5');
       if (!actions) return;
-      // Prefer Learn More CTA — never the product title link inside h3
+
       var learn = actions.querySelector('a.learn-more-btn') ||
-        actions.querySelector('.eq-card-actions a[href*="product.html"]') ||
-        Array.prototype.slice.call(actions.querySelectorAll('a[href*="product.html"]')).filter(function (a) {
+        actions.querySelector('.eq-card-actions a[href*="/product"], .eq-card-actions a[href*="/product?"]') ||
+        Array.prototype.slice.call(actions.querySelectorAll('a[href*="/product"], a[href*="/product?"]')).filter(function (a) {
           return !a.closest('h3') && /learn more/i.test(a.textContent || '');
         })[0];
       if (!learn) return;
@@ -512,12 +824,12 @@
   }
 
   function enhanceHomeProductCards() {
-    document.querySelectorAll('a[href*="product.html?id="]').forEach(function (link) {
-      // skip catalogue (handled separately) and already enhanced
+    document.querySelectorAll('a[href*="/product?id="], a[href*="/product?id="], a[href*="product?id="]').forEach(function (link) {
+
       if (link.closest('.catalogue-card') || link.closest('.eq-card-actions') || link.dataset.eqEnhanced) return;
       var parent = link.parentElement;
       if (!parent) return;
-      // only enhance card-like blocks that look like product cards
+
       var card = link.closest('.bg-white, .rounded-2xl, .rounded-xl, .shadow-sm, [class*="product"]') || parent;
       if (card.querySelector('[data-eq-add]')) return;
 
@@ -526,7 +838,6 @@
       var id = decodeURIComponent(match[1]);
       var product = productFromId(id);
 
-      // Only on homepage product grid / similar where Learn More is the CTA
       if (!/Learn More/i.test(link.textContent || '')) return;
 
       link.dataset.eqEnhanced = '1';
@@ -551,6 +862,11 @@
         addItem(product);
         updateFab();
         updateAddButtons();
+        if (catalogModelsForProduct(id).length > 1) {
+          toast('Select a model number in the cart');
+          openDrawer();
+          return;
+        }
         toast('Added to enquiry cart');
       });
       wrap.appendChild(addBtn);
@@ -560,14 +876,13 @@
   function enhanceProductDetailPage() {
     var params = new URLSearchParams(window.location.search);
     var id = params.get('id');
-    if (!id || !/product\.html$/i.test((location.pathname.split('/').pop() || ''))) return;
+    if (!id || !/^product(?:\.html)?$/i.test((location.pathname.split('/').pop() || ''))) return;
 
     var product = productFromId(id);
     var title = document.getElementById('productTitle');
     var form = document.getElementById('productDetailForm');
     if (!form) return;
 
-    // Add-to-enquiry button above form (solid CTA so it stays visible on white card)
     if (!document.getElementById('eqDetailAddBtn')) {
       var btn = document.createElement('button');
       btn.type = 'button';
@@ -583,6 +898,13 @@
           openDrawer();
           return;
         }
+        product.models = selectedModelsForAdd(id);
+        if (catalogModelsForProduct(id).length > 1 && !product.models.length) {
+          toast('Select a model number first');
+          var modelsBox = document.getElementById('productModels');
+          if (modelsBox) modelsBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          return;
+        }
         addItem(product);
         updateFab();
         updateAddButtons();
@@ -592,7 +914,6 @@
       form.parentNode.insertBefore(btn, form);
     }
 
-    // Sync current product into enquiry submit if cart has items
     var label = document.getElementById('formProductLabel');
     function refreshLabel() {
       var items = getCart();
@@ -606,13 +927,10 @@
     refreshLabel();
     window.addEventListener('presevi-cart-updated', refreshLabel);
 
-    // Override single-product form to include cart products
     form.addEventListener('submit', function (e) {
-      // Let product-detail.js also run unless we stop it — replace by capturing first
+
     }, true);
 
-    // Replace product-detail submit behavior by intercepting with our own handler in capture? 
-    // Safer: patch after a tick by cloning form listeners — instead update product-detail.js separately.
   }
 
   function refreshAll() {
@@ -620,6 +938,8 @@
     updateAddButtons();
     if (document.getElementById('eqDrawer') && document.getElementById('eqDrawer').classList.contains('open')) {
       renderDrawerItems();
+    } else {
+      fillCartModelField();
     }
   }
 
@@ -629,12 +949,19 @@
     enhanceCatalogueCards();
     enhanceHomeProductCards();
     enhanceProductDetailPage();
-    // One delegated handler so catalogue-rendered Add to Enquiry buttons always work
+
     document.addEventListener('click', handleAddToEnquiryClick);
     refreshAll();
     window.addEventListener('presevi-cart-updated', refreshAll);
 
-    // Expose for other scripts
+    var catalogueGrid = document.getElementById('catalogueGrid');
+    if (catalogueGrid && !catalogueGrid.dataset.eqCartWatch) {
+      catalogueGrid.dataset.eqCartWatch = '1';
+      new MutationObserver(function () {
+        updateAddButtons();
+      }).observe(catalogueGrid, { childList: true });
+    }
+
     window.PreseviEnquiryCart = {
       get: getCart,
       add: addItem,
@@ -642,7 +969,8 @@
       clear: clearCart,
       open: openDrawer,
       has: hasItem,
-      count: countItems
+      count: countItems,
+      refresh: refreshAll
     };
   }
 

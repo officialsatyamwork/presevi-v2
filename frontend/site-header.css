@@ -1,7 +1,6 @@
-/* Shared pinned navbar — matches homepage */
+
 html { scroll-behavior: smooth; }
 
-/* Hide Google Translate's native dropdown — custom Language menu drives it */
 #google_translate_element,
 #google_translate_element .skiptranslate,
 #google_translate_element .goog-te-gadget,
@@ -153,7 +152,8 @@ body { top: 0 !important; }
   border-bottom: 1px solid #bfdbfe;
   box-shadow: 0 4px 24px rgba(5,150,105,0.1);
 }
-.navbar-inner {
+.navbar-inner,
+#mainNavbar .navbar-inner {
   width: 90%;
   max-width: none;
   margin: 0 auto;
@@ -161,7 +161,7 @@ body { top: 0 !important; }
   display: flex;
   justify-content: space-between;
   align-items: center;
-  height: 72px;
+  height: 72px !important;
   gap: 12px;
   position: relative;
 }
@@ -256,21 +256,39 @@ body { top: 0 !important; }
   white-space: nowrap;
   display: block;
 }
+.navbar-brand .brand-name,
+#mainNavbar .navbar-brand .brand-name,
+.main-navbar .brand-name {
+  font-size: 1.55rem !important;
+}
+.navbar-brand .brand-sub,
+#mainNavbar .navbar-brand .brand-sub,
+.main-navbar .brand-sub {
+  font-size: 0.88rem !important;
+}
 .navbar-brand {
   display: flex !important;
   align-items: center !important;
-  gap: 10px !important;
+  gap: 12px !important;
   flex-shrink: 0 !important;
 }
 .navbar-logo,
-img.navbar-logo {
-  height: 3.5rem !important;
+img.navbar-logo,
+.navbar-brand .navbar-logo,
+.navbar-brand img.navbar-logo,
+#mainNavbar .navbar-brand img.navbar-logo,
+.main-navbar img.navbar-logo {
+  height: 3.85rem !important;
   width: auto !important;
   object-fit: contain !important;
 }
 @media (min-width: 768px) {
   .navbar-logo,
-  img.navbar-logo { height: 3.75rem !important; }
+  img.navbar-logo,
+  .navbar-brand .navbar-logo,
+  .navbar-brand img.navbar-logo,
+  #mainNavbar .navbar-brand img.navbar-logo,
+  .main-navbar img.navbar-logo { height: 4rem !important; }
 }
 .lang-switcher { position: relative; }
 .lang-btn {
@@ -396,13 +414,11 @@ img.navbar-logo {
 .lang-submenu:hover > .lang-submenu-panel { display: block; }
 .lang-submenu-panel .lang-submenu-trigger { font-weight: 600; }
 
-/* Others panel must not clip the India side flyout */
 #othersLangPanel {
   overflow: visible;
   max-height: none;
 }
 
-/* Nested India langs: side flyout to the left */
 .lang-submenu-nested > .lang-submenu-panel {
   position: absolute;
   top: -6px;
@@ -455,20 +471,29 @@ img.navbar-logo {
 }
 body.mobile-menu-open { overflow: hidden; }
 
-/* ── Shared responsive header + mobile drawer ── */
 @media (max-width: 1279px) {
-  .navbar-inner {
+  .navbar-inner,
+  #mainNavbar .navbar-inner {
     width: 100% !important;
     max-width: none !important;
-    height: 68px !important;
+    height: 70px !important;
     padding-left: 1rem !important;
     padding-right: 1rem !important;
     gap: 8px !important;
   }
-  .brand-name { font-size: 1.25rem !important; }
-  .brand-sub { font-size: 0.75rem !important; }
-  .navbar-logo, img.navbar-logo { height: 3.1rem !important; }
-  .navbar-brand { gap: 9px !important; }
+  .navbar-brand .brand-name,
+  #mainNavbar .navbar-brand .brand-name,
+  .main-navbar .brand-name { font-size: 1.32rem !important; }
+  .navbar-brand .brand-sub,
+  #mainNavbar .navbar-brand .brand-sub,
+  .main-navbar .brand-sub { font-size: 0.8rem !important; }
+  .navbar-logo,
+  img.navbar-logo,
+  .navbar-brand .navbar-logo,
+  .navbar-brand img.navbar-logo,
+  #mainNavbar .navbar-brand img.navbar-logo,
+  .main-navbar img.navbar-logo { height: 3.25rem !important; }
+  .navbar-brand { gap: 10px !important; }
   .navbar-mobile-actions {
     display: inline-flex !important;
     align-items: center !important;
@@ -555,16 +580,26 @@ body.mobile-menu-open { overflow: hidden; }
   }
 }
 @media (max-width: 480px) {
-  .navbar-inner {
-    height: 62px !important;
+  .navbar-inner,
+  #mainNavbar .navbar-inner {
+    height: 64px !important;
     gap: 6px !important;
     padding-left: 0.75rem !important;
     padding-right: 0.75rem !important;
   }
-  .brand-name { font-size: 1.12rem !important; }
-  .brand-sub { font-size: 0.66rem !important; }
-  .navbar-logo, img.navbar-logo { height: 2.65rem !important; }
-  .navbar-brand { gap: 7px !important; }
+  .navbar-brand .brand-name,
+  #mainNavbar .navbar-brand .brand-name,
+  .main-navbar .brand-name { font-size: 1.2rem !important; }
+  .navbar-brand .brand-sub,
+  #mainNavbar .navbar-brand .brand-sub,
+  .main-navbar .brand-sub { font-size: 0.72rem !important; }
+  .navbar-logo,
+  img.navbar-logo,
+  .navbar-brand .navbar-logo,
+  .navbar-brand img.navbar-logo,
+  #mainNavbar .navbar-brand img.navbar-logo,
+  .main-navbar img.navbar-logo { height: 2.9rem !important; }
+  .navbar-brand { gap: 8px !important; }
   .navbar-mobile-actions { gap: 6px !important; }
   .mobile-menu-btn {
     width: 38px !important;
@@ -582,9 +617,18 @@ body.mobile-menu-open { overflow: hidden; }
   }
 }
 @media (max-width: 360px) {
-  .brand-name { font-size: 1rem !important; }
-  .brand-sub { font-size: 0.6rem !important; }
-  .navbar-logo, img.navbar-logo { height: 2.35rem !important; }
+  .navbar-brand .brand-name,
+  #mainNavbar .navbar-brand .brand-name,
+  .main-navbar .brand-name { font-size: 1.08rem !important; }
+  .navbar-brand .brand-sub,
+  #mainNavbar .navbar-brand .brand-sub,
+  .main-navbar .brand-sub { font-size: 0.64rem !important; }
+  .navbar-logo,
+  img.navbar-logo,
+  .navbar-brand .navbar-logo,
+  .navbar-brand img.navbar-logo,
+  #mainNavbar .navbar-brand img.navbar-logo,
+  .main-navbar img.navbar-logo { height: 2.55rem !important; }
 }
 @media (min-width: 1280px) {
   .navbar-inner {
@@ -594,7 +638,6 @@ body.mobile-menu-open { overflow: hidden; }
   }
 }
 
-/* Mobile drawer — full on phones, panel on tablets */
 #mobileMenuOverlay {
   z-index: 60;
 }
@@ -659,7 +702,6 @@ body.mobile-menu-open { overflow: hidden; }
   line-height: 1.35;
 }
 
-/* Hero — full-width CTAs + readable type on small screens */
 @media (max-width: 640px) {
   .hero-slide .container {
     padding-left: 1rem !important;
@@ -687,7 +729,6 @@ body.mobile-menu-open { overflow: hidden; }
   }
 }
 
-/* Floating contact FAB — fixed on every page via main.js */
 @keyframes contact-ping-ring {
   0% { transform: scale(1); opacity: 0.55; }
   70% { transform: scale(1.85); opacity: 0; }

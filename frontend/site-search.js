@@ -1,36 +1,34 @@
-/**
- * Presevi site-wide navbar search
- * Depends on products-data.js (window.PRESEVI_PRODUCTS) when available.
- */
+
+
 (function () {
   'use strict';
 
   var PAGE_INDEX = [
-    { title: 'Home', url: 'index.html', type: 'Page', keywords: 'home presevi industries electronic controllers' },
-    { title: 'About Us', url: 'about.html', type: 'Page', keywords: 'about company history 1986 odm chennai manufacturing' },
-    { title: 'Sectors', url: 'sector.html', type: 'Page', keywords: 'sectors industries solutions' },
-    { title: 'Products & Services', url: 'products-services.html', type: 'Page', keywords: 'products services catalogue catalog controllers list sectors' },
-    { title: 'Product Catalogue', url: 'catalogue.html', type: 'Page', keywords: 'catalogue catalog products controllers list' },
-    { title: 'Careers', url: 'career.html', type: 'Page', keywords: 'career careers jobs hiring join' },
-    { title: 'Blogs', url: 'blogs.html', type: 'Page', keywords: 'blogs news articles updates' },
-    { title: 'Contact', url: 'contact.html', type: 'Page', keywords: 'contact support enquire inquiry' },
-    { title: 'Marketing & Sales', url: 'sales.html', type: 'Page', keywords: 'marketing sales support quote pricing' },
-    { title: 'Service Support', url: 'service.html', type: 'Page', keywords: 'service support repair maintenance' },
-    { title: 'Design Support', url: 'design.html', type: 'Page', keywords: 'design support engineering odm' },
-    { title: 'Administrative', url: 'adminstrative.html', type: 'Page', keywords: 'administrative office' },
-    { title: 'Customer Feedback', url: 'feedback.html', type: 'Page', keywords: 'feedback review customer' },
-    { title: 'HVAC & Climate Control', url: 'hvac-system.html', type: 'Sector', keywords: 'hvac air conditioning climate cooling freecooling thermostat' },
-    { title: 'Energy Management', url: 'energy.html', type: 'Sector', keywords: 'energy power dimmer timer socket management' },
-    { title: 'Hospitality', url: 'hospitality.html', type: 'Sector', keywords: 'hospitality hotel room control key card guest' },
-    { title: 'Telecommunications', url: 'Telecommunication.html', type: 'Sector', keywords: 'telecom telecommunications shelter network' },
-    { title: 'Agriculture', url: 'agriculture.html', type: 'Sector', keywords: 'agriculture farming irrigation' },
-    { title: 'General Controllers', url: 'general.html', type: 'Sector', keywords: 'general purpose controllers industrial' },
-    { title: 'HVAC Sector Overview', url: 'sector.html#hvac', type: 'Sector', keywords: 'hvac sector' },
-    { title: 'Energy Sector Overview', url: 'sector.html#energy', type: 'Sector', keywords: 'energy sector' },
-    { title: 'Hospitality Sector Overview', url: 'sector.html#hospitality', type: 'Sector', keywords: 'hospitality sector' },
-    { title: 'Telecom Sector Overview', url: 'sector.html#telecom', type: 'Sector', keywords: 'telecom sector' },
-    { title: 'Agriculture Sector Overview', url: 'sector.html#agriculture', type: 'Sector', keywords: 'agriculture sector' },
-    { title: 'General Sector Overview', url: 'sector.html#general', type: 'Sector', keywords: 'general sector' }
+    { title: 'Home', url: '/home', type: 'Page', keywords: 'home presevi industries electronic controllers' },
+    { title: 'About Us', url: '/about', type: 'Page', keywords: 'about company history 1986 odm chennai manufacturing' },
+    { title: 'Sectors', url: '/sector', type: 'Page', keywords: 'sectors industries solutions' },
+    { title: 'Products & Services', url: '/products-services', type: 'Page', keywords: 'products services catalogue catalog controllers list sectors' },
+    { title: 'Product Catalogue', url: '/catalogue', type: 'Page', keywords: 'catalogue catalog products controllers list' },
+    { title: 'Careers', url: '/career', type: 'Page', keywords: 'career careers jobs hiring join' },
+    { title: 'Blogs', url: '/blogs', type: 'Page', keywords: 'blogs news articles updates' },
+    { title: 'Contact', url: '/contact', type: 'Page', keywords: 'contact support enquire inquiry' },
+    { title: 'Marketing & Sales', url: '/sales', type: 'Page', keywords: 'marketing sales support quote pricing' },
+    { title: 'Service Support', url: '/service', type: 'Page', keywords: 'service support repair maintenance' },
+    { title: 'Design Support', url: '/design', type: 'Page', keywords: 'design support engineering odm' },
+    { title: 'Administrative', url: '/adminstrative', type: 'Page', keywords: 'administrative office' },
+    { title: 'Customer Feedback', url: '/feedback', type: 'Page', keywords: 'feedback review customer' },
+    { title: 'HVAC & Climate Control', url: '/hvac-system', type: 'Sector', keywords: 'hvac air conditioning climate cooling freecooling thermostat' },
+    { title: 'Energy Management', url: '/energy', type: 'Sector', keywords: 'energy power dimmer timer socket management' },
+    { title: 'Hospitality', url: '/hospitality', type: 'Sector', keywords: 'hospitality hotel room control key card guest' },
+    { title: 'Telecommunications', url: '/telecommunication', type: 'Sector', keywords: 'telecom telecommunications shelter network' },
+    { title: 'Agriculture', url: '/agriculture', type: 'Sector', keywords: 'agriculture farming irrigation' },
+    { title: 'General Controllers', url: '/general', type: 'Sector', keywords: 'general purpose controllers industrial' },
+    { title: 'HVAC Sector Overview', url: '/sector#hvac', type: 'Sector', keywords: 'hvac sector' },
+    { title: 'Energy Sector Overview', url: '/sector#energy', type: 'Sector', keywords: 'energy sector' },
+    { title: 'Hospitality Sector Overview', url: '/sector#hospitality', type: 'Sector', keywords: 'hospitality sector' },
+    { title: 'Telecom Sector Overview', url: '/sector#telecom', type: 'Sector', keywords: 'telecom sector' },
+    { title: 'Agriculture Sector Overview', url: '/sector#agriculture', type: 'Sector', keywords: 'agriculture sector' },
+    { title: 'General Sector Overview', url: '/sector#general', type: 'Sector', keywords: 'general sector' }
   ];
 
   var STYLE_ID = 'presevi-site-search-style';
@@ -42,22 +40,22 @@
     var style = document.createElement('style');
     style.id = STYLE_ID;
     style.textContent = [
-      /* Compact height; restore full desktop side margins */
+
       '.navbar-inner{gap:8px !important;overflow:visible;height:72px !important;padding-left:2.5rem !important;padding-right:2.5rem !important;}',
       '.navbar-brand{display:flex !important;align-items:center !important;gap:8px !important;flex-shrink:0 !important;max-width:none !important;min-width:auto !important;}',
       '.navbar-brand > div{display:flex;flex-direction:column;justify-content:center;min-width:0;}',
-      '.navbar-logo,.main-navbar img.navbar-logo,.main-navbar a img{height:3.25rem !important;width:auto !important;max-height:none !important;object-fit:contain !important;flex-shrink:0 !important;display:block !important;}',
-      '@media (min-width:768px){.navbar-logo,.main-navbar img.navbar-logo,.main-navbar a img{height:3.5rem !important;max-height:none !important;}}',
-      '.main-navbar .brand-name{font-size:1.35rem !important;line-height:1.1 !important;font-weight:800 !important;display:block !important;}',
-      '.main-navbar .brand-sub{font-size:0.75rem !important;line-height:1.1 !important;display:block !important;}',
-      '@media (max-width:1279px){.main-navbar .brand-name{font-size:1.15rem !important;display:block !important;}.main-navbar .brand-sub{font-size:0.7rem !important;display:block !important;}.navbar-logo,.main-navbar img.navbar-logo,.main-navbar a img{height:2.75rem !important;}.navbar-inner{width:100% !important;height:64px !important;padding-left:1rem !important;padding-right:1rem !important;}}',
+      '.navbar-logo,.main-navbar img.navbar-logo,.main-navbar a img{height:3.85rem !important;width:auto !important;max-height:none !important;object-fit:contain !important;flex-shrink:0 !important;display:block !important;}',
+      '@media (min-width:768px){.navbar-logo,.main-navbar img.navbar-logo,.main-navbar a img{height:4rem !important;max-height:none !important;}}',
+      '.main-navbar .brand-name{font-size:1.55rem !important;line-height:1.1 !important;font-weight:800 !important;display:block !important;}',
+      '.main-navbar .brand-sub{font-size:0.88rem !important;line-height:1.1 !important;display:block !important;}',
+      '@media (max-width:1279px){.main-navbar .brand-name{font-size:1.32rem !important;display:block !important;}.main-navbar .brand-sub{font-size:0.8rem !important;display:block !important;}.navbar-logo,.main-navbar img.navbar-logo,.main-navbar a img{height:3.25rem !important;}.navbar-inner{width:100% !important;height:70px !important;padding-left:1rem !important;padding-right:1rem !important;}}',
       '@media (min-width:1280px){.navbar-inner{width:90% !important;padding-left:0 !important;padding-right:0 !important;}}',
-      '@media (max-width:480px){.main-navbar .brand-name{font-size:1.05rem !important;display:block !important;}.main-navbar .brand-sub{font-size:0.65rem !important;display:block !important;letter-spacing:0.01em !important;}.navbar-logo,.main-navbar img.navbar-logo,.main-navbar a img{height:2.4rem !important;}.navbar-brand{gap:6px !important;}.navbar-inner{height:58px !important;gap:6px !important;padding-left:0.75rem !important;padding-right:0.75rem !important;}}',
-      '@media (max-width:360px){.main-navbar .brand-name{font-size:0.95rem !important;}.main-navbar .brand-sub{font-size:0.58rem !important;}.navbar-logo,.main-navbar img.navbar-logo,.main-navbar a img{height:2.15rem !important;}}',
+      '@media (max-width:480px){.main-navbar .brand-name{font-size:1.2rem !important;display:block !important;}.main-navbar .brand-sub{font-size:0.72rem !important;display:block !important;letter-spacing:0.01em !important;}.navbar-logo,.main-navbar img.navbar-logo,.main-navbar a img{height:2.9rem !important;}.navbar-brand{gap:8px !important;}.navbar-inner{height:64px !important;gap:6px !important;padding-left:0.75rem !important;padding-right:0.75rem !important;}}',
+      '@media (max-width:360px){.main-navbar .brand-name{font-size:1.08rem !important;}.main-navbar .brand-sub{font-size:0.64rem !important;}.navbar-logo,.main-navbar img.navbar-logo,.main-navbar a img{height:2.55rem !important;}}',
       '.main-navbar nav.navbar-center-links,.main-navbar nav.hidden.xl\\:flex,.main-navbar nav.hidden.lg\\:flex{gap:1rem !important;}',
       '@media (min-width:1280px){.main-navbar nav.navbar-center-links,.main-navbar nav.hidden.xl\\:flex,.main-navbar nav.hidden.lg\\:flex{gap:1.25rem !important;}.navbar-inner{display:grid !important;grid-template-columns:1fr auto 1fr !important;align-items:center !important;}.navbar-brand{justify-self:start !important;}.navbar-center-links{justify-self:center !important;display:flex !important;}.navbar-end-actions{justify-self:end !important;display:inline-flex !important;align-items:center !important;gap:0.75rem !important;}}',
       '.main-navbar .nav-link{font-size:0.95rem !important;padding:8px 10px !important;font-weight:500 !important;position:relative !important;}',
-      /* Underline on hover + sticky underline for current page (must beat :hover/:active) */
+
       '.main-navbar .nav-link::after{content:\'\' !important;position:absolute !important;left:10px !important;bottom:0 !important;height:2px !important;width:0 !important;max-width:calc(100% - 20px) !important;background:linear-gradient(90deg,#2563eb 0%,#60a5fa 100%) !important;border-radius:2px !important;transform:none !important;transition:width .25s ease !important;opacity:1 !important;pointer-events:none !important;display:block !important;}',
       '.main-navbar .nav-link:hover::after,.main-navbar .nav-link:focus-visible::after{width:calc(100% - 20px) !important;}',
       '.main-navbar .nav-link.nav-current::after,.main-navbar .nav-link.nav-current:hover::after,.main-navbar .nav-link.nav-current:focus::after,.main-navbar .nav-link.nav-current:active::after,.main-navbar .nav-link.active.nav-current::after{width:calc(100% - 20px) !important;}',
@@ -124,7 +122,7 @@
       '.main-navbar nav.navbar-center-links,.main-navbar nav.hidden.xl\\:flex,.main-navbar nav.hidden.lg\\:flex{display:flex !important;}',
       '.main-navbar .navbar-end-actions{display:inline-flex !important;}',
       '}',
-      /* Mobile drawer layout */
+
       'body.mobile-menu-open{overflow:hidden !important;}',
       '#mobileMenuOverlay{z-index:60 !important;}',
       '#mobileMenuNav{display:flex !important;flex-direction:column !important;overflow:hidden !important;max-height:100vh !important;max-height:100dvh !important;width:min(100%,22rem) !important;max-width:100% !important;box-shadow:-12px 0 40px rgba(15,23,42,.18) !important;padding-top:env(safe-area-inset-top,0) !important;padding-bottom:env(safe-area-inset-bottom,0) !important;}',
@@ -171,7 +169,7 @@
       var models = productModels(p);
       items.push({
         title: p.name,
-        url: 'product.html?id=' + encodeURIComponent(id),
+        url: '/product?id=' + encodeURIComponent(id),
         type: 'Product',
         keywords: [p.name, p.category || '', p.about || '', (p.features || []).join(' '), models.join(' ')].join(' '),
         category: p.category || 'Product',
@@ -205,7 +203,7 @@
         if (norm === qModel) score += 220;
         else if (norm.indexOf(qModel) !== -1 || qModel.indexOf(norm) !== -1) score += 90;
       });
-      // Prefer the specific variant (fewer listed models) on exact model hits
+
       if (score >= 220) score += Math.max(0, 12 - models.length);
     }
 
@@ -340,7 +338,7 @@
     var wrap = document.createElement('div');
     wrap.className = 'site-search' + (options.extraClass ? ' ' + options.extraClass : '');
     wrap.innerHTML =
-      '<form class="site-search-form" role="search" action="catalogue.html" method="get" autocomplete="off">' +
+      '<form class="site-search-form" role="search" action="/catalogue" method="get" autocomplete="off">' +
       '<i class="ri-search-line" aria-hidden="true"></i>' +
       '<input class="site-search-input" type="search" name="q" placeholder="Search products or model no..." aria-label="Search site" aria-autocomplete="list" aria-expanded="false">' +
       '<button type="button" class="site-search-clear" aria-label="Clear search"><i class="ri-close-line"></i></button>' +
@@ -384,12 +382,12 @@
         ? window.findProductIdByModel(raw)
         : null;
       if (byModel) {
-        window.location.href = 'product.html?id=' + encodeURIComponent(byModel);
+        window.location.href = '/product?id=' + encodeURIComponent(byModel);
         return;
       }
       if (!goActive(results)) {
         var q = normalize(raw);
-        if (q) window.location.href = 'catalogue.html?q=' + encodeURIComponent(q);
+        if (q) window.location.href = '/catalogue?q=' + encodeURIComponent(q);
       }
     });
 
@@ -441,7 +439,7 @@
     var lang = host.querySelector('.lang-switcher');
     var contactGroup = null;
     host.querySelectorAll('.relative.group').forEach(function (group) {
-      if (group.querySelector('a[href="contact.html"]')) contactGroup = group;
+      if (group.querySelector('a[href="/contact"], a[href="/contact"]')) contactGroup = group;
     });
 
     if (lang) {
@@ -523,7 +521,7 @@
     var params = new URLSearchParams(window.location.search);
     var q = params.get('q');
     if (!q) return;
-    if (!/catalogue\.html$/i.test(window.location.pathname.split('/').pop() || '')) return;
+    if (!/^catalogue(?:\.html)?$/i.test(window.location.pathname.split('/').pop() || '')) return;
 
     var input = document.getElementById('catalogueSearch') || document.getElementById('catalogueSearchRight');
     if (input) {

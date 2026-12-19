@@ -36,8 +36,9 @@
       box-shadow: 0 8px 20px rgba(37, 99, 235, 0.28);
     }
     #eqDetailAddBtn:hover { background: #1d4ed8; border-color: #1d4ed8; color: #fff; }
-    #eqDetailAddBtn.in-cart { background: #0f172a; border-color: #0f172a; }
-  
+    #eqDetailAddBtn.in-cart { background: #16a34a; border-color: #16a34a; color: #fff; }
+    #eqDetailAddBtn.in-cart:hover { background: #15803d; border-color: #15803d; }
+
         .brand-name { font-size: 1.35rem; font-weight: 800; color: #1e3a8a; letter-spacing: 0.08em; line-height: 1.15; white-space: nowrap; }
         .brand-sub { font-size: 0.75rem; font-weight: 500; color: #2563eb; letter-spacing: 0.03em; line-height: 1.15; white-space: nowrap; }
         .navbar-brand {
@@ -60,9 +61,6 @@
             .brand-name { display: block; font-size: 1.15rem; }
         }
 
-    
-
-        /* Brand — large (restored) */
         .navbar-brand {
             max-width: none !important;
             min-width: auto !important;
@@ -155,7 +153,7 @@
         }
 
 </style>
-  <link rel="stylesheet" href="site-header.css?v=contactsm1">
+  <link rel="stylesheet" href="site-header.css?v=ibold1">
   <link href="https://cdn.jsdelivr.net/npm/flag-icon-css@4.1.7/css/flag-icons.min.css" rel="stylesheet">
 </head>
 
@@ -163,7 +161,7 @@
   <div id="google_translate_element"></div>
 
   <header class="fixed top-0 left-0 right-0 z-50">
-        <!-- Top Bar -->
+
         <div class="header-top-bar">
             <div class="topbar-inner">
                 <ul class="topbar-info">
@@ -211,12 +209,10 @@
             </div>
         </div>
 
-        <!-- Main Navbar -->
         <div class="main-navbar" id="mainNavbar">
             <div class="navbar-inner">
 
-                <!-- Logo -->
-                <a href="index.html" class="flex items-center gap-3 flex-shrink-0 navbar-brand">
+                <a href="/home" class="flex items-center gap-3 flex-shrink-0 navbar-brand">
                     <img src="logo.png" alt="Presevi Industries" class="navbar-logo h-14 w-auto object-contain drop-shadow-sm">
                     <div style="display: flex; flex-direction: column; margin-top: 2px;">
                         <span class="brand-name">PRESEVI</span>
@@ -224,30 +220,29 @@
                     </div>
                 </a>
 
-                <!-- Desktop Navigation -->
                 <nav class="navbar-center-links hidden xl:flex items-center gap-4 xl:gap-5">
-                    <a href="index.html" class="nav-link">Home</a>
-                    <a href="about.html" class="nav-link">About</a>
+                    <a href="/home" class="nav-link">Home</a>
+                    <a href="/about" class="nav-link">About</a>
                     <div class="relative group">
-                        <a href="products-services.html" class="nav-link flex items-center gap-1">
+                        <a href="/products-services" class="nav-link flex items-center gap-1">
                             Products &amp; Services
                             <i class="ri-arrow-down-s-line text-base transition-transform group-hover:rotate-180"></i>
                         </a>
                         <div
                             class="absolute top-full left-0 mt-2 w-56 bg-white shadow-lg rounded-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 py-2 z-50">
-                            <a href="products-services.html" data-cat-link="all"
+                            <a href="/products-services" data-cat-link="all"
                                 class="block px-4 py-2.5 text-sm text-gray-700 hover:bg-gray-50 hover:text-blue-600 transition-colors whitespace-nowrap">All Products</a>
-                            <a href="products-services.html?cat=hvac" data-cat-link="hvac"
+                            <a href="/products-services?cat=hvac" data-cat-link="hvac"
                                 class="block px-4 py-2.5 text-sm text-gray-700 hover:bg-gray-50 hover:text-blue-600 transition-colors whitespace-nowrap">HVAC</a>
-                            <a href="products-services.html?cat=telecom" data-cat-link="telecom"
+                            <a href="/products-services?cat=telecom" data-cat-link="telecom"
                                 class="block px-4 py-2.5 text-sm text-gray-700 hover:bg-gray-50 hover:text-blue-600 transition-colors whitespace-nowrap">Telecom</a>
-                            <a href="products-services.html?cat=hospitality" data-cat-link="hospitality"
+                            <a href="/products-services?cat=hospitality" data-cat-link="hospitality"
                                 class="block px-4 py-2.5 text-sm text-gray-700 hover:bg-gray-50 hover:text-blue-600 transition-colors whitespace-nowrap">Hospitality</a>
-                            <a href="products-services.html?cat=energy" data-cat-link="energy"
+                            <a href="/products-services?cat=energy" data-cat-link="energy"
                                 class="block px-4 py-2.5 text-sm text-gray-700 hover:bg-gray-50 hover:text-blue-600 transition-colors whitespace-nowrap">Energy</a>
-                            <a href="products-services.html?cat=agriculture" data-cat-link="agriculture"
+                            <a href="/products-services?cat=agriculture" data-cat-link="agriculture"
                                 class="block px-4 py-2.5 text-sm text-gray-700 hover:bg-gray-50 hover:text-blue-600 transition-colors whitespace-nowrap">Agriculture</a>
-                            <a href="products-services.html?cat=general" data-cat-link="general"
+                            <a href="/products-services?cat=general" data-cat-link="general"
                                 class="block px-4 py-2.5 text-sm text-gray-700 hover:bg-gray-50 hover:text-blue-600 transition-colors whitespace-nowrap">General</a>
                             <div class="my-1 border-t border-gray-100"></div>
                             <a href="Technical-Resources/pamphlets/booklet-final.pdf" target="_blank" rel="noopener noreferrer"
@@ -256,34 +251,34 @@
                             </a>
                         </div>
                     </div>
-                    <a href="career.html" class="nav-link">Career</a>
-                    <a href="blogs.html" class="nav-link">Blogs</a>
+                    <a href="/career" class="nav-link">Career</a>
+                    <a href="/blogs" class="nav-link">Blogs</a>
                     <div class="relative group ml-1">
-                        <a href="contact.html"
+                        <a href="/contact"
                             class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-full text-sm font-semibold transition-all duration-200 whitespace-nowrap shadow-sm hover:shadow-md flex items-center gap-1">
                             Contact <i
                                 class="ri-arrow-down-s-line text-base transition-transform group-hover:rotate-180"></i>
                         </a>
                         <div
                             class="absolute top-full right- -10 mt-2 w-52 bg-white shadow-lg rounded-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 py-2 z-50">
-                            <a href="adminstrative.html"
+                            <a href="/adminstrative"
                                 class="block px-4 py-2.5 text-sm text-gray-700 hover:bg-gray-50 hover:text-blue-600 transition-colors whitespace-nowrap">Administrative</a>
-                            <a href="feedback.html"
+                            <a href="/feedback"
                                 class="block px-4 py-2.5 text-sm text-gray-700 hover:bg-gray-50 hover:text-blue-600 transition-colors whitespace-nowrap">Customer
                                 Feedback</a>
-                            <a href="design.html"
+                            <a href="/design"
                                 class="block px-4 py-2.5 text-sm text-gray-700 hover:bg-gray-50 hover:text-blue-600 transition-colors whitespace-nowrap">Design
                                 Support</a>
-                            <a href="sales.html"
+                            <a href="/sales"
                                 class="block px-4 py-2.5 text-sm text-gray-700 hover:bg-gray-50 hover:text-blue-600 transition-colors whitespace-nowrap">Marketing &amp; Sales</a>
-                            <a href="service.html"
+                            <a href="/service"
                                 class="block px-4 py-2.5 text-sm text-gray-700 hover:bg-gray-50 hover:text-blue-600 transition-colors whitespace-nowrap">Service
                                 Support</a>
                         </div>
                     </div>
                     </nav>
                     <div class="navbar-end-actions hidden xl:flex items-center gap-3 flex-shrink-0">
-                    <!-- Language Switcher -->
+
                     <div class="lang-switcher ml-1">
                         <button class="lang-btn" id="langToggleBtn" onclick="toggleLangDropdown()" translate="no">
                             <span
@@ -361,7 +356,6 @@
                     </div>
                 </div>
 
-                <!-- Mobile Menu Button -->
                 <button type="button" class="xl:hidden mobile-menu-btn w-10 h-10 inline-flex items-center justify-center rounded-full border border-blue-100 bg-white text-blue-600 hover:bg-blue-50 hover:border-blue-300 transition-colors" aria-label="Open menu" aria-expanded="false">
                     <i class="ri-menu-line text-xl"></i>
                 </button>
@@ -371,7 +365,6 @@
 
     </header>
 
-        <!-- Mobile Menu -->
     <div id="mobileMenuOverlay"
         class="fixed inset-0 z-[60] xl:hidden opacity-0 invisible transition-opacity duration-300">
         <div class="absolute inset-0 bg-black/50 backdrop-blur-sm"></div>
@@ -379,7 +372,7 @@
             class="absolute right-0 top-0 bottom-0 w-full max-w-sm sm:max-w-md bg-white shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
 
             <div class="mobile-menu-header flex items-center justify-between gap-3 px-4 py-3.5 border-b border-gray-100 flex-shrink-0">
-                <a href="index.html" class="flex items-center gap-2.5 min-w-0">
+                <a href="/home" class="flex items-center gap-2.5 min-w-0">
                     <img src="logo.png" alt="Presevi" class="h-9 w-auto object-contain flex-shrink-0">
                     <span class="font-bold text-gray-900 text-[0.95rem] tracking-wide truncate">PRESEVI</span>
                 </a>
@@ -390,9 +383,9 @@
 
             <div class="mobile-menu-body flex-1 overflow-y-auto overscroll-contain px-3 py-3">
             <div class="mobile-menu-links space-y-0.5">
-                <a href="index.html"
+                <a href="/home"
                     class="mobile-nav-link block px-3.5 py-2.5 text-gray-800 hover:bg-blue-50 hover:text-blue-600 rounded-xl transition-colors font-medium text-[0.95rem]">Home</a>
-                <a href="about.html"
+                <a href="/about"
                     class="mobile-nav-link block px-3.5 py-2.5 text-gray-800 hover:bg-blue-50 hover:text-blue-600 rounded-xl transition-colors font-medium text-[0.95rem]">About</a>
 
                 <div class="mobile-accordion" data-mobile-accordion>
@@ -401,19 +394,19 @@
                         <i class="ri-arrow-down-s-line text-lg text-gray-400 transition-transform duration-200 flex-shrink-0"></i>
                     </button>
                     <div class="mobile-accordion-panel hidden pl-1 pb-1 space-y-0.5">
-                        <a href="products-services.html" data-cat-link="all"
+                        <a href="/products-services" data-cat-link="all"
                             class="block px-3.5 py-2 text-sm text-gray-700 hover:bg-blue-50 hover:text-blue-600 rounded-lg transition-colors font-medium">All Products</a>
-                        <a href="products-services.html?cat=hvac" data-cat-link="hvac"
+                        <a href="/products-services?cat=hvac" data-cat-link="hvac"
                             class="block px-3.5 py-2 text-sm text-gray-600 hover:bg-blue-50 hover:text-blue-600 rounded-lg transition-colors">HVAC</a>
-                        <a href="products-services.html?cat=telecom" data-cat-link="telecom"
+                        <a href="/products-services?cat=telecom" data-cat-link="telecom"
                             class="block px-3.5 py-2 text-sm text-gray-600 hover:bg-blue-50 hover:text-blue-600 rounded-lg transition-colors">Telecom</a>
-                        <a href="products-services.html?cat=hospitality" data-cat-link="hospitality"
+                        <a href="/products-services?cat=hospitality" data-cat-link="hospitality"
                             class="block px-3.5 py-2 text-sm text-gray-600 hover:bg-blue-50 hover:text-blue-600 rounded-lg transition-colors">Hospitality</a>
-                        <a href="products-services.html?cat=energy" data-cat-link="energy"
+                        <a href="/products-services?cat=energy" data-cat-link="energy"
                             class="block px-3.5 py-2 text-sm text-gray-600 hover:bg-blue-50 hover:text-blue-600 rounded-lg transition-colors">Energy</a>
-                        <a href="products-services.html?cat=agriculture" data-cat-link="agriculture"
+                        <a href="/products-services?cat=agriculture" data-cat-link="agriculture"
                             class="block px-3.5 py-2 text-sm text-gray-600 hover:bg-blue-50 hover:text-blue-600 rounded-lg transition-colors">Agriculture</a>
-                        <a href="products-services.html?cat=general" data-cat-link="general"
+                        <a href="/products-services?cat=general" data-cat-link="general"
                             class="block px-3.5 py-2 text-sm text-gray-600 hover:bg-blue-50 hover:text-blue-600 rounded-lg transition-colors">General</a>
                         <div class="my-1 mx-3 border-t border-gray-100"></div>
                         <a href="Technical-Resources/pamphlets/booklet-final.pdf" target="_blank" rel="noopener noreferrer"
@@ -423,9 +416,9 @@
                     </div>
                 </div>
 
-                <a href="career.html"
+                <a href="/career"
                     class="mobile-nav-link block px-3.5 py-2.5 text-gray-800 hover:bg-blue-50 hover:text-blue-600 rounded-xl transition-colors font-medium text-[0.95rem]">Career</a>
-                <a href="blogs.html"
+                <a href="/blogs"
                     class="mobile-nav-link block px-3.5 py-2.5 text-gray-800 hover:bg-blue-50 hover:text-blue-600 rounded-xl transition-colors font-medium text-[0.95rem]">Blogs</a>
 
                 <div class="mobile-accordion" data-mobile-accordion>
@@ -434,17 +427,17 @@
                         <i class="ri-arrow-down-s-line text-lg text-gray-400 transition-transform duration-200 flex-shrink-0"></i>
                     </button>
                     <div class="mobile-accordion-panel hidden pl-1 pb-1 space-y-0.5">
-                        <a href="contact.html"
+                        <a href="/contact"
                             class="block px-3.5 py-2 text-sm text-gray-700 hover:bg-blue-50 hover:text-blue-600 rounded-lg transition-colors font-medium">Contact Us</a>
-                        <a href="adminstrative.html"
+                        <a href="/adminstrative"
                             class="block px-3.5 py-2 text-sm text-gray-600 hover:bg-blue-50 hover:text-blue-600 rounded-lg transition-colors">Administrative</a>
-                        <a href="feedback.html"
+                        <a href="/feedback"
                             class="block px-3.5 py-2 text-sm text-gray-600 hover:bg-blue-50 hover:text-blue-600 rounded-lg transition-colors">Customer Feedback</a>
-                        <a href="design.html"
+                        <a href="/design"
                             class="block px-3.5 py-2 text-sm text-gray-600 hover:bg-blue-50 hover:text-blue-600 rounded-lg transition-colors">Design Support</a>
-                        <a href="sales.html"
+                        <a href="/sales"
                             class="block px-3.5 py-2 text-sm text-gray-600 hover:bg-blue-50 hover:text-blue-600 rounded-lg transition-colors">Marketing &amp; Sales</a>
-                        <a href="service.html"
+                        <a href="/service"
                             class="block px-3.5 py-2 text-sm text-gray-600 hover:bg-blue-50 hover:text-blue-600 rounded-lg transition-colors">Service Support</a>
                     </div>
                 </div>
@@ -453,21 +446,19 @@
             </div>
 
             <div class="mobile-menu-footer flex-shrink-0 p-3.5 border-t border-gray-100 bg-white">
-                <a href="contact.html" class="flex items-center justify-center gap-2 w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold transition-colors shadow-sm">
+                <a href="/contact" class="flex items-center justify-center gap-2 w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold transition-colors shadow-sm">
                     Contact Us <i class="ri-arrow-right-line"></i>
                 </a>
             </div>
         </nav>
     </div>
 
-
-
   <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 py-8 md:py-12">
     <div id="productMissing" class="hidden text-center py-20 bg-white rounded-2xl border border-dashed border-gray-200">
       <i class="ri-error-warning-line text-4xl text-gray-300 mb-3"></i>
       <h1 class="text-xl font-bold text-gray-800 mb-2">Product not found</h1>
       <p class="text-gray-500 mb-6">Please go back to the catalogue and choose a product.</p>
-      <a href="catalogue.html" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-blue-600 text-white font-semibold hover:bg-blue-700">Back to Catalogue</a>
+      <a href="/catalogue" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-blue-600 text-white font-semibold hover:bg-blue-700">Back to Catalogue</a>
     </div>
 
     <div id="productContent" class="hidden">
@@ -478,16 +469,16 @@
           Back
         </button>
         <nav class="text-sm text-gray-500 flex flex-wrap items-center gap-1">
-          <a href="index.html" class="hover:text-blue-700">Home</a>
+          <a href="/home" class="hover:text-blue-700">Home</a>
           <i class="ri-arrow-right-s-line"></i>
-          <a href="products-services.html" class="hover:text-blue-700">Products &amp; Services</a>
+          <a href="/products-services" class="hover:text-blue-700">Products &amp; Services</a>
           <i class="ri-arrow-right-s-line"></i>
           <span id="crumbName" class="text-blue-700 font-medium"></span>
         </nav>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
-        <!-- Left: product info -->
+
         <section class="lg:col-span-7 space-y-6">
           <div class="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
             <div class="bg-gray-50 p-6 md:p-8">
@@ -551,6 +542,7 @@
               <div id="productModelsWrap" class="hidden mb-5">
                 <h2 class="text-sm font-bold uppercase tracking-wide text-gray-500 mb-2">Model No.</h2>
                 <div id="productModels" class="flex flex-wrap gap-2"></div>
+                <p id="productModelsHint" class="hidden text-xs text-gray-500 mt-2">Select the model number you want to enquire.</p>
               </div>
               <h2 class="text-sm font-bold uppercase tracking-wide text-gray-500 mb-2">About this product</h2>
               <p id="productAbout" class="text-gray-600 leading-relaxed"></p>
@@ -577,7 +569,6 @@
           </div>
         </section>
 
-        <!-- Right: enquiry form -->
         <aside class="lg:col-span-5">
           <div class="bg-white rounded-2xl border border-gray-100 shadow-sm p-6 md:p-8 lg:sticky lg:top-28">
             <div class="flex items-center gap-3 mb-6">
@@ -636,7 +627,6 @@
         </aside>
       </div>
 
-      <!-- Related / suggested products -->
       <section id="relatedProductsSection" class="mt-12 hidden">
         <div class="flex flex-wrap items-end justify-between gap-3 mb-6">
           <div>
@@ -644,7 +634,7 @@
             <h2 class="text-2xl font-bold text-gray-900">Related Products</h2>
             <p id="relatedProductsSubtitle" class="text-sm text-gray-500 mt-1">More controllers you may also need</p>
           </div>
-          <a href="catalogue.html" class="inline-flex items-center gap-1.5 text-sm font-semibold text-blue-600 hover:text-blue-700">
+          <a href="/catalogue" class="inline-flex items-center gap-1.5 text-sm font-semibold text-blue-600 hover:text-blue-700">
             View full catalogue <i class="ri-arrow-right-line"></i>
           </a>
         </div>
@@ -653,9 +643,9 @@
     </div>
   </main>
 
-  <script src="products-data.js?v=mxsp69gw"></script>
-  <script src="enquiry-cart.js?v=enq2" defer></script>
-  <script src="product-detail.js?v=enq2"></script>
+  <script src="products-data.js?v=prod1"></script>
+  <script src="enquiry-cart.js?v=model2" defer></script>
+  <script src="product-detail.js?v=model1"></script>
 
     <footer class="bg-gray-900 text-white pt-20 pb-8">
         <div class="container mx-auto px-6 lg:px-12">
@@ -685,19 +675,19 @@
                     <h4 class="text-lg font-bold mb-6 text-white">Quick Links</h4>
                     <ul class="space-y-3">
                         <li><a class="text-gray-400 hover:text-blue-400 transition-colors text-sm flex items-center gap-2 group"
-                                href="about.html"><i
+                                href="/about"><i
                                     class="ri-arrow-right-s-line text-blue-500 opacity-0 group-hover:opacity-100 transition-opacity -ml-4 group-hover:ml-0"></i>About
                                 Us</a></li>
                         <li><a class="text-gray-400 hover:text-blue-400 transition-colors text-sm flex items-center gap-2 group"
-                                href="products-services.html"><i
+                                href="/products-services"><i
                                     class="ri-arrow-right-s-line text-blue-500 opacity-0 group-hover:opacity-100 transition-opacity -ml-4 group-hover:ml-0"></i>Products &amp; Services</a>
                         </li>
                         <li><a class="text-gray-400 hover:text-blue-400 transition-colors text-sm flex items-center gap-2 group"
-                                href="career.html"><i
+                                href="/career"><i
                                     class="ri-arrow-right-s-line text-blue-500 opacity-0 group-hover:opacity-100 transition-opacity -ml-4 group-hover:ml-0"></i>Careers</a>
                         </li>
                         <li><a class="text-gray-400 hover:text-blue-400 transition-colors text-sm flex items-center gap-2 group"
-                                href="contact.html"><i
+                                href="/contact"><i
                                     class="ri-arrow-right-s-line text-blue-500 opacity-0 group-hover:opacity-100 transition-opacity -ml-4 group-hover:ml-0"></i>Contact</a>
                         </li>
                     </ul>
@@ -705,23 +695,23 @@
                 <div>
                     <h4 class="text-lg font-bold mb-6 text-white">Products &amp; Services</h4>
                     <ul class="space-y-3">
-                        <li><a href="products-services.html?cat=hvac" data-cat-link="hvac"
+                        <li><a href="/products-services?cat=hvac" data-cat-link="hvac"
                                 class="text-gray-400 hover:text-blue-400 transition-colors text-sm flex items-center gap-2 group"><i
                                     class="ri-arrow-right-s-line text-blue-500 opacity-0 group-hover:opacity-100 transition-opacity -ml-4 group-hover:ml-0"></i>HVAC
                                 Controllers</a></li>
-                        <li><a href="products-services.html?cat=telecom" data-cat-link="telecom"
+                        <li><a href="/products-services?cat=telecom" data-cat-link="telecom"
                                 class="text-gray-400 hover:text-blue-400 transition-colors text-sm flex items-center gap-2 group"><i
                                     class="ri-arrow-right-s-line text-blue-500 opacity-0 group-hover:opacity-100 transition-opacity -ml-4 group-hover:ml-0"></i>Telecom
                                 Systems</a></li>
-                        <li><a href="products-services.html?cat=hospitality" data-cat-link="hospitality"
+                        <li><a href="/products-services?cat=hospitality" data-cat-link="hospitality"
                                 class="text-gray-400 hover:text-blue-400 transition-colors text-sm flex items-center gap-2 group"><i
                                     class="ri-arrow-right-s-line text-blue-500 opacity-0 group-hover:opacity-100 transition-opacity -ml-4 group-hover:ml-0"></i>Hospitality
                                 Tech</a></li>
-                        <li><a href="products-services.html?cat=energy" data-cat-link="energy"
+                        <li><a href="/products-services?cat=energy" data-cat-link="energy"
                                 class="text-gray-400 hover:text-blue-400 transition-colors text-sm flex items-center gap-2 group"><i
                                     class="ri-arrow-right-s-line text-blue-500 opacity-0 group-hover:opacity-100 transition-opacity -ml-4 group-hover:ml-0"></i>Energy
                                 Management</a></li>
-                        <li><a href="products-services.html?cat=agriculture" data-cat-link="agriculture"
+                        <li><a href="/products-services?cat=agriculture" data-cat-link="agriculture"
                                 class="text-gray-400 hover:text-blue-400 transition-colors text-sm flex items-center gap-2 group"><i
                                     class="ri-arrow-right-s-line text-blue-500 opacity-0 group-hover:opacity-100 transition-opacity -ml-4 group-hover:ml-0"></i>Agriculture
                                 Tech</a></li>
@@ -762,20 +752,20 @@
             <div class="border-t border-gray-800 pt-8">
                 <div class="flex flex-col md:flex-row justify-between items-center gap-4">
                     <div class="text-sm text-gray-500">© 2026 Presevi Industries Pvt. Ltd. All rights reserved.</div>
-                    <div class="flex gap-6 text-sm"><a href="privacy-policy.html"
+                    <div class="flex gap-6 text-sm"><a href="/privacy-policy"
                             class="text-gray-500 hover:text-blue-400 transition-colors">Privacy Policy</a><a
-                            href="terms-conditions.html"
+                            href="/terms-conditions"
                             class="text-gray-500 hover:text-blue-400 transition-colors">Terms &amp; Conditions</a><a
-                            href="quality-policy.html"
+                            href="/quality-policy"
                             class="text-gray-500 hover:text-blue-400 transition-colors">Quality Policy</a></div>
                 </div>
             </div>
         </div>
     </footer>
 
-  <script src="main.js?v=enq2" defer></script>
-  <script src="products-data.js?v=mxsp69gw"></script>
-  <script src="site-search.js?v=22" defer></script>
+  <script src="main.js?v=clean1" defer></script>
+  <script src="products-data.js?v=prod1"></script>
+  <script src="site-search.js?v=24" defer></script>
 </body>
 
 </html>

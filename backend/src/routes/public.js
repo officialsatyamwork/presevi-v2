@@ -27,7 +27,6 @@ router.get('/products', (req, res) => {
 
   list.sort((a, b) => (a.sortOrder || 0) - (b.sortOrder || 0) || a.name.localeCompare(b.name));
 
-  // Shape compatible with window.PRESEVI_PRODUCTS map
   const map = {};
   list.forEach((p) => {
     map[p.id] = toFrontendProduct(p);
@@ -52,7 +51,7 @@ router.get('/products/:id', (req, res) => {
   res.json({ success: true, product });
 });
 
-const ENQUIRY_TYPES = ['general', 'contact', 'product', 'cart', 'newsletter'];
+const ENQUIRY_TYPES = ['general', 'contact', 'product', 'cart', 'newsletter', 'career', 'feedback', 'sales', 'service', 'design', 'administrative'];
 const clip = (v, max) => String(v == null ? '' : v).trim().slice(0, max);
 
 router.post('/enquiries', (req, res) => {

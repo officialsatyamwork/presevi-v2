@@ -1,7 +1,5 @@
-/**
- * Presevi product catalogue
- * Auto-synced from backend admin panel. Do not edit by hand while admin is in use.
- */
+
+
 window.PRESEVI_PRODUCTS = {
     "precision-timer-bypass-switch": {
         "name": "Precision Timer with Bypass switch",
@@ -721,8 +719,6 @@ window.PRESEVI_PRODUCTS = {
     }
 };
 
-
-/* Legacy ID aliases so old product.html?id= links still resolve */
 window.PRESEVI_PRODUCT_ALIASES = {
     "digital-timer-controller": "precision-timer-controller",
     "bypass-switch-controller": "precision-timer-bypass-switch",
@@ -835,8 +831,11 @@ window.getProductCategories = function (product) {
     return product.category ? [String(product.category).toLowerCase()] : [];
 };
 
-window.PRESEVI_API_BASE = window.PRESEVI_API_BASE ||
-    (/^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? '' : "https://presevi-backend.onrender.com");
+window.PRESEVI_API_BASE = window.PRESEVI_API_BASE || (function () {
+    var host = String(location.hostname || '');
+    if (!host || host === 'localhost' || host === '127.0.0.1' || /\.onrender\.com$/i.test(host)) return '';
+    return "https://presevi-backend.onrender.com";
+})();
 
 (function () {
     var KEY = 'presevi_products_live';

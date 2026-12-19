@@ -65,7 +65,7 @@
 
     const now = new Date();
     const hour = now.getHours();
-    // Local browser time: morning <12, afternoon <17, else evening
+
     const greet = hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening';
     if (title) title.textContent = greet + ', Admin';
     if (el) {
@@ -299,7 +299,7 @@
     const btn = document.getElementById('saveProductBtn');
     btn.disabled = true;
     try {
-      // If user picked files but forgot Upload button, upload them first
+
       const imageInput = document.getElementById('pf_imageFile');
       if (imageInput.files && imageInput.files.length) {
         await uploadImages({ silent: true, skipSave: true });
@@ -336,14 +336,12 @@
         .filter(Boolean)
         .filter((u) => urls.indexOf(u) === -1);
 
-      // New uploads become primary + appear first in gallery
       const next = urls.concat(existing);
       document.getElementById('pf_images').value = next.join('\n');
       document.getElementById('pf_image').value = urls[0];
       input.value = '';
       renderImagePreview();
 
-      // Publish to frontend immediately when editing an existing product
       if (!opts.skipSave && document.getElementById('pf_id').value.trim()) {
         await persistProduct(false);
         if (!opts.silent) alert('Image uploaded and published to frontend. Hard refresh the website.');

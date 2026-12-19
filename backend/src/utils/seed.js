@@ -1,7 +1,5 @@
-/**
- * Re-seed products from frontend/products-data.js
- * Usage: npm run seed
- */
+
+
 const fs = require('fs');
 const path = require('path');
 const config = require('../config');

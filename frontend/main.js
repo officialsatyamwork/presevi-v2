@@ -1,24 +1,22 @@
-// Wait for DOM to be ready
+
 document.addEventListener('DOMContentLoaded', function () {
 
-// Active nav underline — only the current page link
 (function markActiveNav() {
     function currentFile() {
         var path = (window.location.pathname || '').replace(/\\/g, '/');
-        // Netlify/pretty URLs: "/about/" or "/about" → "about"
+
         path = path.replace(/\/+$/, '');
         var page = path.split('/').pop() || '';
-        if (!page) page = 'index.html';
-        // Extensionless deploy paths still map to the .html file names used in hrefs
-        if (page.indexOf('.') === -1) page = page + '.html';
+        if (!page || page === 'index' || page === 'home') page = 'home';
+        page = page.replace(/\.html$/i, '');
         return page.split('?')[0].split('#')[0].toLowerCase();
     }
 
     function hrefFile(href) {
         href = String(href || '').split('?')[0].split('#')[0];
         var file = href.split('/').pop() || '';
-        if (file && file.indexOf('.') === -1) file = file + '.html';
-        return file.toLowerCase();
+        if (!file || file === 'index' || file === 'home') file = 'home';
+        return file.replace(/\.html$/i, '').toLowerCase();
     }
 
     function isCurrentLink(link) {
@@ -26,17 +24,17 @@ document.addEventListener('DOMContentLoaded', function () {
         var page = currentFile();
         if (!file) return false;
         if (file === page) return true;
-        if ((page === 'index.html' || page === 'home.html') && (file === 'index.html' || file === 'home.html')) return true;
-        if (page === 'product.html' && file === 'products-services.html') return true;
-        // Catalogue / sector overview / sector detail pages keep Products & Services highlighted
-        if (file === 'products-services.html' && /^(catalogue|sector|hvac-system|telecommunication|hospitality|energy|agriculture|general)\.html$/.test(page)) return true;
+        if ((page === 'home' || page === 'index') && (file === 'home' || file === 'index')) return true;
+        if (page === 'product' && file === 'products-services') return true;
+
+        if (file === 'products-services' && /^(catalogue|sector|hvac-system|telecommunication|hospitality|energy|agriculture|general)$/.test(page)) return true;
         return false;
     }
 
     function apply() {
         document.querySelectorAll('.main-navbar .nav-link, header .nav-link').forEach(function (link) {
             link.classList.remove('nav-current');
-            // keep legacy .active in sync only for the real current page
+
             link.classList.remove('active');
             if (isCurrentLink(link)) {
                 link.classList.add('nav-current');
@@ -44,17 +42,16 @@ document.addEventListener('DOMContentLoaded', function () {
             }
         });
 
-        // Contact CTA is a pill button (not .nav-link) — mark it on contact family pages
         var page = currentFile();
         var contactPages = {
-            'contact.html': true,
-            'sales.html': true,
-            'service.html': true,
-            'design.html': true,
-            'adminstrative.html': true,
-            'feedback.html': true
+            contact: true,
+            sales: true,
+            service: true,
+            design: true,
+            adminstrative: true,
+            feedback: true
         };
-        document.querySelectorAll('.main-navbar a[href="contact.html"]').forEach(function (cta) {
+        document.querySelectorAll('.main-navbar a[href="/contact"], .main-navbar a[href="/contact"]').forEach(function (cta) {
             if (contactPages[page]) cta.classList.add('contact-current');
             else cta.classList.remove('contact-current');
         });
@@ -62,7 +59,6 @@ document.addEventListener('DOMContentLoaded', function () {
 
     apply();
 
-    // Instant feedback on click: underline only the clicked item (not the whole nav)
     document.querySelectorAll('.main-navbar .nav-link, header .nav-link').forEach(function (link) {
         link.addEventListener('click', function () {
             document.querySelectorAll('.main-navbar .nav-link, header .nav-link').forEach(function (el) {
@@ -75,7 +71,6 @@ document.addEventListener('DOMContentLoaded', function () {
     });
 })();
 
-// Header scroll behavior
 const header = document.querySelector('header');
 const mobileMenuBtn = header
     ? (header.querySelector('.mobile-menu-btn') || header.querySelector('button.xl\\:hidden') || header.querySelector('button.lg\\:hidden') || header.querySelector('.navbar-mobile-actions button:last-child'))
@@ -93,7 +88,6 @@ window.addEventListener('scroll', () => {
     }
 });
 
-// Legacy solutions dropdown (only if old sector button still exists)
 const solutionsBtn = document.querySelector('nav .relative button');
 if (solutionsBtn && solutionsBtn.parentElement && !solutionsBtn.parentElement.querySelector('[data-cat-link]')) {
     const solutionsDropdown = document.createElement('div');
@@ -123,7 +117,6 @@ if (solutionsBtn && solutionsBtn.parentElement && !solutionsBtn.parentElement.qu
     });
 }
 
-// Mobile menu
 const mobileMenuOverlay = document.getElementById('mobileMenuOverlay');
 const mobileMenuNav = document.getElementById('mobileMenuNav');
 const mobileMenuClose = document.getElementById('mobileMenuClose');
@@ -179,7 +172,7 @@ function wireMobileAccordions() {
             e.preventDefault();
             e.stopPropagation();
             const willOpen = panel.classList.contains('hidden');
-            // close other accordion sections first
+
             document.querySelectorAll('[data-mobile-accordion]').forEach(function (other) {
                 if (other === box) return;
                 const ob = other.querySelector('.mobile-accordion-btn');
@@ -231,9 +224,8 @@ document.addEventListener('keydown', (e) => {
 wireMobileAccordions();
 }
 
-// Floating contact FAB — inject once so it stays fixed on every page
 (function ensureFloatingContact() {
-    // Remove legacy / duplicate contact widgets so only one FAB remains
+
     document.querySelectorAll('#contactToggle').forEach(function (toggle) {
         var parent = toggle.parentElement;
         if (parent && parent.querySelector && parent.querySelector('#contactMenu') && parent !== document.body) {
@@ -301,7 +293,6 @@ wireMobileAccordions();
     });
 })();
 
-// Hero Slider (home page only)
 const heroSlides = document.querySelectorAll('.hero-slide');
 const mobileIndicators = document.querySelectorAll('#mobileSliderControls .hero-indicator[data-slide]');
 const desktopIndicators = document.querySelectorAll('#desktopSliderControls .hero-indicator[data-slide]');
@@ -384,9 +375,6 @@ if (heroSlides.length) {
     startHeroSlider();
 }
 
-// Product filtering is handled by catalogue.js on #products-services
-
-// Contact form
 const contactForm = document.getElementById('contact-form');
 const messageField = document.getElementById('messageField');
 const charCount = document.getElementById('charCount');
@@ -457,7 +445,197 @@ if (contactForm && !contactForm.hasAttribute('data-own-handler')) {
     });
 }
 
-// Smooth scroll
+function preseviField(form, name) {
+    var el = form.elements[name];
+    return el ? String(el.value || '').trim() : '';
+}
+
+function preseviShowFormMsg(el, ok, text) {
+    if (!el) {
+        alert(text);
+        return;
+    }
+    el.style.display = 'block';
+    el.style.marginTop = '16px';
+    el.style.padding = '12px 14px';
+    el.style.borderRadius = '10px';
+    el.style.fontSize = '0.9rem';
+    el.style.fontWeight = '600';
+    el.style.background = ok ? '#eff6ff' : '#fef2f2';
+    el.style.border = ok ? '1px solid #bfdbfe' : '1px solid #fecaca';
+    el.style.color = ok ? '#1d4ed8' : '#b91c1c';
+    el.textContent = text;
+}
+
+var deptForm = document.getElementById('dept-form');
+if (deptForm) {
+    deptForm.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        var btn = deptForm.querySelector('[type="submit"]');
+        var msg = document.getElementById('deptFormMsg');
+        var type = deptForm.getAttribute('data-enquiry-type') || 'general';
+        var first = preseviField(deptForm, 'first_name');
+        var last = preseviField(deptForm, 'last_name');
+        var name = (first + ' ' + last).trim();
+        var phone = [preseviField(deptForm, 'country_code'), preseviField(deptForm, 'phone')].filter(Boolean).join(' ');
+        if (btn) btn.disabled = true;
+        try {
+            var sent = await window.PreseviSubmitEnquiry({
+                email: {
+                    _subject: 'New ' + type + ' enquiry from Presevi website',
+                    Name: name,
+                    Email: preseviField(deptForm, 'email'),
+                    Phone: phone,
+                    Company: preseviField(deptForm, 'company') || '-',
+                    Message: preseviField(deptForm, 'message'),
+                    Department: type
+                },
+                record: {
+                    type: type,
+                    name: name,
+                    email: preseviField(deptForm, 'email'),
+                    phone: phone,
+                    company: preseviField(deptForm, 'company'),
+                    message: preseviField(deptForm, 'message')
+                }
+            });
+            if (!sent) throw new Error('fail');
+            preseviShowFormMsg(msg, true, 'Thank you! Your message has been sent to marketing@presevi.in.');
+            deptForm.reset();
+        } catch (err) {
+            preseviShowFormMsg(msg, false, 'Could not send. Please email marketing@presevi.in or try again.');
+        } finally {
+            if (btn) btn.disabled = false;
+        }
+    });
+}
+
+var feedbackForm = document.getElementById('feedback-form');
+if (feedbackForm) {
+    feedbackForm.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        var btn = feedbackForm.querySelector('[type="submit"]');
+        var msg = document.getElementById('feedbackFormMsg');
+        var first = preseviField(feedbackForm, 'first_name');
+        var last = preseviField(feedbackForm, 'last_name');
+        var name = (first + ' ' + last).trim();
+        var rating = preseviField(feedbackForm, 'rating');
+        var details = [
+            'Product / service: ' + (preseviField(feedbackForm, 'product') || '-'),
+            'Overall experience: ' + (preseviField(feedbackForm, 'experience') || '-'),
+            'Rating: ' + (rating || '-'),
+            '',
+            preseviField(feedbackForm, 'message') || '-'
+        ].join('\n');
+        if (btn) btn.disabled = true;
+        try {
+            var sent = await window.PreseviSubmitEnquiry({
+                email: {
+                    _subject: 'Customer feedback from Presevi website',
+                    Name: name,
+                    Email: preseviField(feedbackForm, 'email'),
+                    Phone: preseviField(feedbackForm, 'phone'),
+                    Product: preseviField(feedbackForm, 'product') || '-',
+                    Experience: preseviField(feedbackForm, 'experience') || '-',
+                    Rating: rating || '-',
+                    Message: preseviField(feedbackForm, 'message') || '-'
+                },
+                record: {
+                    type: 'feedback',
+                    name: name,
+                    email: preseviField(feedbackForm, 'email'),
+                    phone: preseviField(feedbackForm, 'phone'),
+                    message: details
+                }
+            });
+            if (!sent) throw new Error('fail');
+            preseviShowFormMsg(msg, true, 'Thank you! Your feedback has been sent to marketing@presevi.in.');
+            feedbackForm.reset();
+            if (typeof setRating === 'function') setRating(0);
+        } catch (err) {
+            preseviShowFormMsg(msg, false, 'Could not send. Please email marketing@presevi.in or try again.');
+        } finally {
+            if (btn) btn.disabled = false;
+        }
+    });
+}
+
+var careerForm = document.getElementById('career-form');
+if (careerForm) {
+    careerForm.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        var btn = careerForm.querySelector('[type="submit"]');
+        var msg = document.getElementById('careerFormMsg');
+        var resumeInput = document.getElementById('resume-upload');
+        var resume = resumeInput && resumeInput.files && resumeInput.files[0];
+        if (!resume) {
+            preseviShowFormMsg(msg, false, 'Please upload your resume.');
+            if (window.PreseviShowSubmitPopup) {
+                window.PreseviShowSubmitPopup({
+                    ok: false,
+                    title: 'Resume required',
+                    message: 'Please upload your resume before submitting the application.'
+                });
+            }
+            return;
+        }
+        if (resume.size > 10 * 1024 * 1024) {
+            preseviShowFormMsg(msg, false, 'Resume must be 10 MB or smaller.');
+            if (window.PreseviShowSubmitPopup) {
+                window.PreseviShowSubmitPopup({
+                    ok: false,
+                    title: 'Resume too large',
+                    message: 'Please upload a resume that is 10 MB or smaller.'
+                });
+            }
+            return;
+        }
+        var position = preseviField(careerForm, 'position');
+        if (position === 'Others') position = preseviField(careerForm, 'other_position') || 'Others';
+        var phone = [preseviField(careerForm, 'countryCode'), preseviField(careerForm, 'phone')].filter(Boolean).join(' ');
+        var details = [
+            'Address: ' + preseviField(careerForm, 'address'),
+            'Position: ' + position,
+            'Branch: ' + (preseviField(careerForm, 'preferred_branch') || '-'),
+            'Resume: ' + resume.name,
+            '',
+            preseviField(careerForm, 'message') || '-'
+        ].join('\n');
+        var formData = new FormData();
+        formData.append('_subject', 'Career application - Presevi website');
+        formData.append('Name', preseviField(careerForm, 'name'));
+        formData.append('Email', preseviField(careerForm, 'email'));
+        formData.append('Phone', phone);
+        formData.append('Address', preseviField(careerForm, 'address'));
+        formData.append('Position', position);
+        formData.append('Branch', preseviField(careerForm, 'preferred_branch') || '-');
+        formData.append('Message', preseviField(careerForm, 'message') || '-');
+        formData.append('attachment', resume, resume.name);
+        if (btn) btn.disabled = true;
+        try {
+            var sent = await window.PreseviSubmitEnquiry({
+                formData: formData,
+                record: {
+                    type: 'career',
+                    name: preseviField(careerForm, 'name'),
+                    email: preseviField(careerForm, 'email'),
+                    phone: phone,
+                    message: details
+                }
+            });
+            if (!sent) throw new Error('fail');
+            preseviShowFormMsg(msg, true, 'Thank you! Your application has been sent to marketing@presevi.in.');
+            careerForm.reset();
+            var resumeLabel = document.querySelector('label[for="resume-upload"] span');
+            if (resumeLabel) resumeLabel.textContent = 'Click to upload your resume';
+        } catch (err) {
+            preseviShowFormMsg(msg, false, 'Could not send. Please email marketing@presevi.in or try again.');
+        } finally {
+            if (btn) btn.disabled = false;
+        }
+    });
+}
+
 document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     anchor.addEventListener('click', function (e) {
         const href = this.getAttribute('href');
@@ -474,12 +652,8 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     });
 });
 
-}); // end early DOMContentLoaded (nav/header handlers)
+});
 
-// =========================================================
-// Language switcher — MUST stay outside DOMContentLoaded
-// so inline onclick handlers always find these globals
-// =========================================================
 window.langCodeMap = {
     'EN': 'en', 'HI': 'hi', 'TE': 'te', 'TA': 'ta', 'ML': 'ml', 'KN': 'kn',
     'BN': 'bn', 'MR': 'mr', 'GU': 'gu', 'PA': 'pa', 'OR': 'or', 'UR': 'ur',
@@ -591,7 +765,6 @@ window.filterLangs = function filterLangs(query) {
     }
 };
 
-// Restore active language label from cookie
 (function restoreLangLabel() {
     const codeMap = {
         'en': ['English', 'gb'], 'hi': ['Hindi', 'in'], 'te': ['Telugu', 'in'], 'ta': ['Tamil', 'in'],
@@ -646,7 +819,7 @@ document.addEventListener('click', function (e) {
 });
 
 document.addEventListener('DOMContentLoaded', function () {
-// Scroll Reveal
+
 (function () {
     const map = [
         { sel: '#products-services .text-center', anim: 'up', delay: '' },
@@ -681,7 +854,6 @@ document.addEventListener('DOMContentLoaded', function () {
     });
 })();
 
-// Stats count-up
 (function () {
     const stats = document.querySelectorAll('.stat-num');
     let animated = false;
@@ -709,7 +881,6 @@ document.addEventListener('DOMContentLoaded', function () {
     if (statsGrid) observer.observe(statsGrid);
 })();
 
-// Company presentation slideshow (PPT slides with autoplay + controls)
 (function () {
     const deck = document.getElementById('preseviPresentationDeck');
     const img = document.getElementById('preseviPresentationSlide');
@@ -831,11 +1002,10 @@ document.addEventListener('DOMContentLoaded', function () {
         start();
     }
 
-    // Warm a few upcoming slides
     [2, 3, 4].forEach(function (n) {
         const preload = new Image();
         preload.src = slideSrc(n);
     });
 })();
 
-}); // end DOMContentLoaded
+});

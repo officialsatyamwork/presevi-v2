@@ -93,7 +93,7 @@
                 window.history.back();
                 return;
             }
-            window.location.href = 'products-services.html';
+            window.location.href = '/products-services';
         });
     }
 
@@ -104,26 +104,58 @@
         return product.model ? [product.model] : [];
     }
 
+    var selectedProductModels = [];
+
+    function chipClass(selected) {
+        return 'product-model-chip inline-flex items-center px-3 py-1.5 rounded-lg border text-sm font-mono font-semibold transition-colors ' +
+            (selected
+                ? 'bg-blue-600 border-blue-600 text-white hover:bg-blue-700 hover:border-blue-700'
+                : 'bg-slate-100 hover:bg-blue-50 border-slate-200 hover:border-blue-300 text-slate-800 hover:text-blue-700');
+    }
+
+    function syncSelectedModelFields() {
+        var modelInput = document.querySelector('#productDetailForm [name=model]');
+        var text = selectedProductModels.join(', ');
+        if (modelInput) {
+            modelInput.value = text;
+            if (!text && selectedProductModels.length === 0) {
+                modelInput.placeholder = 'Select a model number';
+            }
+        }
+        window.PRESEVI_SELECTED_MODELS = selectedProductModels.slice();
+    }
+
+    window.getSelectedProductModels = function () {
+        return selectedProductModels.slice();
+    };
+
     function renderModels(product) {
         var wrap = document.getElementById('productModelsWrap');
         var box = document.getElementById('productModels');
+        var hint = document.getElementById('productModelsHint');
         var modelInput = document.querySelector('#productDetailForm [name=model]');
         var models = productModels(product);
+        selectedProductModels = [];
         if (!wrap || !box) return;
 
         if (!models.length) {
             wrap.classList.add('hidden');
             box.innerHTML = '';
+            if (hint) hint.classList.add('hidden');
+            window.PRESEVI_SELECTED_MODELS = [];
             return;
         }
 
         wrap.classList.remove('hidden');
+        if (models.length === 1) selectedProductModels = [models[0]];
+        if (hint) hint.classList.toggle('hidden', models.length < 2);
+
         box.innerHTML = models.map(function (model) {
+            var selected = selectedProductModels.indexOf(model) !== -1;
             return (
-                '<button type="button" class="product-model-chip inline-flex items-center px-3 py-1.5 rounded-lg ' +
-                'bg-slate-100 hover:bg-blue-50 border border-slate-200 hover:border-blue-300 ' +
-                'text-sm font-mono font-semibold text-slate-800 hover:text-blue-700 transition-colors" ' +
-                'data-model="' + escapeHtml(model) + '" title="Use this model number">' +
+                '<button type="button" class="' + chipClass(selected) + '" ' +
+                'data-model="' + escapeHtml(model) + '" aria-pressed="' + (selected ? 'true' : 'false') + '" ' +
+                'title="Select this model number">' +
                 escapeHtml(model) +
                 '</button>'
             );
@@ -132,17 +164,27 @@
         box.querySelectorAll('[data-model]').forEach(function (chip) {
             chip.addEventListener('click', function () {
                 var value = chip.getAttribute('data-model') || '';
-                if (modelInput) {
-                    modelInput.value = value;
-                    modelInput.focus();
+                if (!value) return;
+                var idx = selectedProductModels.indexOf(value);
+                if (models.length === 1) {
+                    selectedProductModels = [value];
+                } else if (idx === -1) {
+                    selectedProductModels.push(value);
+                } else {
+                    selectedProductModels.splice(idx, 1);
                 }
-                try {
-                    navigator.clipboard.writeText(value);
-                } catch (e) {}
+                box.querySelectorAll('[data-model]').forEach(function (other) {
+                    var on = selectedProductModels.indexOf(other.getAttribute('data-model')) !== -1;
+                    other.className = chipClass(on);
+                    other.setAttribute('aria-pressed', on ? 'true' : 'false');
+                });
+                syncSelectedModelFields();
+                if (modelInput) modelInput.focus();
             });
         });
 
-        if (modelInput && !modelInput.value && models[0]) {
+        syncSelectedModelFields();
+        if (modelInput && !modelInput.value && models[0] && models.length === 1) {
             modelInput.placeholder = models[0];
         }
     }
@@ -426,7 +468,6 @@
     function scoreRelated(currentId, current, candidateId, candidate) {
         var score = 0;
 
-        // Same product family (e.g. Precision Timer variants) always ranks first
         if (current.family && candidate.family && current.family === candidate.family) {
             score += 200;
             if (candidate.suggestOnly) score += 40;
@@ -474,7 +515,6 @@
             return a.product.name.localeCompare(b.product.name);
         });
 
-        // Prefer PDF family variants first (Fig order), then same category, then others
         var family = ranked.filter(function (row) {
             return current.family && row.product.family === current.family;
         }).sort(function (a, b) {
@@ -492,7 +532,6 @@
                 row.product.category !== current.category;
         });
 
-        // Always surface every same-family PDF variant; fill remainder up to limit
         var max = Math.max(limit || 4, family.length);
         return family.concat(sameCategory).concat(others).slice(0, max);
     }
@@ -556,23 +595,23 @@
 
             return (
                 '<article class="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden hover:shadow-md transition-shadow group">' +
-                    '<a href="product.html?id=' + encodeURIComponent(row.id) + '" class="block">' +
+                    '<a href="/product?id=' + encodeURIComponent(row.id) + '" class="block">' +
                         '<div class="h-40 bg-gray-50 flex items-center justify-center p-5">' +
                             '<img src="' + escapeHtml(encodeAsset((productImages(p)[0]) || p.image || 'logo.png')) + '" alt="' + escapeHtml(p.name) + '" class="max-h-full max-w-full object-contain group-hover:scale-105 transition-transform duration-300" onerror="this.src=\'logo.png\'">' +
                         '</div>' +
                     '</a>' +
                     '<div class="p-4 border-t border-gray-100">' +
                         '<h3 class="text-sm font-bold text-gray-900 mb-1 line-clamp-2 min-h-[2.5rem]">' +
-                            '<a href="product.html?id=' + encodeURIComponent(row.id) + '" class="hover:text-blue-700">' + escapeHtml(p.name) + '</a>' +
+                            '<a href="/product?id=' + encodeURIComponent(row.id) + '" class="hover:text-blue-700">' + escapeHtml(p.name) + '</a>' +
                         '</h3>' +
                         metaHtml +
                         '<div class="grid grid-cols-2 gap-2">' +
-                            '<a href="product.html?id=' + encodeURIComponent(row.id) + '" class="inline-flex items-center justify-center gap-1 px-3 py-2 rounded-lg bg-gray-900 hover:bg-blue-600 text-white text-xs font-semibold transition-colors">' +
+                            '<a href="/product?id=' + encodeURIComponent(row.id) + '" class="inline-flex items-center justify-center gap-1 px-3 py-2 rounded-lg bg-gray-900 hover:bg-blue-600 text-white text-xs font-semibold transition-colors">' +
                                 'View <i class="ri-arrow-right-line"></i>' +
                             '</a>' +
                             '<button type="button" class="eq-add-btn related-add-btn ' + (inCart ? 'in-cart' : '') + '" data-eq-add="' + escapeHtml(row.id) + '" data-name="' + escapeHtml(p.name) + '" data-category="' + escapeHtml(p.category || '') + '" data-image="' + escapeHtml((productImages(p)[0]) || p.image || '') + '">' +
                                 (inCart
-                                    ? '<i class="ri-checkbox-circle-line"></i><span>In Cart</span>'
+                                    ? '<i class="ri-checkbox-circle-fill"></i><span>Added to cart</span>'
                                     : '<i class="ri-shopping-cart-2-line"></i><span>Add</span>') +
                             '</button>' +
                         '</div>' +
@@ -608,11 +647,10 @@
                     }
                     window.PreseviEnquiryCart.add(item);
                     btn.classList.add('in-cart');
-                    btn.innerHTML = '<i class="ri-checkbox-circle-line"></i><span>In Cart</span>';
+                    btn.innerHTML = '<i class="ri-checkbox-circle-fill"></i><span>Added to cart</span>';
                     return;
                 }
 
-                // Fallback if cart script not ready
                 try {
                     var key = 'presevi_enquiry_cart_v1';
                     var list = JSON.parse(localStorage.getItem(key) || '[]');
@@ -622,7 +660,7 @@
                         localStorage.setItem(key, JSON.stringify(list));
                     }
                     btn.classList.add('in-cart');
-                    btn.innerHTML = '<i class="ri-checkbox-circle-line"></i><span>In Cart</span>';
+                    btn.innerHTML = '<i class="ri-checkbox-circle-fill"></i><span>Added to cart</span>';
                 } catch (err) {}
             });
         });
@@ -731,7 +769,7 @@
                 : false;
             btn.classList.toggle('in-cart', !!inCart);
             btn.innerHTML = inCart
-                ? '<i class="ri-checkbox-circle-line"></i><span>In Cart</span>'
+                ? '<i class="ri-checkbox-circle-fill"></i><span>Added to cart</span>'
                 : '<i class="ri-shopping-cart-2-line"></i><span>Add</span>';
         });
     }

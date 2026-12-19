@@ -13,7 +13,7 @@
     function productEntries() {
         var data = window.PRESEVI_PRODUCTS || {};
         return Object.keys(data).filter(function (id) {
-            // Variants marked suggestOnly appear only under Related / Suggestions
+
             return !data[id] || !data[id].suggestOnly;
         }).map(function (id) {
             return { id: id, product: data[id] };
@@ -31,7 +31,7 @@
     function renderCards() {
         var grid = document.getElementById('catalogueGrid');
         if (!grid) return;
-        // Always rebuild from products-data so pamphlet categories stay in sync
+
         var entries = productEntries();
         if (!entries.length) return;
 
@@ -47,7 +47,8 @@
                 ? window.getProductModels(p)
                 : (p.models || [])).slice();
             var modelsSearch = models.join(' ').toLowerCase();
-            var detailUrl = 'product.html?id=' + encodeURIComponent(row.id);
+            var detailUrl = '/product?id=' + encodeURIComponent(row.id);
+            var inCart = !!(window.PreseviEnquiryCart && window.PreseviEnquiryCart.has && window.PreseviEnquiryCart.has(row.id));
             return (
                 '<div class="catalogue-card bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 group border border-gray-100 cursor-pointer" ' +
                     'data-category="' + escapeHtml(primary) + '" ' +
@@ -69,17 +70,22 @@
                                 'class="learn-more-btn w-full bg-gray-900 hover:bg-blue-600 text-white py-2.5 rounded-lg text-sm font-semibold transition-all duration-300 flex items-center justify-center gap-2">' +
                                 '<span>Learn More</span><i class="ri-arrow-right-line"></i>' +
                             '</a>' +
-                            '<button type="button" class="eq-add-btn" data-eq-add="' + escapeHtml(row.id) + '" ' +
+                            '<button type="button" class="eq-add-btn' + (inCart ? ' in-cart' : '') + '" data-eq-add="' + escapeHtml(row.id) + '" ' +
                                 'data-name="' + escapeHtml(name) + '" ' +
                                 'data-category="' + escapeHtml(p.category || '') + '" ' +
                                 'data-image="' + escapeHtml(img) + '">' +
-                                '<i class="ri-shopping-cart-2-line"></i><span>Add to Enquiry</span>' +
+                                (inCart
+                                    ? '<i class="ri-checkbox-circle-fill"></i><span>Added to cart</span>'
+                                    : '<i class="ri-shopping-cart-2-line"></i><span>Add to Enquiry</span>') +
                             '</button>' +
                         '</div>' +
                     '</div>' +
                 '</div>'
             );
         }).join('');
+        if (window.PreseviEnquiryCart && typeof window.PreseviEnquiryCart.refresh === 'function') {
+            window.PreseviEnquiryCart.refresh();
+        }
     }
 
     function cards() {
@@ -252,8 +258,8 @@
             link.addEventListener('click', function (e) {
                 var cat = link.getAttribute('data-cat-link') || 'all';
                 var href = link.getAttribute('href') || '';
-                var onPsPage = /products-services\.html/i.test(location.pathname.split('/').pop() || '');
-                if (onPsPage && href.indexOf('products-services.html') !== -1) {
+                var onPsPage = /products-services(?:\.html)?$/i.test(location.pathname.split('/').pop() || '');
+                if (onPsPage && /products-services(?:\.html)?/i.test(href)) {
                     e.preventDefault();
                     setCategory(cat);
                     try {

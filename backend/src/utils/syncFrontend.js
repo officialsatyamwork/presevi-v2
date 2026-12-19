@@ -4,7 +4,6 @@ const config = require('../config');
 const { getProducts } = require('./store');
 
 const HELPERS = `
-/* Legacy ID aliases so old product.html?id= links still resolve */
 window.PRESEVI_PRODUCT_ALIASES = __ALIASES__;
 
 window.normalizeModelNo = function (value) {
@@ -94,11 +93,12 @@ window.getProductCategories = function (product) {
 };
 `;
 
-// Runs after the bundled catalogue above: swaps in the last live catalogue seen
-// from the backend, then refreshes it in the background for the next page view.
 const LIVE_LOADER = `
-window.PRESEVI_API_BASE = window.PRESEVI_API_BASE ||
-    (/^(localhost|127\\.0\\.0\\.1)$/.test(location.hostname) ? '' : __API_BASE__);
+window.PRESEVI_API_BASE = window.PRESEVI_API_BASE || (function () {
+    var host = String(location.hostname || '');
+    if (!host || host === 'localhost' || host === '127.0.0.1' || /\\.onrender\\.com$/i.test(host)) return '';
+    return __API_BASE__;
+})();
 
 (function () {
     var KEY = 'presevi_products_live';
@@ -124,7 +124,7 @@ window.PRESEVI_API_BASE = window.PRESEVI_API_BASE ||
 function toPublicPath(value) {
   const v = String(value || '').trim();
   if (!v) return '';
-  if (v.startsWith('/uploads/')) return `assests${v}`; // /uploads/images/x -> assests/uploads/images/x
+  if (v.startsWith('/uploads/')) return `assests${v}`;
   return v;
 }
 
@@ -179,17 +179,13 @@ function syncFrontendProducts() {
   const map = {};
   products.forEach((p) => {
     if (!p || !p.id) return;
-    // Keep inactive products out of the public catalogue map
+
     if (p.active === false) return;
     map[p.id] = toFrontendProduct(p);
   });
 
   const aliases = data.aliases || {};
-  const header = `/**
- * Presevi product catalogue
- * Auto-synced from backend admin panel. Do not edit by hand while admin is in use.
- */
-window.PRESEVI_PRODUCTS = ${JSON.stringify(map, null, 4)};
+  const header = `window.PRESEVI_PRODUCTS = ${JSON.stringify(map, null, 4)};
 `;
 
   const helpers = HELPERS.replace('__ALIASES__', JSON.stringify(aliases, null, 4));
@@ -210,7 +206,7 @@ function mirrorUploadToFrontend(subdir, filename) {
   fs.mkdirSync(destDir, { recursive: true });
   const dest = path.join(destDir, filename);
   if (fs.existsSync(src)) fs.copyFileSync(src, dest);
-  // Relative path usable by the static frontend
+
   return `assests/uploads/${subdir}/${filename}`;
 }
 

@@ -1,4 +1,4 @@
-/* Shared Google Translate helpers — fast switch, no page reload */
+
 window.PRESEVI_LANGS = 'en,hi,te,ta,ml,kn,bn,mr,gu,pa,or,ur,fr,de,ar,es,zh-CN,ja,pt,ru,nl,it,ko,tr,id,sv,pl,th,vi,el,iw,uk,ms';
 window.PRESEVI_LANG_KEY = 'presevi_lang';
 
@@ -10,7 +10,7 @@ function clearGoogTransCookie() {
         if (host.indexOf('.') !== -1) {
             document.cookie = 'googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/; domain=.' + host + ';';
         }
-    } catch (e) { /* ignore */ }
+    } catch (e) {  }
 }
 
 function getSavedLang() {
@@ -24,10 +24,9 @@ function getSavedLang() {
 function saveLang(lang) {
     try {
         sessionStorage.setItem(window.PRESEVI_LANG_KEY, lang || 'en');
-    } catch (e) { /* ignore */ }
+    } catch (e) {  }
 }
 
-/* Every new visit/session starts in English (clears old Google translate cookie) */
 (function ensureDefaultEnglish() {
     var saved = null;
     try {
@@ -56,8 +55,6 @@ function googleTranslateElementInit() {
         multilanguagePage: true
     }, 'google_translate_element');
 
-    // Only re-apply a NON-English session language.
-    // Calling translate to English triggers Google's "Show original" popup — avoid that.
     setTimeout(function () {
         if (window.__preseviForceEnglish) {
             clearGoogTransCookie();
@@ -71,7 +68,6 @@ function googleTranslateElementInit() {
     }, 400);
 }
 
-/* Hide Google Translate chrome: top bar, "Show original", side tips, tooltips */
 (function hideGoogleTranslateBar() {
     if (document.getElementById('presevi-hide-gt-bar')) return;
 
@@ -184,24 +180,20 @@ function doGTranslate(lang) {
         el.dispatchEvent(evt);
     }
 
-    // English = restore ORIGINAL page.
-    // Google combo reset alone is unreliable after French/etc — clear + reload.
     if (lang === 'en') {
         saveLang('en');
         clearGoogTransCookie();
         updateLangUI('en');
 
-        // Best-effort instant reset (may work if GT is still idle)
         var select = document.querySelector('#google_translate_element .goog-te-combo, .goog-te-combo');
         if (select) {
             try {
                 select.selectedIndex = 0;
                 select.value = '';
                 fireChange(select);
-            } catch (e) { /* ignore */ }
+            } catch (e) {  }
         }
 
-        // Always reload so original English content is fully restored
         setTimeout(function () {
             window.location.reload();
         }, 50);
@@ -210,7 +202,7 @@ function doGTranslate(lang) {
 
     try {
         document.cookie = 'googtrans=/en/' + lang + '; path=/;';
-    } catch (e) { /* ignore */ }
+    } catch (e) {  }
 
     function apply() {
         var select = document.querySelector('#google_translate_element .goog-te-combo, .goog-te-combo');
@@ -243,9 +235,6 @@ function doGTranslate(lang) {
     }, 80);
 }
 
-/* =========================================================
-   Language dropdown UI (loaded on every page via translate.js)
-   ========================================================= */
 window.langCodeMap = {
     'EN': 'en', 'HI': 'hi', 'TE': 'te', 'TA': 'ta', 'ML': 'ml', 'KN': 'kn',
     'BN': 'bn', 'MR': 'mr', 'GU': 'gu', 'PA': 'pa', 'OR': 'or', 'UR': 'ur',

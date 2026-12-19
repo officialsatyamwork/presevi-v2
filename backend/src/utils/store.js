@@ -3,8 +3,6 @@ const path = require('path');
 const { MongoClient, GridFSBucket } = require('mongodb');
 const config = require('../config');
 
-// Each JSON "file" is one document in the `store` collection when MongoDB is
-// configured. Reads are served from memory so route handlers stay synchronous.
 const cache = {};
 let db = null;
 let bucket = null;
@@ -61,7 +59,6 @@ async function initStore() {
   const docs = await db.collection('store').find().toArray();
   docs.forEach((d) => { cache[d._id] = d.data; });
 
-  // First run against an empty database: seed from the bundled data/*.json
   for (const name of Object.keys(DEFAULTS)) {
     if (!(name in cache)) {
       cache[name] = readFile(name, DEFAULTS[name]);

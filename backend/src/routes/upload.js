@@ -22,8 +22,6 @@ function safeName(file) {
   return `${Date.now()}-${safe}`;
 }
 
-// Files go to memory first; they are then written to MongoDB (GridFS) when it
-// is configured, or to the local uploads/ folder otherwise.
 const storage = multer.memoryStorage();
 
 const imageUpload = multer({
@@ -64,7 +62,7 @@ async function storeFile(req, subdir, file) {
 
   if (bucket) {
     await saveToBucket(bucket, `${subdir}/${filename}`, file);
-    // Absolute URL so the separately hosted frontend can load it
+
     const url = `${req.protocol}://${req.get('host')}${backendUrl}`;
     return { url, backendUrl, filename, originalName: file.originalname, size: file.size };
   }

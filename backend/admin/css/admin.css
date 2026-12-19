@@ -578,7 +578,6 @@ body.modal-open { overflow: hidden; }
   }
 }
 
-/* —— Dashboard —— */
 .dash-hero {
   display: flex;
   justify-content: space-between;
@@ -856,7 +855,6 @@ body.modal-open { overflow: hidden; }
   .dash-hero-date { text-align: left; }
 }
 
-/* —— Responsive —— */
 .product-cell {
   display: flex;
   gap: 10px;
