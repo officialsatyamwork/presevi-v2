@@ -9,31 +9,44 @@
   <link rel="apple-touch-icon" href="/assests/logo.png">
   <title>Admin Login · Presevi</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.3.0/fonts/remixicon.css">
-  <link rel="stylesheet" href="/admin/css/admin.css">
+  <link rel="stylesheet" href="/admin/css/admin.css?v=login10">
 </head>
-<body>
+<body class="login-body">
   <div class="login-page">
-    <form class="login-card" id="loginForm">
-      <div class="login-brand">
-        <img class="mark-logo" src="/assests/logo.png" alt="Presevi">
+    <header class="login-top">
+      <a class="login-top-brand" href="/home">
+        <img src="/assests/logo.png" alt="Presevi">
         <div>
           <strong>PRESEVI</strong>
-          <div class="muted" style="font-size:.82rem">Industries Pvt. Ltd.</div>
+          <span>Industries Pvt. Ltd.</span>
         </div>
-      </div>
-      <h1>Sign in</h1>
-      <p>Manage products, media, PDFs and enquiry inbox.</p>
-      <div class="alert err" id="loginError"></div>
-      <div class="field">
-        <label for="username">Username</label>
-        <input id="username" name="username" autocomplete="username" required>
-      </div>
-      <div class="field">
-        <label for="password">Password</label>
-        <input id="password" name="password" type="password" autocomplete="current-password" required>
-      </div>
-      <button class="btn btn-block" type="submit" id="loginBtn">Sign in</button>
-    </form>
+      </a>
+      <a class="login-site-link" href="/home"><i class="ri-arrow-left-line"></i> Back to website</a>
+    </header>
+    <div class="login-main">
+      <form class="login-card" id="loginForm">
+        <p class="login-kicker">Admin</p>
+        <h1>Sign in</h1>
+        <p>Enter your username and password to open the admin panel.</p>
+        <div class="alert err" id="loginError"></div>
+        <div class="field">
+          <label for="username">Username</label>
+          <div class="login-input">
+            <input id="username" name="username" autocomplete="username" placeholder="Username" required>
+          </div>
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <div class="login-input">
+            <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Password" required>
+            <button class="login-eye" type="button" id="togglePassword" aria-label="Show password">
+              <i class="ri-eye-line"></i>
+            </button>
+          </div>
+        </div>
+        <button class="btn btn-block login-submit" type="submit" id="loginBtn">Sign in</button>
+      </form>
+    </div>
   </div>
   <script src="/admin/js/api.js"></script>
   <script>
@@ -49,6 +62,15 @@
       const form = document.getElementById('loginForm');
       const err = document.getElementById('loginError');
       const btn = document.getElementById('loginBtn');
+      const passwordInput = document.getElementById('password');
+      const togglePassword = document.getElementById('togglePassword');
+
+      togglePassword.addEventListener('click', function () {
+        const show = passwordInput.type === 'password';
+        passwordInput.type = show ? 'text' : 'password';
+        togglePassword.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+        togglePassword.innerHTML = show ? '<i class="ri-eye-off-line"></i>' : '<i class="ri-eye-line"></i>';
+      });
 
       form.addEventListener('submit', async function (e) {
         e.preventDefault();

@@ -1,5 +1,5 @@
 (function () {
-  const { api, assetUrl, formatDate, escapeHtml, requireAuth, logout } = window.PreseviAdmin;
+  const { api, download, assetUrl, formatDate, escapeHtml, requireAuth, logout } = window.PreseviAdmin;
 
   let overviewCache = null;
   let productsCache = [];
@@ -411,7 +411,7 @@
           <div class="muted">${escapeHtml(e.email)} · ${escapeHtml(e.phone || '')}</div>
         </td>
         <td data-label="Type">${escapeHtml(e.type || 'general')}</td>
-        <td data-label="Products">${escapeHtml(products.slice(0, 2).join(', ') || '-')}${products.length > 2 ? '…' : ''}</td>
+        <td data-label="Products">${escapeHtml(e.resume && e.resume.originalName ? e.resume.originalName : (products.slice(0, 2).join(', ') || '-'))}${!e.resume && products.length > 2 ? '…' : ''}</td>
         <td data-label="Status"><span class="badge ${escapeHtml(e.status || 'new')}">${escapeHtml(e.status || 'new')}</span></td>
         <td class="row-actions"><button class="btn btn-sm btn-ghost" data-open-enquiry="${escapeHtml(e.id)}">Open</button></td>
       </tr>`;
@@ -438,6 +438,13 @@
         <div class="muted" style="margin-bottom:6px">Message</div>
         <div>${escapeHtml(e.message || '-')}</div>
       </div>
+      ${e.resume && e.resume.filename ? `
+      <div>
+        <div class="muted" style="margin-bottom:6px">Resume</div>
+        <button type="button" class="btn btn-sm" data-download-resume="${escapeHtml(e.id)}" data-resume-name="${escapeHtml(e.resume.originalName || 'resume')}">
+          Download ${escapeHtml(e.resume.originalName || 'resume')}
+        </button>
+      </div>` : ''}
       <div>
         <div class="muted" style="margin-bottom:6px">Products</div>
         ${products.length ? `<ul>${products.map((p) => `<li>${escapeHtml(p)}</li>`).join('')}</ul>` : '<div>-</div>'}
@@ -447,6 +454,19 @@
         <textarea id="enquiryNotes" rows="3">${escapeHtml(e.notes || '')}</textarea>
       </div>
     `;
+    const resumeBtn = document.querySelector('[data-download-resume]');
+    if (resumeBtn) {
+      resumeBtn.addEventListener('click', async () => {
+        try {
+          await download(
+            '/api/enquiries/' + resumeBtn.getAttribute('data-download-resume') + '/resume',
+            resumeBtn.getAttribute('data-resume-name') || 'resume'
+          );
+        } catch (err) {
+          alert(err.message || 'Could not download resume');
+        }
+      });
+    }
     openModal('enquiryModal');
   }
 

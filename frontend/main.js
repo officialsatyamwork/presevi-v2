@@ -560,8 +560,46 @@ if (feedbackForm) {
     });
 }
 
+function preseviResumeLabel() {
+    return document.querySelector('label[for="resume-upload"] span');
+}
+
+function preseviSetResumeLabel(text) {
+    var resumeLabel = preseviResumeLabel();
+    if (resumeLabel) resumeLabel.textContent = text;
+}
+
+function preseviResumeAllowed(file) {
+    return !!(file && /\.(pdf|doc|docx)$/i.test(file.name || ''));
+}
+
 var careerForm = document.getElementById('career-form');
 if (careerForm) {
+    var resumeInputEl = document.getElementById('resume-upload');
+    if (resumeInputEl) {
+        resumeInputEl.addEventListener('change', function () {
+            var file = resumeInputEl.files && resumeInputEl.files[0];
+            var msg = document.getElementById('careerFormMsg');
+            if (!file) {
+                preseviSetResumeLabel('Click to upload your resume');
+                return;
+            }
+            if (!preseviResumeAllowed(file)) {
+                resumeInputEl.value = '';
+                preseviSetResumeLabel('Click to upload your resume');
+                preseviShowFormMsg(msg, false, 'Please upload a PDF, DOC, or DOCX resume.');
+                return;
+            }
+            if (file.size > 10 * 1024 * 1024) {
+                resumeInputEl.value = '';
+                preseviSetResumeLabel('Click to upload your resume');
+                preseviShowFormMsg(msg, false, 'Resume must be 10 MB or smaller.');
+                return;
+            }
+            preseviSetResumeLabel(file.name);
+        });
+    }
+
     careerForm.addEventListener('submit', async function (e) {
         e.preventDefault();
         var btn = careerForm.querySelector('[type="submit"]');
@@ -577,6 +615,10 @@ if (careerForm) {
                     message: 'Please upload your resume before submitting the application.'
                 });
             }
+            return;
+        }
+        if (!preseviResumeAllowed(resume)) {
+            preseviShowFormMsg(msg, false, 'Please upload a PDF, DOC, or DOCX resume.');
             return;
         }
         if (resume.size > 10 * 1024 * 1024) {
@@ -603,6 +645,7 @@ if (careerForm) {
         ].join('\n');
         var formData = new FormData();
         formData.append('_subject', 'Career application - Presevi website');
+        formData.append('_replyto', preseviField(careerForm, 'email'));
         formData.append('Name', preseviField(careerForm, 'name'));
         formData.append('Email', preseviField(careerForm, 'email'));
         formData.append('Phone', phone);
@@ -611,10 +654,21 @@ if (careerForm) {
         formData.append('Branch', preseviField(careerForm, 'preferred_branch') || '-');
         formData.append('Message', preseviField(careerForm, 'message') || '-');
         formData.append('attachment', resume, resume.name);
+        var backendFormData = new FormData();
+        backendFormData.append('type', 'career');
+        backendFormData.append('name', preseviField(careerForm, 'name'));
+        backendFormData.append('email', preseviField(careerForm, 'email'));
+        backendFormData.append('phone', phone);
+        backendFormData.append('message', details);
+        backendFormData.append('source', location.pathname || 'career');
+        backendFormData.append('resume', resume, resume.name);
         if (btn) btn.disabled = true;
         try {
             var sent = await window.PreseviSubmitEnquiry({
                 formData: formData,
+                backendFormData: backendFormData,
+                requireBackend: true,
+                requireEmail: true,
                 record: {
                     type: 'career',
                     name: preseviField(careerForm, 'name'),
@@ -624,10 +678,9 @@ if (careerForm) {
                 }
             });
             if (!sent) throw new Error('fail');
-            preseviShowFormMsg(msg, true, 'Thank you! Your application has been sent to marketing@presevi.in.');
+            preseviShowFormMsg(msg, true, 'Thank you! Your application and resume have been received.');
             careerForm.reset();
-            var resumeLabel = document.querySelector('label[for="resume-upload"] span');
-            if (resumeLabel) resumeLabel.textContent = 'Click to upload your resume';
+            preseviSetResumeLabel('Click to upload your resume');
         } catch (err) {
             preseviShowFormMsg(msg, false, 'Could not send. Please email marketing@presevi.in or try again.');
         } finally {

@@ -47,6 +47,35 @@
     return data;
   }
 
+  async function download(path, filename) {
+    const headers = {};
+    const token = getToken();
+    if (token) headers.Authorization = 'Bearer ' + token;
+    const res = await fetch(apiBase() + path, { headers });
+    if (res.status === 401) {
+      setToken('');
+      if (!/\/login(\.html)?$/.test(location.pathname)) location.href = '/admin/login';
+      throw new Error('Please sign in again');
+    }
+    if (!res.ok) {
+      let message = 'Download failed';
+      try {
+        const data = await res.json();
+        if (data && data.message) message = data.message;
+      } catch (e) {}
+      throw new Error(message);
+    }
+    const blob = await res.blob();
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = filename || 'download';
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
   function assetUrl(path) {
     if (!path) return '';
     if (/^https?:\/\//i.test(path) || path.startsWith('/uploads/')) return path;
@@ -74,6 +103,7 @@
 
   window.PreseviAdmin = {
     api,
+    download,
     getToken,
     setToken,
     assetUrl,

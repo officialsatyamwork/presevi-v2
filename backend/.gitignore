@@ -2,7 +2,9 @@ node_modules/
 .env
 uploads/images/*
 uploads/pdfs/*
+uploads/resumes/*
 !uploads/images/.gitkeep
 !uploads/pdfs/.gitkeep
+!uploads/resumes/.gitkeep
 *.log
 .DS_Store

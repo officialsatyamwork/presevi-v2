@@ -1,6 +1,7 @@
 const express = require('express');
 const { requireAuth } = require('../middleware/auth');
 const { getEnquiries, saveEnquiries } = require('../utils/store');
+const { openResume } = require('../utils/resumeStore');
 
 const router = express.Router();
 
@@ -17,7 +18,7 @@ router.get('/', (req, res) => {
   if (type) list = list.filter((e) => String(e.type || '').toLowerCase() === type);
   if (q) {
     list = list.filter((e) =>
-      [e.name, e.email, e.phone, e.company, e.message, e.model, JSON.stringify(e.products || [])]
+      [e.name, e.email, e.phone, e.company, e.message, e.model, e.resume && e.resume.originalName, JSON.stringify(e.products || [])]
         .join(' ')
         .toLowerCase()
         .includes(q)
@@ -26,6 +27,28 @@ router.get('/', (req, res) => {
 
   list.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
   res.json({ success: true, enquiries: list, total: list.length });
+});
+
+router.get('/:id/resume', async (req, res, next) => {
+  try {
+    const data = getEnquiries();
+    const enquiry = (data.enquiries || []).find((e) => e.id === req.params.id);
+    if (!enquiry) return res.status(404).json({ success: false, message: 'Enquiry not found' });
+    if (!enquiry.resume || !enquiry.resume.filename) {
+      return res.status(404).json({ success: false, message: 'No resume attached' });
+    }
+
+    const file = await openResume(enquiry.resume);
+    if (!file) return res.status(404).json({ success: false, message: 'Resume file not found' });
+
+    const downloadName = String(file.originalName || 'resume').replace(/[\r\n"]/g, '_');
+    res.setHeader('Content-Type', file.contentType || 'application/octet-stream');
+    res.setHeader('Content-Disposition', `attachment; filename="${downloadName}"`);
+    res.setHeader('Cache-Control', 'private, no-store');
+    file.stream.on('error', next).pipe(res);
+  } catch (err) {
+    next(err);
+  }
 });
 
 router.get('/:id', (req, res) => {

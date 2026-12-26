@@ -56,8 +56,9 @@ static site can show them after a normal browser refresh.
 |--------|------|------|---------|
 | POST | `/api/auth/login` | no | Admin login |
 | GET | `/api/public/products` | no | Active catalogue |
-| POST | `/api/public/enquiries` | no | Submit enquiry |
+| POST | `/api/public/enquiries` | no | Submit enquiry; career applications include a resume file. The website also emails that resume through FormSubmit's regular multipart endpoint, because the AJAX endpoint drops attachments |
 | GET/POST/PUT/DELETE | `/api/products` | yes | Product CRUD |
 | GET/PATCH/DELETE | `/api/enquiries` | yes | Enquiry inbox |
+| GET | `/api/enquiries/:id/resume` | yes | Download a career resume |
 | POST | `/api/upload/image` / `pdf` / `images` | yes | Media upload |
 | GET | `/api/reports/overview` | yes | Dashboard stats |

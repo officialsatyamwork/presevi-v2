@@ -55,6 +55,9 @@ app.get('/uploads/:subdir(images|pdfs)/:filename', (req, res, next) => {
     })
     .catch(next);
 });
+app.use('/uploads/resumes', (_req, res) => {
+  res.status(404).json({ success: false, message: 'Not found' });
+});
 app.use('/uploads', express.static(path.join(config.uploadsDir), { setHeaders: staticCache }));
 
 const hasLocalFrontend = fs.existsSync(config.frontendAssetsDir);

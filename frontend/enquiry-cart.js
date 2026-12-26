@@ -22,12 +22,26 @@
       var formData = opts.formData;
       if (!formData.has('_captcha')) formData.append('_captcha', 'false');
       if (!formData.has('_template')) formData.append('_template', 'table');
-      sendEmail = fetch('https://formsubmit.co/ajax/' + ENQUIRY_EMAIL, {
+      var hasFile = formDataHasFile(formData);
+      // FormSubmit AJAX accepts the text fields but drops file attachments.
+      // Resume PDFs must go through the regular multipart endpoint.
+      var emailUrl = hasFile
+        ? ('https://formsubmit.co/' + ENQUIRY_EMAIL)
+        : ('https://formsubmit.co/ajax/' + ENQUIRY_EMAIL);
+      sendEmail = fetch(emailUrl, {
         method: 'POST',
-        headers: { Accept: 'application/json' },
+        headers: { Accept: hasFile ? 'text/html,application/json' : 'application/json' },
         body: formData
-      }).then(function (r) { return r.json(); }).then(function (d) {
-        return d && (d.success === true || d.success === 'true');
+      }).then(function (r) { return r.text(); }).then(function (text) {
+        if (!hasFile) {
+          try {
+            var d = JSON.parse(text);
+            return d && (d.success === true || d.success === 'true');
+          } catch (e) {
+            return false;
+          }
+        }
+        return /submitted successfully/i.test(text) || /Thanks!/i.test(text);
       });
     } else {
       var emailFields = Object.assign({ _captcha: 'false', _template: 'table' }, opts.email || {});
@@ -40,33 +54,53 @@
       });
     }
 
-    var saveRecord = fetch(apiBase + '/api/public/enquiries', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify(record)
-    }).then(function (r) { return r.ok; });
+    var saveRecord;
+    if (opts.backendFormData) {
+      saveRecord = fetch(apiBase + '/api/public/enquiries', {
+        method: 'POST',
+        headers: { Accept: 'application/json' },
+        body: opts.backendFormData
+      }).then(function (r) { return r.ok; });
+    } else {
+      saveRecord = fetch(apiBase + '/api/public/enquiries', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(record)
+      }).then(function (r) { return r.ok; });
+    }
 
     return Promise.all([
       sendEmail.catch(function () { return false; }),
       saveRecord.catch(function () { return false; })
     ]).then(function (results) {
+      var ok = opts.requireBackend ? results[1] : results[0];
+      if (opts.requireEmail) ok = ok && results[0];
       if (!results[0]) console.warn('Presevi: enquiry email failed');
       if (!results[1]) console.warn('Presevi: saving enquiry to admin panel failed');
       if (!opts.silentPopup) {
-        var copy = Object.assign(popupCopy(record, results[0]), opts.popup || {});
+        var copy = Object.assign(popupCopy(record, ok), opts.popup || {});
         window.PreseviShowSubmitPopup({
-          ok: results[0],
+          ok: ok,
           title: copy.title,
           message: copy.message
         });
       }
-      return results[0];
+      return ok;
     });
   };
 
   var POPUP_STYLE_ID = 'presevi-submit-popup-style';
   var popupTimer = null;
   var popupLastFocus = null;
+
+  function formDataHasFile(formData) {
+    var found = false;
+    if (!formData || typeof formData.forEach !== 'function') return false;
+    formData.forEach(function (value) {
+      if (typeof File !== 'undefined' && value instanceof File && value.size > 0) found = true;
+    });
+    return found;
+  }
 
   function popupCopy(record, ok) {
     var type = String((record && record.type) || 'contact');

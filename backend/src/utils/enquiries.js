@@ -15,6 +15,14 @@ function createEnquiry(payload) {
     productId: payload.productId || '',
     productName: payload.productName || '',
     products: Array.isArray(payload.products) ? payload.products : [],
+    resume: payload.resume && payload.resume.filename
+      ? {
+          filename: String(payload.resume.filename),
+          originalName: String(payload.resume.originalName || payload.resume.filename),
+          contentType: String(payload.resume.contentType || 'application/octet-stream'),
+          size: Number(payload.resume.size) || 0
+        }
+      : null,
     source: payload.source || 'website',
     status: 'new',
     notes: '',
